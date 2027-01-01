@@ -1,0 +1,14 @@
+{
+ "id": "foot.neutral",
+ "version": 1,
+ "kind": "geometry",
+ "form": "value",
+ "sha256": "396eb790293d235671eeb4d5cf7204e1bbdd76d01733ac37c125dfea3780fa53",
+ "source": "Body Female - Realistic from Blender Human Base Meshes 1.4.1. Left foot with new toes, nail beds, named lines and landmarks. CC0. Bundle SHA-256 811f43accbb31a88266d932f8f5563b2d13586fca0ba2693aad1f5fe582b3515.",
+ "author": "Kata, from the CC0 mesh by Dan Ulrich",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [],
+ "extra": {},
+ "archive_sha256": "081594b4eb5c438dc590d9b603d622368366c8b948e4aa3b44bedf2bf7646aca"
+}

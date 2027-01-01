@@ -1,0 +1,14 @@
+{
+ "id": "hand.start_qin/arrays",
+ "version": 1,
+ "kind": "data",
+ "form": "value",
+ "sha256": "5f47ecc85a16db67697b402b836011c14c5ea949cd97b7558d0f263fcabcf07a",
+ "source": "Kata read 233 curves on its own fitted hand surface after studying Qin (Arknights: Endfield). The drawing preserves the observed articulation. The cage comes from hand.neutral. No game mesh, UV, weight or texture is included.",
+ "author": "Kata, from the CC0 mesh by Dan Ulrich",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [],
+ "extra": {},
+ "archive_sha256": "8f07510238638e6ef0b3185f404463ce533804078771f566e656e6c6c71c4faf"
+}

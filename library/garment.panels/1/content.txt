@@ -1,0 +1,96 @@
+"""Rebuild a sewn quad cage from named longitudinal panel curves in metres."""
+
+import numpy as np
+from kata import Geometry
+from kata.algorithms import mesh, surface, topology
+
+
+def _chain(grid, spec):
+    axis, i, *span = spec
+    if axis not in ("r", "c"):
+        raise ValueError("Use r for a row or c for a column")
+    line = grid[i] if axis == "r" else grid[:, i]
+    return line[slice(*span)] if span else line
+
+
+def panels(rows, rules):
+    """Sew XYZ grids in metres. Return stable IDs indexed in recipe order."""
+    inputs, seams = {}, []
+
+    def boundary(key, spec):
+        # Recipe slices exclude the stop. Kata takes both end indices, in chart order.
+        axis, i, *span = spec
+        if axis not in ("r", "c") or i not in (0, -1):
+            raise ValueError(f"{key}: a seam must run along a boundary")
+        h, w = rows[key].shape[:2]
+        run = range(w if axis == "r" else h)
+        if span:
+            run = run[slice(*span)]
+        first, last = run[0], run[-1]
+        rule = rules[key]
+        if not rule.get("reverse"):
+            if axis == "r":
+                end = w if rule.get("wrap") else w - 1
+                first, last = end - first, end - last
+            else:
+                i = -1 - i
+        side = ("top", "bottom") if axis == "r" else ("left", "right")
+        return {"panel": key, "edge": side[i], "range": [first, last]}
+
+    for key, grid in rows.items():
+        rule = rules[key]
+        for dest, source, src in rule.get("sew", []):
+            seams.append([boundary(key, dest), boundary(source, src)])
+        if rule.get("wrap"):
+            grid = np.concatenate([grid, grid[:, :1]], axis=1)
+            seams.append([{"panel": key, "edge": e} for e in ("left", "right")])
+        inputs[key] = {"rows": (grid if rule.get("reverse") else grid[:, ::-1]).tolist()}
+    g, report = surface.surface_panels(inputs, seams=seams, quads=True)
+    ids = {}
+    for key, chart in report["charts"].items():
+        grid = chart["point_ids"]
+        if not rules[key].get("reverse"):
+            grid = grid[:, ::-1]
+        ids[key] = grid[:, : rows[key].shape[1]]
+    return g, ids
+
+
+def cut(panels_by_name: dict, panel_order: list) -> Geometry:
+    """Open existing panel recipes, including wrapped sleeves and partial seams."""
+    parts = {key: panels_by_name[key] for key in panel_order}
+    samples = surface.curve_sample(
+        {
+            f"{key}.{name}": line
+            for key, part in parts.items()
+            for name, line in part["lines"].items()
+        }
+    )
+    rows = {
+        key: np.stack(
+            [[p["point"] for p in samples[f"{key}.{name}"]["samples"]] for name in part["order"]],
+            axis=1,
+        )
+        for key, part in parts.items()
+    }
+    rules = {key: part["rules"] for key, part in parts.items()}
+    # Independently fitted curves may drift slightly. A sewn edge follows its source panel.
+    for key, rule in rules.items():
+        for dest, source, src in rule.get("sew", []):
+            _chain(rows[key], dest)[:] = _chain(rows[source], src)
+    g, ids = panels(rows, rules)
+    drops, sharpness = [], {}
+    for key, rule in rules.items():
+        if rule.get("cuts"):
+            faces = g.face["id"][g.face["region/" + key]].reshape(len(ids[key]) - 1, -1)
+            if not rule.get("reverse"):
+                faces = faces[:, ::-1]
+            for row, first, stop in rule["cuts"]:
+                drops.extend(faces[row:, first:stop].ravel().tolist())
+    if drops:
+        g, _ = mesh.extract_faces(g, faces={"exclude": drops})
+    for key, rule in rules.items():
+        for name, strength, spec in rule.get("stitch", []):
+            label = f"{key}.{name}"
+            g, _ = mesh.tag_region(g, label, line=_chain(ids[key], spec).tolist())
+            sharpness[label] = strength
+    return topology.crease(g, sharpness=sharpness)[0] if sharpness else g

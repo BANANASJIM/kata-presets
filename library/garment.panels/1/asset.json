@@ -1,0 +1,17 @@
+{
+ "id": "garment.panels",
+ "version": 1,
+ "kind": "algorithm",
+ "form": "code",
+ "sha256": "d45a7d6392690e1c768d0cbd7246e5f931f648bae5e78eac9cf2d79b8aac0143",
+ "source": "Kata panel construction from sampled curves, directed seams, sleeve cuts and named creases.",
+ "author": "The Kata authors",
+ "license": "MIT",
+ "public": true,
+ "uses": [],
+ "extra": {
+  "entry": "cut",
+  "live": []
+ },
+ "archive_sha256": null
+}

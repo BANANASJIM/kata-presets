@@ -1,0 +1,14 @@
+{
+ "id": "body.neutral",
+ "version": 2,
+ "kind": "geometry",
+ "form": "value",
+ "sha256": "ed518a4745a987e6ad010c752a8910d978e83f7770523f357b31539b5c04b05c",
+ "source": "Body Female - Realistic by Dan Ulrich, Human Base Meshes 1.4.1, Blender Studio, CC0. https://download.blender.org/demo/asset-bundles/human-base-meshes/ Changed: head, hands and feet cut off; new quads with named lines; the same on both sides; arms raised to 45 degrees; neck set upright. Proportions are those of the original.",
+ "author": "Kata, from the CC0 mesh by Dan Ulrich",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [],
+ "extra": {},
+ "archive_sha256": "986e1a64eac6590e7f1352aca888ecbd3cfbf8110b4eee20198a0b51f1c7bb41"
+}

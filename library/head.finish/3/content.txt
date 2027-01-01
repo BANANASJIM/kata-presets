@@ -1,0 +1,306 @@
+"""After a pull: shut the lips on one line, lay the backs of the ears with mastoid clearance, take the ripples out of plain regions, make both sides the same."""
+
+from __future__ import annotations
+
+from collections.abc import Sequence
+from typing import Any
+
+import numpy as np
+from kata import Geometry
+from kata.algorithms.mesh import boundary_loops, symmetry_map
+from kata.algorithms.shape import symmetrize
+from kata.algorithms.surface import subd_fair
+
+
+def _pt_tri_dist(pts: np.ndarray, a: np.ndarray, b: np.ndarray, c: np.ndarray) -> np.ndarray:
+    """Minimum Euclidean distance from each point in `pts` (N, 3) to triangles (M, 3)."""
+    ab = b - a
+    ac = c - a
+    p = pts[:, None, :]
+    ap = p - a[None, :, :]
+    d1 = np.einsum("nmk,mk->nm", ap, ab)
+    d2 = np.einsum("nmk,mk->nm", ap, ac)
+
+    bp = p - b[None, :, :]
+    d3 = np.einsum("nmk,mk->nm", bp, ab)
+    d4 = np.einsum("nmk,mk->nm", bp, ac)
+
+    cp = p - c[None, :, :]
+    d5 = np.einsum("nmk,mk->nm", cp, ab)
+    d6 = np.einsum("nmk,mk->nm", cp, ac)
+
+    vc = d1 * d4 - d3 * d2
+    vb = d5 * d2 - d1 * d6
+    va = d3 * d6 - d5 * d4
+
+    denom = np.where(np.abs(va + vb + vc) > 1e-20, va + vb + vc, 1.0)
+    v_bar = vb / denom
+    w_bar = vc / denom
+    closest = a[None, :, :] + v_bar[..., None] * ab[None, :, :] + w_bar[..., None] * ac[None, :, :]
+
+    m_a = (d1 <= 0.0) & (d2 <= 0.0)
+    closest = np.where(m_a[..., None], a[None, :, :], closest)
+
+    m_b = (d3 >= 0.0) & (d4 <= d3)
+    closest = np.where(m_b[..., None], b[None, :, :], closest)
+
+    m_ab = (vc <= 0.0) & (d1 >= 0.0) & (d3 <= 0.0)
+    t_ab = d1 / np.where(np.abs(d1 - d3) > 1e-20, d1 - d3, 1.0)
+    closest = np.where(m_ab[..., None], a[None, :, :] + t_ab[..., None] * ab[None, :, :], closest)
+
+    m_c = (d6 >= 0.0) & (d5 <= d6)
+    closest = np.where(m_c[..., None], c[None, :, :], closest)
+
+    m_ac = (vb <= 0.0) & (d2 >= 0.0) & (d6 <= 0.0)
+    t_ac = d2 / np.where(np.abs(d2 - d6) > 1e-20, d2 - d6, 1.0)
+    closest = np.where(m_ac[..., None], a[None, :, :] + t_ac[..., None] * ac[None, :, :], closest)
+
+    m_bc = (va <= 0.0) & ((d4 - d3) >= 0.0) & ((d5 - d6) >= 0.0)
+    d43 = d4 - d3
+    d56 = d5 - d6
+    t_bc = d43 / np.where(np.abs(d43 + d56) > 1e-20, d43 + d56, 1.0)
+    closest = np.where(m_bc[..., None], b[None, :, :] + t_bc[..., None] * (c - b)[None, :, :], closest)
+
+    d2_min = np.sum((p - closest) ** 2, axis=-1).min(axis=1)
+    return np.sqrt(np.maximum(d2_min, 0.0))
+
+
+def _ear_backs(cage: Geometry, place: np.ndarray, full: float, clearance_m: float = 0.0022) -> float:
+    """Lay the posterior ear wall with harmonic fullness while staying clear of the mastoid and front plate."""
+    ends = np.asarray(cage.edge["point"], int)
+    quads = np.asarray(cage.corner["point"], int).reshape(-1, 4)
+    most = 0.0
+    for side in ("L", "R"):
+        back_mask = np.asarray(cage.face[f"region/ear_back.{side}"], bool)
+        front_mask = np.asarray(cage.face[f"region/ear.{side}"], bool)
+        back = quads[back_mask]
+        root_edge = np.unique(ends[np.asarray(cage.edge[f"region/ear_back.{side}"], bool)].ravel())
+        rim_edge = np.unique(ends[np.asarray(cage.edge[f"region/ear_rim_back.{side}"], bool)].ravel())
+        edge = np.union1d(root_edge, rim_edge)
+        inner = np.setdiff1d(back, edge)
+        row = {int(v): k for k, v in enumerate(inner)}
+        near: dict[int, set[int]] = {v: set() for v in row}
+        for quad in back.tolist():
+            for k in range(4):
+                for a, b in ((quad[k], quad[k - 1]), (quad[k - 1], quad[k])):
+                    if a in near:
+                        near[a].add(b)
+        share = np.eye(len(inner))
+        known = np.zeros((len(inner), 3))
+        rhs_ramp = np.zeros(len(inner))
+        root_set = set(root_edge.tolist())
+        for v, ring in near.items():
+            for w in ring:
+                if w in row:
+                    share[row[v], row[w]] -= 1.0 / len(ring)
+                else:
+                    known[row[v]] += place[w] / len(ring)
+                    if w not in root_set:
+                        rhs_ramp[row[v]] += 1.0 / len(ring)
+        flat = np.linalg.solve(share, known)
+        hill = np.linalg.solve(share, np.ones(len(inner)))
+        # Taper fullness smoothly near the skull root so the retro-auricular sulcus stays open.
+        dist_root = np.clip(np.linalg.solve(share, rhs_ramp), 0.0, 1.0)
+        profile = (hill / hill.max()) * (0.35 + 0.65 * dist_root)
+        profile /= max(float(profile.max()), 1e-12)
+
+        place_ = place.copy()
+        place_[inner] = flat
+        out = sum(np.cross(place_[c] - place_[a], place_[d] - place_[b]) for a, b, c, d in back.tolist())
+        out_unit = out / np.linalg.norm(out)
+
+        non_ear = quads[~(back_mask | front_mask)]
+        bb_lo = flat.min(axis=0) - 0.025
+        bb_hi = flat.max(axis=0) + 0.025
+        q_pos = place[non_ear]
+        near_q = (q_pos.max(axis=1) >= bb_lo).all(axis=1) & (q_pos.min(axis=1) <= bb_hi).all(axis=1)
+        obs = non_ear[near_q]
+        ta = np.concatenate([place[obs[:, 0]], place[obs[:, 0]]], axis=0)
+        tb = np.concatenate([place[obs[:, 1]], place[obs[:, 2]]], axis=0)
+        tc = np.concatenate([place[obs[:, 2]], place[obs[:, 3]]], axis=0)
+
+        fq = quads[front_mask]
+        fa = np.concatenate([place[fq[:, 0]], place[fq[:, 0]]], axis=0)
+        fb = np.concatenate([place[fq[:, 1]], place[fq[:, 2]]], axis=0)
+        fc = np.concatenate([place[fq[:, 2]], place[fq[:, 3]]], axis=0)
+
+        desired = profile * full
+        d0_obs = _pt_tri_dist(flat, ta, tb, tc)
+        d0_front = _pt_tri_dist(flat, fa, fb, fc)
+        safe = desired.copy()
+
+        cand = flat + np.outer(desired, out_unit)
+        d_cand = _pt_tri_dist(cand, ta, tb, tc)
+        req = np.minimum(clearance_m, 0.65 * d0_obs)
+        need_clamp = d_cand < req
+        if need_clamp.any():
+            lo = np.zeros(len(inner))
+            hi = desired.copy()
+            too_close = d0_obs < clearance_m
+            if too_close.any():
+                pull_max = np.maximum(0.0, np.minimum(clearance_m - d0_obs, 0.5 * (d0_front - 0.0015)))
+                lo = np.where(too_close, -pull_max, 0.0)
+            for _ in range(10):
+                mid = 0.5 * (lo + hi)
+                dm = _pt_tri_dist(flat + np.outer(mid, out_unit), ta, tb, tc)
+                ok = dm >= req
+                lo = np.where(ok, mid, lo)
+                hi = np.where(ok, hi, mid)
+            safe = np.where(need_clamp, lo, desired)
+            for _ in range(2):
+                sm = safe.copy()
+                for v, ring in near.items():
+                    nbrs = [safe[row[w]] for w in ring if w in row]
+                    if nbrs:
+                        sm[row[v]] = 0.5 * safe[row[v]] + 0.5 * float(np.mean(nbrs))
+                safe = np.minimum(safe, sm)
+
+        final_inner = flat + np.outer(safe, out_unit)
+        most = max(most, float(np.linalg.norm(final_inner - place[inner], axis=1).max()))
+        place[inner] = final_inner
+    return most
+
+
+def _walk(ends: np.ndarray, inside: np.ndarray, start: int) -> list[int]:
+    """The points of an open line in order."""
+    near: dict[int, list[int]] = {}
+    for a, b in ends[inside].tolist():
+        near.setdefault(a, []).append(b)
+        near.setdefault(b, []).append(a)
+    line = [start]
+    while len(line) < len(near):
+        line.append(next(v for v in near[line[-1]] if len(line) < 2 or v != line[-2]))
+    return line
+
+
+def _ear_start(cage: Geometry, place: np.ndarray, count: int) -> float:
+    """Where the upper helix rises out of the head it continues smoothly from the root line without a step."""
+    ends = np.asarray(cage.edge["point"], int)
+    before = place.copy()
+    for side in ("L", "R"):
+        line = lambda name: np.asarray(cage.edge[f"region/{name}.{side}"], bool)  # noqa: E731, B023
+        root = np.unique(ends[line("ear_front")])
+        both = np.intersect1d(root, np.unique(ends[line("ear_rim_front")]))
+        top = int(both[np.argmax(before[both, 1])])
+        behind = np.intersect1d(np.unique(ends[line("ear_back")]), np.unique(ends[line("ear_rim_back")]))
+        front, back = (
+            _walk(ends, line("ear_rim_front"), top),
+            _walk(ends, line("ear_rim_back"), int(behind[np.argmax(before[behind, 1])])),
+        )
+        second = _walk(ends, line("ear_front"), top)[1]
+        p, k = before, count
+        a, b = p[top], p[front[k]]
+        far = np.linalg.norm(b - a)
+        leave = a - p[second]
+        arrive = p[front[k + 1]] - b
+        leave, arrive = leave / np.linalg.norm(leave) * far, arrive / np.linalg.norm(arrive) * far
+        t = np.linspace(0, 1, 200)[:, None]
+        way = (
+            (2 * t**3 - 3 * t**2 + 1) * a
+            + (t**3 - 2 * t**2 + t) * leave * 0.7
+            + (3 * t**2 - 2 * t**3) * b
+            + (t**3 - t**2) * arrive
+        )
+        run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(way, axis=0), axis=1))]
+        first, last = p[back[0]] - a, p[back[k]] - b
+        for i in range(1, k):
+            new = np.array([np.interp(run[-1] * i / k, run, way[:, j]) for j in range(3)])
+            u = i / k
+            u = u * u * (3 - 2 * u)
+            place[front[i]] = new
+            place[back[i]] = new + first * (1 - u) + last * u
+    return float(np.linalg.norm(place - before, axis=1).max())
+
+
+def _seal(place, ends, upper, lower, lining, outside):
+    """Align the first oral-lining row and outer lip support row across all paired lip stations.
+
+    A finite crease still blends both transverse support rows on the level-3 limit surface
+    with equal weight (~1/48). Cancel both X and Z outer roll on the lining side through the
+    last paired corner points while preserving the shared corner and oral cavity.
+    """
+    lining, outside = set(lining), set(outside)
+    lips = set(upper) | set(lower)
+    inner, outer = {}, {}
+    for a, b in ends:
+        for v, w in ((a, b), (b, a)):
+            if v in lips and (w in lining or w in outside):
+                (inner if w in lining else outer)[v] = w
+
+    for v in sorted(set(upper) - set(lower)):
+        w = min(lower, key=lambda k: np.linalg.norm(place[v] - place[k]))
+        ov, ow = outer[v], outer[w]
+        iv, iw = inner[v], inner[w]
+
+        roll = place[ov] - place[ow]
+        max_outer_dy = 0.00096
+        if roll[1] > max_outer_dy:
+            rise = 0.5 * (roll[1] - max_outer_dy)
+            place[ov, 1] -= rise
+            place[ow, 1] += rise
+            roll = place[ov] - place[ow]
+
+        seam = place[v]
+        in_mid = 0.5 * (place[iv] + place[iw])
+        depth_z = min(in_mid[2], seam[2] - 0.00140)
+        depth_z = max(depth_z, seam[2] - 0.00220)
+        mid_x = 0.5 * (in_mid[0] + seam[0])
+        max_dz = max(0.0002, (seam[2] - depth_z) - 0.00045)
+        dz = float(np.clip(0.5 * roll[2], -max_dz, max_dz))
+        dx = float(np.clip(0.5 * roll[0], -0.0008, 0.0008))
+        dy_in = 0.00006
+
+        place[iv] = [mid_x - dx, seam[1] + dy_in, depth_z - dz]
+        place[iw] = [mid_x + dx, seam[1] - dy_in, depth_z + dz]
+
+
+def head_finish(
+    cage: Geometry,
+    start: Geometry,
+    *,
+    meet: Sequence[Sequence[str]] = (),
+    plain: Sequence[str] = (),
+    ear_back_m: float = 0.0024,
+    ear_start: int = 5,
+) -> tuple[Geometry, dict[str, Any]]:
+    """`start` is the cage before the pull: it says which points are twins. `meet` has pairs of lines whose points shared their
+    places there: the second line goes where the first is, so that one curve draws both. For paired mouth lines this aligns
+    outer and first lining support rows across all paired stations through both corners so level-3 resting lip gaps stay <= 0.030 mm.
+    `plain` names face regions such as the skull under the hair; their ripples go, by 1.5 mm at most, two edges away from
+    everything else. `ear_back_m` is how full the back of the ear stands out, clamped for mastoid clearance. `ear_start` points
+    of the upper helix edge are laid anew where it rises out of the head; 0 leaves them where the curves put them."""
+    before = np.asarray(start.point["position"], float)
+    place = np.array(cage.point["position"], float)
+    ends = np.asarray(cage.edge["point"], int)
+    points = lambda name: np.unique(ends[np.asarray(cage.edge[f"region/{name}"], bool)])  # noqa: E731
+    apart = 0.0
+    for one, other in meet:
+        for v in points(one):
+            for w in points(other):
+                if v != w and np.linalg.norm(before[v] - before[w]) < 1e-6:
+                    apart = max(apart, float(np.linalg.norm(place[v] - place[w])))
+                    place[w] = place[v]
+        if one.startswith("mouth_upper.") and other.startswith("mouth_lower."):
+            _seal(
+                place,
+                ends,
+                points(one),
+                points(other),
+                points("mouth_in1." + one[-1]),
+                np.union1d(points("lip1_upper." + one[-1]), points("lip1_lower." + one[-1])),
+            )
+    start_moved = _ear_start(cage, place, ear_start) if ear_start else 0.0
+    ears = _ear_backs(cage, place, ear_back_m)
+    done = cage.replace(point={"position": place.astype(np.float32)})
+    if plain:
+        quads = np.asarray(cage.corner["point"], int).reshape(-1, 4)
+        mine = np.any([np.asarray(cage.face[f"region/{name}"], bool) for name in plain], axis=0)
+        ids = np.asarray(cage.point["id"])
+        out = np.isin(ids, np.concatenate([np.asarray(loop) for loop in boundary_loops(cage)]))
+        out[quads[~mine]] = True
+        out[np.unique(quads[out[quads].any(1)])] = True
+        done, _ = subd_fair(
+            done, settings={"vertices": [int(i) for i in ids[~out]], "fair": 1.0, "hinge": 0.0, "max_move_m": 0.0015}
+        )
+    done, _ = symmetrize(done, axis="x", pairs=symmetry_map(start, axis="x"), source="positive")
+    return done, {"lips_were_apart_m": apart, "ear_backs_moved_m": ears, "ear_starts_moved_m": start_moved}

@@ -1,0 +1,14 @@
+{
+ "id": "body.start_feixiao/arrays",
+ "version": 1,
+ "kind": "data",
+ "form": "value",
+ "sha256": "967fb92a46b05fec7f4b114f9c857fddb01a09c5583d297b312bd09b17fa2883",
+ "source": "Kata sampled its own subdivision surfaces after studying Feixiao, Honkai: Star Rail (dbn-models study). Measured regions include torso, arms, legs, left hand and feet. Inferred regions include underarm transition and fine webbing. The opposite hand and foot are mirrored.",
+ "author": "Kata, from the CC0 mesh by Dan Ulrich",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [],
+ "extra": {},
+ "archive_sha256": "903dd16f3c1ee58e95bfd32747ce1fe5300ea702a6a4703d3609ca6d3ee946e8"
+}

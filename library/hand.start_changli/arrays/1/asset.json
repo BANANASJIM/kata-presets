@@ -1,0 +1,14 @@
+{
+ "id": "hand.start_changli/arrays",
+ "version": 1,
+ "kind": "data",
+ "form": "value",
+ "sha256": "85e2583f2c2e266e197fb42bd94b9e661b71a83fe7bfceac3d43f339dc85f9dc",
+ "source": "Kata read 233 curves on its own fitted hand surface after studying Changli (Wuthering Waves). The drawing preserves the observed articulation. The cage comes from hand.neutral. No game mesh, UV, weight or texture is included.",
+ "author": "Kata, from the CC0 mesh by Dan Ulrich",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [],
+ "extra": {},
+ "archive_sha256": "fe7cfbdd8433d7d2bff73b15bd73da031a2380eef38c77251dba01ef7943674f"
+}

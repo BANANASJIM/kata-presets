@@ -1,0 +1,14 @@
+{
+ "id": "foot.start_mavuika/arrays",
+ "version": 1,
+ "kind": "data",
+ "form": "value",
+ "sha256": "e4e481bb6d1adc9a501448fe36fe6bdebc7513b0804dbded3c0e2a9ae9854698",
+ "source": "Kata read the curves from its own left foot surface after studying Mavuika (Genshin Impact, aequdsama character study). The local foot pose is preserved. No game mesh, UV, weights or textures are included.",
+ "author": "Kata, from the CC0 mesh by Dan Ulrich",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [],
+ "extra": {},
+ "archive_sha256": "609490fe03a6851fb54bfb596bf728548c01bfe7346319fbd2eb1b7bb1b85e99"
+}

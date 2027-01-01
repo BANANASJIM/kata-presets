@@ -1,0 +1,14 @@
+{
+ "id": "body.start_hotori/arrays",
+ "version": 1,
+ "kind": "data",
+ "form": "value",
+ "sha256": "edbe93cb34c885bdc3aaf99fd0b5184d08e8bccdf148f23551dea9563e410c16",
+ "source": "Kata sampled its own subdivision surfaces after studying Hotori, Neverness to Everness. Measured regions include arm and lower leg sections, left hand. Inferred regions include upper thighs, sleeve gaps, torso and feet. The opposite hand and foot are mirrored.",
+ "author": "Kata, from the CC0 mesh by Dan Ulrich",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [],
+ "extra": {},
+ "archive_sha256": "fbe42bdc0c436e2d2eb67b860484033b8a676b3abc4f00e7680c90afb8147827"
+}

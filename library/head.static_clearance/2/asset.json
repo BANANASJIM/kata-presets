@@ -1,0 +1,17 @@
+{
+ "id": "head.static_clearance",
+ "version": 2,
+ "kind": "algorithm",
+ "form": "code",
+ "sha256": "ad0ade7c360d312b23edaa81f0c975b07ade602b7de07e45c4420390303740d2",
+ "source": "Evens the spacing behind the ears and draws the lining of the mouth back, on the cage of head.start.",
+ "author": "The Kata authors",
+ "license": "MIT",
+ "public": true,
+ "uses": [],
+ "extra": {
+  "entry": "clearance",
+  "live": []
+ },
+ "archive_sha256": null
+}

@@ -1,0 +1,213 @@
+"""One chart for the whole head, mirror symmetric about u = 0.5: the face in one piece facing the reader, the rest small in the corners.
+
+Glue over `texture.uv_unwrap`, which takes no island with holes: the eyes and the mouth are closed for the unwrap and
+opened again. `edge["seam"]` says where to cut. Because the point (1 - u, v) is always the mirror of (u, v), the same
+chart serves a painted face and a face-shadow threshold map."""
+
+from __future__ import annotations
+
+import math
+from collections.abc import Mapping, Sequence
+from typing import Any
+
+import numpy as np
+from kata import Geometry
+from kata.algorithms.mesh import symmetry_map
+from kata.algorithms.texture import uv_unwrap, uv_project
+
+
+def _loops(edges: list[tuple[int, int]]) -> list[list[int]]:
+    """Closed runs of directed edges."""
+    after = dict(edges)
+    out = []
+    while after:
+        a, b = after.popitem()
+        run = [a]
+        while b != a:
+            run.append(b)
+            b = after.pop(b)
+        out.append(run)
+    return out
+
+
+def _area(q):
+    """Four signed corner areas. Both diagonals must work for bilinear refinement."""
+    a = np.roll(q, 1, axis=1) - q
+    b = np.roll(q, -1, axis=1) - q
+    return a[..., 0] * b[..., 1] - a[..., 1] * b[..., 0]
+
+
+def _convex(part, chart):
+    """Project concave corners away from their opposite chord, sharing each move."""
+    uv = np.zeros((part.max() + 1, 2))
+    uv[part] = chart
+    for _ in range(60):
+        q = uv[part]
+        area = _area(q)
+        floor = 0.08 * area.mean(axis=1, keepdims=True)
+        f, k = np.where(area < floor * 0.99)
+        if not len(f):
+            return q
+        chord = q[f, (k + 1) % 4] - q[f, k - 1]
+        normal = np.column_stack((-chord[:, 1], chord[:, 0]))
+        move = (floor[f, 0] - area[f, k]) / (normal**2).sum(axis=1)
+        np.add.at(uv, part[f, k], normal * move[:, None])
+    raise ValueError("could not convexify UV island")
+
+
+def _frontal(cage, part, chart):
+    """Follow the orthographic projection on exposed skin, keeping a collar
+    around the silhouette and openings. A raw projection folds the nose,
+    lids and lips and stacks the back of the head on the face.
+    """
+    projected, _ = uv_project(cage, mode="frontal_ortho", uv_set="uv1")
+    points = np.asarray(cage.point["position"], float)
+    p = np.zeros((len(points), 2))
+    p[cage.corner["point"]] = projected.corner["uv1"]
+    atlas = np.zeros_like(p)
+    atlas[part] = chart
+    # Register the projection to the central face in the atlas.
+    face = np.unique(part)
+    x, y, z = points.T
+    mask = face[(abs(x[face]) < 0.04) & (z[face] > 0.02)]
+    wide = mask[abs(x[mask]) > 0.005]
+    scale = np.median((atlas[wide, 0] - 0.5) / (p[wide, 0] - 0.5))
+    target = (p - 0.5) * scale + 0.5
+    target[:, 1] += np.median(atlas[mask, 1] - target[mask, 1])
+    t = np.clip((z + 0.004) / 0.035, 0, 1)
+    t *= np.clip((0.064 - abs(x)) / 0.024, 0, 1)
+    t = t * t * (3 - 2 * t)
+    # Blend with a smooth displacement field where the projection folds.
+    # Keep at least a fifth of each corner area, including the other diagonal.
+    base = _area(chart)
+    edges = np.column_stack((part.ravel(), np.roll(part, 1, 1).ravel()))
+    i, j = np.vstack((edges, edges[:, ::-1])).T
+    degree = np.bincount(i, minlength=len(t)).clip(1)
+    for _ in range(90):
+        q = (atlas + t[:, None] * (target - atlas))[part]
+        bad = np.any(_area(q) < 0.2 * base, axis=1)
+        if not bad.any():
+            return q
+        t[np.unique(part[bad])] *= 0.82
+        avg = np.bincount(i, weights=t[j], minlength=len(t)) / degree
+        t = np.minimum(t, 0.5 * (t + avg))
+    raise ValueError("could not bound projection distortion")
+
+
+def head_uv(
+    cage: Geometry, *, islands: Mapping[str, Mapping[str, Any]], width: float = 0.94, gape_m: float = 0.0018
+) -> tuple[Geometry, dict[str, Any]]:
+    """`islands[name]` = {region: a face region it holds, at: [u, v] of its middle on the left side of the head or on
+    the centre line, density?: size on the chart against that of "face", turn_deg?}. The "face" one is `width` wide.
+    The lips are parted by `gape_m` for the unwrap, so that colour does not run from one to the other."""
+    quads = np.asarray(cage.corner["point"], int).reshape(-1, 4)
+    ids = np.asarray(cage.point["id"])
+    place = np.array(cage.point["position"], float)
+    ends = np.asarray(cage.edge["point"], int)
+    cut = {frozenset(e) for e in ends[np.asarray(cage.edge["seam"], bool)].tolist()}
+    for name, share in (("mouth_upper", 0.35), ("mouth_lower", -0.65)):
+        lip = np.unique(
+            ends[np.asarray(cage.edge[f"region/{name}.L"], bool) | np.asarray(cage.edge[f"region/{name}.R"], bool)]
+        )
+        place[lip, 1] += share * gape_m * (1 - (place[lip, 0] / abs(place[lip, 0]).max()) ** 2)
+    beside: dict[frozenset[int], list[int]] = {}
+    for f, q in enumerate(quads.tolist()):
+        for k in range(4):
+            beside.setdefault(frozenset((q[k - 1], q[k])), []).append(f)
+    label = np.full(len(quads), -1)
+    for first in range(len(quads)):
+        if label[first] >= 0:
+            continue
+        label[first], todo = first, [first]
+        while todo:
+            q = quads[todo.pop()].tolist()
+            for k in range(4):
+                e = frozenset((q[k - 1], q[k]))
+                for f in beside[e] if e not in cut else ():
+                    if label[f] < 0:
+                        label[f] = first
+                        todo.append(f)
+    pairs = symmetry_map(cage, axis="x")
+    row = {int(i): k for k, i in enumerate(ids)}
+    twin = np.arange(len(ids))
+    for a, b in np.asarray(pairs["pairs"]).tolist():
+        twin[row[a]], twin[row[b]] = row[b], row[a]
+    faces = {frozenset(q): f for f, q in enumerate(quads.tolist())}
+    mirror = np.array([faces[frozenset(twin[q].tolist())] for q in quads])
+
+    uv = np.zeros((len(quads), 4, 2))
+    uv1 = np.zeros_like(uv)
+    unit = 0.0
+    report: dict[str, Any] = {}
+    for name, spec in islands.items():
+        held = np.where(np.asarray(cage.face[f"region/{spec['region']}"], bool))[0]
+        mine = np.where(label == label[held[0]])[0]
+        own = set(mine.tolist())
+        whole = int(mirror[mine[0]]) in own
+        part = quads[mine]
+        used = np.unique(part)
+        local = np.full(len(ids), -1)
+        local[used] = np.arange(len(used))
+        points = [place[v] for v in used]
+        polygons = [local[q].tolist() for q in part]
+        edges = {(q[k - 1], q[k]) for q in polygons for k in range(4)}
+        border = _loops([(b, a) for a, b in edges if (b, a) not in edges])
+        span = [np.linalg.norm(np.diff(np.array(points)[[*r, r[0]]], axis=0), axis=1).sum() for r in border]
+        for k in np.argsort(span)[:-1]:  # every hole gets a fan
+            hub = len(points)
+            points.append(np.mean([points[v] for v in border[k]], axis=0))
+            polygons += [[a, b, hub] for a, b in zip(border[k], border[k][1:] + border[k][:1], strict=True)]
+        flat = Geometry.polygons(
+            np.array(points, np.float32), [v for p in polygons for v in p], [len(p) for p in polygons]
+        )
+        flat, info = uv_unwrap(flat, rotation="none", align="upright_y", margin=0.01)
+        chart = np.asarray(flat.corner["uv"], float)[: 4 * len(part)].reshape(-1, 4, 2)
+        a, b = chart[:, 2] - chart[:, 0], chart[:, 3] - chart[:, 1]
+        size = np.abs(a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0]).sum()
+        solid = np.linalg.norm(
+            np.cross(place[part[:, 2]] - place[part[:, 0]], place[part[:, 3]] - place[part[:, 1]]), axis=1
+        )
+        chart = chart / math.sqrt(size / solid.sum())  # metres on the chart as on the head
+        chart = chart - chart.reshape(-1, 2).mean(0)
+        if whole:  # turn its middle line upright, then make both halves the same
+            middle = np.isin(part, np.where(twin == np.arange(len(ids)))[0])
+            line, height = chart[middle], place[part[middle], 1]
+            way = np.linalg.svd(line - line.mean(0))[2][0]
+            way = way if np.corrcoef(line @ way, height)[0, 1] < 0 else -way  # up on the head is up on the chart
+            chart = (chart - line.mean(0)) @ np.array([[way[1], way[0]], [-way[0], way[1]]])
+            where = {int(f): k for k, f in enumerate(mine)}
+            other = np.array([where[int(f)] for f in mirror[mine]])
+            corner = np.array([[part[o].tolist().index(twin[v]) for v in q] for q, o in zip(part, other, strict=True)])
+            chart = (chart + chart[other[:, None], corner] * [-1, 1]) / 2
+        a = math.radians(spec.get("turn_deg", 0.0))
+        chart = chart @ np.array([[math.cos(a), math.sin(a)], [-math.sin(a), math.cos(a)]])
+        low, high = chart.reshape(-1, 2).min(0), chart.reshape(-1, 2).max(0)
+        if not unit:
+            unit = width / (high - low)[0]
+        chart = (chart - (low + high) / 2) * unit * spec.get("density", 1.0) + spec["at"]
+        chart = _convex(part, chart)
+        uv[mine] = chart
+        if name == "face":
+            face_rows = mine
+            frontal = _frontal(cage, part, chart)
+            opposite = frontal[other[:, None], corner]
+            frontal = 0.5 * (frontal + opposite * [-1, 1] + [1, 0])
+        if not whole:
+            for f, x in zip(mine, chart, strict=True):
+                o = mirror[f]
+                for v, p in zip(quads[f], x, strict=True):
+                    uv[o, quads[o].tolist().index(twin[v])] = [1 - p[0], p[1]]
+        low, high = uv[mine].reshape(-1, 2).min(0), uv[mine].reshape(-1, 2).max(0)
+        report[name] = {
+            "faces": len(mine),
+            "box": [*low.round(4).tolist(), *high.round(4).tolist()],
+            "stretch": [info["stretch_l2"], info["stretch_linf"]],
+        }
+    uv1[:] = uv
+    uv1[face_rows] = frontal
+
+    # Equally spaced binary coordinates on either side of 0.5.
+    def store(chart):
+        return (np.rint(chart.reshape(-1, 2) * 2**18) / 2**18).astype(np.float32)
+
+    return cage.replace(corner={"uv": store(uv), "uv1": store(uv1)}), report

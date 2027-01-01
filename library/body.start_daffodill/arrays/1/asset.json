@@ -1,0 +1,14 @@
+{
+ "id": "body.start_daffodill/arrays",
+ "version": 1,
+ "kind": "data",
+ "form": "value",
+ "sha256": "618cc2879f5dbd33c093346e0b6bd9221ff1222be196bd15bcaad0967ce650f7",
+ "source": "Kata sampled its own subdivision surfaces after studying Daffodill, Neverness to Everness. Measured regions include thigh band and left hand. Inferred regions include torso, trouser legs and feet in boots. The opposite hand and foot are mirrored.",
+ "author": "Kata, from the CC0 mesh by Dan Ulrich",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [],
+ "extra": {},
+ "archive_sha256": "c03207e392272bc1db84ec511cf3defe0861b034eddcb9eb7441234a2413e7fe"
+}

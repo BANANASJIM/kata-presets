@@ -1,0 +1,27 @@
+{
+ "id": "foot.start_belle",
+ "version": 2,
+ "kind": "recipe",
+ "form": "recipe",
+ "sha256": "a4969a16dae4e58cb268eebaa5b0c4d029d9e3926917c98aee70535fecb25695",
+ "source": "Kata read the curves from its own left foot surface after studying Belle (Zenless Zone Zero). The local foot pose is preserved. No game mesh, UV, weights or textures are included.",
+ "author": "Kata, from the CC0 mesh by Dan Ulrich",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [
+  [
+   "foot.neutral",
+   1
+  ],
+  [
+   "curve.network",
+   1
+  ],
+  [
+   "foot.start_belle/arrays",
+   1
+  ]
+ ],
+ "extra": {},
+ "archive_sha256": null
+}

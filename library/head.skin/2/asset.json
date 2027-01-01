@@ -1,0 +1,17 @@
+{
+ "id": "head.skin",
+ "version": 2,
+ "kind": "algorithm",
+ "form": "code",
+ "sha256": "ca71ab477702aa0672fc79063f04b02dac2ccfef458ef19a92507dd0d3f2416b",
+ "source": "glue over surface.subd_evaluate",
+ "author": "Kata start head",
+ "license": "MIT",
+ "public": true,
+ "uses": [],
+ "extra": {
+  "entry": "head_skin",
+  "live": []
+ },
+ "archive_sha256": null
+}

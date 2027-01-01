@@ -1,0 +1,14 @@
+{
+ "id": "hand.start_ye/arrays",
+ "version": 1,
+ "kind": "data",
+ "form": "value",
+ "sha256": "d9317144765219670aad95b79d78b4c5407f28476100df18785b82f37ea4dc9b",
+ "source": "Kata read 233 curves on its own fitted hand surface after studying Ye (Snowbreak: Containment Zone). The drawing preserves the observed articulation. The cage comes from hand.neutral. No game mesh, UV, weight or texture is included.",
+ "author": "Kata, from the CC0 mesh by Dan Ulrich",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [],
+ "extra": {},
+ "archive_sha256": "3e4c1b8bfa8c3a862dfdf63f87bf645aeb9dde2f3ad44e7456f9a2dea83d3b3f"
+}

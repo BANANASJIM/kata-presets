@@ -1,0 +1,35 @@
+{
+ "id": "body.start_jiuyuan",
+ "version": 2,
+ "kind": "recipe",
+ "form": "recipe",
+ "sha256": "da1158147e2862d61ddc10454a0c8763123a496af2ce4276c30dbc502d634cdb",
+ "source": "Kata sampled its own subdivision surfaces after studying Jiuyuan, Neverness to Everness. Measured regions include thigh and arm bands, left hand. Inferred regions include torso, covered calves and feet. The opposite hand and foot are mirrored.",
+ "author": "Kata, from the CC0 mesh by Dan Ulrich",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [
+  [
+   "body.neutral",
+   2
+  ],
+  [
+   "hand.neutral",
+   1
+  ],
+  [
+   "foot.neutral",
+   1
+  ],
+  [
+   "curve.network",
+   1
+  ],
+  [
+   "body.start_jiuyuan/arrays",
+   1
+  ]
+ ],
+ "extra": {},
+ "archive_sha256": null
+}

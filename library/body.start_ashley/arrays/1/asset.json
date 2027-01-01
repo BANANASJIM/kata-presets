@@ -1,0 +1,14 @@
+{
+ "id": "body.start_ashley/arrays",
+ "version": 1,
+ "kind": "data",
+ "form": "value",
+ "sha256": "c743e1a8729d95047bc03687e311f88589976aaa132a042389cab968c88547ab",
+ "source": "Kata sampled its own subdivision surfaces after studying Ashley, Silver Palace. Measured regions include shoulder, rib cage, abdomen, parts of legs and left hand. Inferred regions include hip gaps, forearm, thumb root and ankle gaps. The opposite hand and foot are mirrored.",
+ "author": "Kata, from the CC0 mesh by Dan Ulrich",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [],
+ "extra": {},
+ "archive_sha256": "2023d2e9e76c896ef2163783bf9a88316ff38ec8215674e80cd1fe931e252ba4"
+}

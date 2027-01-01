@@ -1,0 +1,1438 @@
+{
+ "schema_version": 2,
+ "kata_commit": "40ee008ae85156f11847bddbb4d35cb931cc1b3b",
+ "openings": {
+  "head": {
+   "neck": [
+    2399,
+    2400,
+    2401,
+    2402,
+    2403,
+    2404,
+    2405,
+    2406,
+    2407,
+    2408,
+    2409,
+    2410,
+    2411,
+    2412,
+    2413,
+    2414,
+    102400,
+    102401,
+    102402,
+    102403,
+    102404,
+    102405,
+    102406,
+    102407,
+    102408,
+    102409,
+    102410,
+    102411,
+    102412,
+    102413
+   ]
+  },
+  "hand": {
+   "hand_cuff.L": [
+    88,
+    150,
+    128,
+    268,
+    129,
+    381,
+    382,
+    215,
+    214,
+    274,
+    236,
+    244,
+    200,
+    170,
+    225,
+    224,
+    350,
+    205,
+    191,
+    190
+   ]
+  },
+  "foot": {
+   "foot_cuff.L": [
+    87,
+    88,
+    93,
+    804,
+    805,
+    101,
+    109,
+    95,
+    98,
+    92,
+    118,
+    116,
+    113,
+    97,
+    105,
+    104,
+    103,
+    102
+   ]
+  },
+  "body": {
+   "neck": [
+    11714,
+    11715,
+    11716,
+    11717,
+    11718,
+    11719,
+    11720,
+    11721,
+    11722,
+    11723,
+    11724,
+    11725,
+    11726,
+    11727,
+    11728,
+    11729,
+    11730,
+    11731,
+    11732,
+    11733,
+    11734,
+    11735,
+    11736,
+    11737,
+    11738,
+    11739,
+    11740,
+    11741,
+    11742,
+    11743
+   ]
+  },
+  "torso": {
+   "ankle.L": [
+    11228,
+    11229,
+    11237,
+    11292,
+    11293,
+    11248,
+    11265,
+    11241,
+    11247,
+    11230,
+    11274,
+    11271,
+    11270,
+    11266,
+    11267,
+    11261,
+    11262,
+    11260
+   ],
+   "wrist.L": [
+    11363,
+    11389,
+    11394,
+    11433,
+    11406,
+    11413,
+    11380,
+    11390,
+    11418,
+    11414,
+    11426,
+    11398,
+    11405,
+    11435,
+    11434,
+    11375,
+    11422,
+    11368,
+    11379,
+    11367
+   ],
+   "ankle.R": [
+    11449,
+    11481,
+    11483,
+    11482,
+    11488,
+    11487,
+    11491,
+    11492,
+    11495,
+    11451,
+    11468,
+    11462,
+    11486,
+    11469,
+    11514,
+    11513,
+    11458,
+    11450
+   ],
+   "wrist.R": [
+    11581,
+    11585,
+    11597,
+    11586,
+    11640,
+    11593,
+    11652,
+    11653,
+    11623,
+    11616,
+    11644,
+    11632,
+    11636,
+    11608,
+    11598,
+    11631,
+    11624,
+    11651,
+    11612,
+    11607
+   ],
+   "neck": [
+    11714,
+    11715,
+    11716,
+    11717,
+    11718,
+    11719,
+    11720,
+    11721,
+    11722,
+    11723,
+    11724,
+    11725,
+    11726,
+    11727,
+    11728,
+    11729,
+    11730,
+    11731,
+    11732,
+    11733,
+    11734,
+    11735,
+    11736,
+    11737,
+    11738,
+    11739,
+    11740,
+    11741,
+    11742,
+    11743
+   ]
+  }
+ },
+ "recipes": {
+  "body.start": {
+   "body/torso": "92f8187c5fb95ab578c63175ceced3b8922f7737c1c8ba6e050414aa857bfa49",
+   "hand/start/cage": "759a11fb511f3ffc23997e3637dfc2af0fbe9b05bf25f86583db55c099f925eb",
+   "foot/foot/cage.L": "662b3a248508b52dbdd72a5cbb81e13b2ff551aca7bf7785ba8b47c3e0dceff7",
+   "body/drawing": "95e89c3ef08a98e26575fc1d808575bcb5ade956f63fbc7618f2432f6e50848c",
+   "hand/drawing": "c176a20df5cda8f7f40b781750788f50863982db18e404eeae93ee917b66d397",
+   "foot/drawing": "a3406a9836a7a021365e3990645db0692bd822e88b8e790dc0a7cfeb22a5254e",
+   "body/cage": "940a760eaea400736ce7f1c1ec45a271f71a1c759d313bc856d4924cb70040c5",
+   "body/skin": "d42b1c221890a1f5fe5786069003b7f385daf859a89175326b8dedb0a34ee477"
+  },
+  "body.start_ashley": {
+   "body/torso": "a3ed2db5b3329604ccfd0d5724559e68710301aeb45711ec5ff778d5fdca38a6",
+   "hand/start/cage": "2b5b39b90a15d1aacbb466a44998bc4d77cd3502db5f2811d9b6685e9bb53be1",
+   "foot/foot/cage.L": "2e28ccda74d5c155a166ff913aae2dc58c9682685c5dfc696fb3cf14290e6c8b",
+   "body/drawing": "a699dc215ca8e0067cc685ceb7ce2f14765a6af3a2ad4dd0c730af160a5e2b30",
+   "hand/drawing": "7b75bdfc5eaf4024bf75c53a76255b126aeba29455b1956a644af771773500bf",
+   "foot/drawing": "0e4ad87e3674ff762b60746675cc2cb213d6f9cd62a167e89b0db971fd4a8b50",
+   "body/cage": "bef100d1fa706c7acae71fec7ebb4e8718b161bfbafc5bc75072ee8c9d7a70e0",
+   "body/skin": "c5c8dcff3cb2998986317a18332732d0654b07f947d6043e3ab59422af10e67a"
+  },
+  "body.start_augulia": {
+   "body/torso": "8aeaf40214500fa3119f07b26f9f83920f08b2051b1aa9a02258ac7e648a32b0",
+   "hand/start/cage": "894fd4a2e637a68eb0a20b651c54918c72ee5c8a268566df8fb0f69a42a2b672",
+   "foot/foot/cage.L": "0a59a0d0ae1cd6a181f4bf8d2900d27604fe9fb5235333c0a58b7689dd8bc914",
+   "body/drawing": "c4b140d05edd16a0419c3bc73b996ed403ac66e1fb396fee435920a820eb4834",
+   "hand/drawing": "e7fd011619d251dce6ed4196ef497dd655f82d49a8b15a8519bb732d05a99e0e",
+   "foot/drawing": "32138d81be42c069fd10c9f6b703006226feec630cad845a52b9e92312d2c58a",
+   "body/cage": "275caf6e201caadce166f1d15956241d48d6c7c62c745546b15c5190255242fb",
+   "body/skin": "8daf6c7d0e844fbb3d1ba55f672b4230c6352d30d547bb05fcec0cdcde694f98"
+  },
+  "body.start_chen": {
+   "body/torso": "53b1799d2679d12bcb49d227c9a750b2b59d7b052d8d1c6b9101af641e43f426",
+   "hand/start/cage": "3a931963f302938f57f05799a16375103b0840039cbf69c543ecb7e904932bd7",
+   "foot/foot/cage.L": "7da9bf81265dceb8fae2e5927e0bc4c09233e831eece8a180722320cc51bb68a",
+   "body/drawing": "244f5b925f7aebc0561444400574021f7a55c6f3646913548e2ed5d93e7040b5",
+   "hand/drawing": "071a51fbc93a5fa0217479f99fc1c230947c7277c51cc763bc0d75fb17d81ee0",
+   "foot/drawing": "ef75439dee45f8baf4a6884305c8744302db1a91f480494161e86636a8f45d96",
+   "body/cage": "052d47195e2dfc7127dc4ed60b82d6b19f0c7c65413d99f8b83c1afd119321d0",
+   "body/skin": "2795b9177e77c4ae274369557b294495873969e15ff9cfeea5c256509c9be18b"
+  },
+  "body.start_daffodill": {
+   "body/torso": "92f8187c5fb95ab578c63175ceced3b8922f7737c1c8ba6e050414aa857bfa49",
+   "hand/start/cage": "759a11fb511f3ffc23997e3637dfc2af0fbe9b05bf25f86583db55c099f925eb",
+   "foot/foot/cage.L": "662b3a248508b52dbdd72a5cbb81e13b2ff551aca7bf7785ba8b47c3e0dceff7",
+   "body/drawing": "95e89c3ef08a98e26575fc1d808575bcb5ade956f63fbc7618f2432f6e50848c",
+   "hand/drawing": "c176a20df5cda8f7f40b781750788f50863982db18e404eeae93ee917b66d397",
+   "foot/drawing": "a3406a9836a7a021365e3990645db0692bd822e88b8e790dc0a7cfeb22a5254e",
+   "body/cage": "940a760eaea400736ce7f1c1ec45a271f71a1c759d313bc856d4924cb70040c5",
+   "body/skin": "d42b1c221890a1f5fe5786069003b7f385daf859a89175326b8dedb0a34ee477"
+  },
+  "body.start_daiyan": {
+   "body/torso": "c8f56e68c6c71a10ded00f685146606fc7cc2465690b121da872a82e1117a7ed",
+   "hand/start/cage": "7149d4d17c14e364f6040eb68543602dc0cdb1de45c642b4c4a64b167a3e4c64",
+   "foot/foot/cage.L": "e0ff56eb94b233d8c597c106e14c391d36d11a5c00ce452f6b0d188b3d078f6c",
+   "body/drawing": "4f4b2b5297eb5dc36b6910163901edc97acefa7910e6367094579b4a35d5da04",
+   "hand/drawing": "9404d014c6910f75c1da6656e914b3e0ef5c68c221f5b20a3ab414ceecc83b6b",
+   "foot/drawing": "b5db0a1d023ddd67c4bcb9b48201b44d87de585b5e4511eeb2b8153943b73649",
+   "body/cage": "b22d228418eb56d94e9e9a7b2cb01bf514372e910d640e03e8a5b853b5da95b1",
+   "body/skin": "7eab35d81ae31a27ffa43976bb3fe9431add893a4e16c331ce9722d5f4e51653"
+  },
+  "body.start_eula": {
+   "body/torso": "95003667dd05b6ebf18ad2160f550ce7604cef6174e1cdfc9c62224b3b8983d2",
+   "hand/start/cage": "687490a97113c7c2fb2df1c8359b53bc3eee9e405ebe5d28176d6dfd6a0019fc",
+   "foot/foot/cage.L": "489b8c45432ea2c53ca40b1080f32dc9d5b2d44c552ea7516b4681077fc74a45",
+   "body/drawing": "f910ccff60006b9c681b5f8ed8f4c27c8cd51b79f21909806f66efe35daed72d",
+   "hand/drawing": "5969f284117a51fc2e4693376a777424a1dbfa4ca71c3ec6f181f8e1eafef772",
+   "foot/drawing": "6042c6a78dcd5d53080ea51a7d1393fa439a460db1b91f11d750c15d631369c9",
+   "body/cage": "84c200a5ae70c06fefb4f574bd45c053074169d1a213055d1fd89669e6a76278",
+   "body/skin": "eef1fd0eca0195442a7b8c5412d123975bde1c43f47cb1c91cd4ebeff4855886"
+  },
+  "body.start_evelyn": {
+   "body/torso": "66c073e2c247aac1642bb127d82ecc95985db582097716fb66251baa7f0664b6",
+   "hand/start/cage": "afd7c38505e2c51ec2c87102a0686fa82e1fe623c61530f7b785064afef6162e",
+   "foot/foot/cage.L": "93499f810c146770a41d9e97d33e42b39932720d742bea2fcd303d4de8102386",
+   "body/drawing": "843c10d308f01187f2c5f0217828afcd14e55413f0bce65ca112b81698a07819",
+   "hand/drawing": "c20dcaea55355b34f3be5c0c760bf1108abd94cd4f23e997006a6323c4b1849a",
+   "foot/drawing": "768ebbb93ad9d6f26ca283a799dff6135e825c5f853db4d8cc0c18a239fcd7b9",
+   "body/cage": "01a1107d5877b79b35336f5f613228368d3bb42d22fccfed938c49a724622c50",
+   "body/skin": "917156a948feaf8d533a071b909431ee6c55252edf4a511e14a96e7e1719665a"
+  },
+  "body.start_feixiao": {
+   "body/torso": "de6a265552302ff7e4db3d6db0f93fc3db027856c2403ee060d647d037ec4f41",
+   "hand/start/cage": "ccd27efc52e80038c18d69b4a87bf4109b966bd2a6a5a8aaa8e0f6a3e13d9cf7",
+   "foot/foot/cage.L": "21d8c9da179bad9a16f4cfd12f87ef213638747afdab04c4341c6330916b2d45",
+   "body/drawing": "a3bc471921d0c0f38debaaaafe1a5997fafae78920ce5fcb6f451b1af6bbf76f",
+   "hand/drawing": "209cb25ee861b9a5f92403f35853efe09481cb5b4f4aa14454e6ede1420a47bf",
+   "foot/drawing": "8bad6a3741deea241bfe97fe4aa0f41b30faa6fccb657a0758ad9d56622f17fc",
+   "body/cage": "63cf011309c8a5cc5281db517cde42225589f411d13f0c2c0ac095415386061d",
+   "body/skin": "ad48ce1886b7ff2e436b34cb31f61ef02b7a571ff8885d4be414ad6867cd8e33"
+  },
+  "body.start_ganyu": {
+   "body/torso": "2a2932cd31b21d97c48bf29b6c35dca2892d4ff87c4affd3d5dcfc9786e2e7ec",
+   "hand/start/cage": "d4910400a8f8934ec77333cd853df773b1045f12c6da990d151182d06690b57a",
+   "foot/foot/cage.L": "44ee6426ffb18cc264c9f0e2e6d598e530aa7ce2b92025d71c5be4a339dfb49c",
+   "body/drawing": "4d5a457ae5ffee11a01db3479fa6ad219c5075873f28dbab4d526b785af88ae3",
+   "hand/drawing": "07edb1a96f759d0f1697329a62a233d1b6ae24b42ddd2142f4ecb08f384b11e7",
+   "foot/drawing": "47c9e02fef4a21bb8de07a4f30f93cf4df35bfd2a130bb05d6a55fdd5d57c86e",
+   "body/cage": "a7d7f2a6343e9ab07b6d49613597a63f13923286b918e3ea9ee734a6bb5ae790",
+   "body/skin": "b4ef18497198dc7c413b4254a1719d7ee2f24a9f741d1eb93383046b022daffe"
+  },
+  "body.start_hotori": {
+   "body/torso": "5aee746945d7fe5839793cca239e248b80ed79a543701304c069c73304612752",
+   "hand/start/cage": "8fd4e0afb2a00b3cd46729e4ba4b4ba483257e8ec48b84a02c2f12562bd30c43",
+   "foot/foot/cage.L": "c627abc8cee07ddae78cc0a33ee4deb096bd37dddd815919db370af7b82597ed",
+   "body/drawing": "9cebaa41833c0f971b145fcd77bdcd2cd331999530b381d3eed0f10dac611f80",
+   "hand/drawing": "a02edf20449578ecf962fab083f1af14024064d645e3a73e55b4252f18a7d9bc",
+   "foot/drawing": "7c6837dbbf2644e65cd223cc24189d1967e6969a139bd92070a66c3b4cbfbe0f",
+   "body/cage": "52e31463ffaf78db51bd9a2a9019382532b0118cab8bbd4cf8ee10fdb5b583c2",
+   "body/skin": "d9d5daa8c4e888a1fb9cdfae759dd29f1490a380061fc097c7742d4a52565d0f"
+  },
+  "body.start_jiuyuan": {
+   "body/torso": "6f4ac13d4bb19737e8c96ee74710ed7a845473a74fbf3d62bb90991174e3cbf1",
+   "hand/start/cage": "29421c8ce6754c06d13d2bafd4fbad51292ebf07cd1dfd123c0b7f3b128a7ebf",
+   "foot/foot/cage.L": "641b8a8bb594ca08f96935a845667c3dedea63c5d0da6f0a443dbe6e9a958bd9",
+   "body/drawing": "e29c0852cccd1691057ef5179a891aec43d12a3b8c03ac66b6e4ff78d53f0665",
+   "hand/drawing": "9608195553229ae2c2e6e00d7e3ebdabd19af98751738ecb6d0fb346f911af56",
+   "foot/drawing": "1ae089c689718c83dbfc36baf4145591b146c360170dbff5c4f77263259eb1bf",
+   "body/cage": "ea6bfced23cd7e4daa068df2a6c2a80a47a1be2d8fbf8618018c61da8647c051",
+   "body/skin": "a5f9d1496351385fa051d6f5f540fd971689180da8006ad933b76f992218a8f9"
+  },
+  "body.start_mifu": {
+   "body/torso": "00294c43996654841ca64874dcd2ae0d99b1e1e61ce6a506f357235c1e53e480",
+   "hand/start/cage": "2765069d87d9c2e080b1cbbdb601938d2ba46c3a5850cfb87e80ec4c42d1fb2a",
+   "foot/foot/cage.L": "7f2998eac83f2b51a619be57ee637cf52566f9fb6417810817f9b8fef1079abb",
+   "body/drawing": "13d09195f0c3174d19081466127818c0b65d6ee93ae2a5b8359fee2743ed0aef",
+   "hand/drawing": "909acc015a64660f487c26e111ba7f25a7433c652bc4631811b35c1bf6b6a7c9",
+   "foot/drawing": "6b5f0f6a2543f85785dd803b6e71dacf5aa18dbf65a09209d79800352eaf910a",
+   "body/cage": "f891dadab5e81c2598946ba70c1b1da0b392c6edf0dcbfe45fc85619b1ecbaf7",
+   "body/skin": "a939e8e8cd81e13f4e5fe5b8198fa8025ac872a44aa0976467924300baa8038a"
+  },
+  "body.start_miyabi": {
+   "body/torso": "da89c22fbb7a2f6862541724814bdb06ece6ea4cc889bf7062a063994c617bb5",
+   "hand/start/cage": "e5999d85f4952f54c2d5582137e309dfcd65a7e220eb5443257f6ca476982d42",
+   "foot/foot/cage.L": "01c1fe93af2e4dbabb0dab9a05ef32a28aef8112b87ee998035b99f6cf321e98",
+   "body/drawing": "d0eee459b8877bab96eddaac923c1a5cc3271fe49c1c58fe5c39efa7107e8622",
+   "hand/drawing": "fb69b4c9afd1c124c3b87b62b3df740bb72451f1959c86a4f8d31aaf6bff3ae2",
+   "foot/drawing": "2566ff2105ed5b409aebab2b65295bf93690af80d1892523a8a07cd35bf60952",
+   "body/cage": "28fb1f32669e12ee0c63286ed424f814f1dfaae85191e46708898692c17cfd75",
+   "body/skin": "90a6dacd63605e686f370745858c17d30c06f74a1c33ae0f77f5573a854b7f67"
+  },
+  "body.start_nita": {
+   "body/torso": "3fedba3295f7c12fbf8700fd7456561603453f5d2b8e727be25db0f6cbc3ef1c",
+   "hand/start/cage": "1fbd46155fbda4926e12cf7418b4ddea9f77d7167f2dce5dda92d01fc38c7a76",
+   "foot/foot/cage.L": "3c27e07fa99736f55d5aca174bdf183b6aa1754a9f88081c814588f7005eef83",
+   "body/drawing": "723b8fb034106bf7191050e0918bb3f78f551c7d2158ccd05e8b0fdd1b91abb2",
+   "hand/drawing": "ac2e96032e23dae642a2899db3f2369db6664d32125ed408b26be8c5a968e6ac",
+   "foot/drawing": "d6af98aa052bce17d79feb4dc419f25641d026e98721949be2d4473825abd6c1",
+   "body/cage": "81d31be0175cd2be0b66fd7fa9e24278a49a7d82bc232a560ab2f4c41b23555d",
+   "body/skin": "97197171f7f68ebaf0551ca1d471c068d52439682a70da70beb9f46c51c10d2f"
+  },
+  "body.start_qu": {
+   "body/torso": "bde0c2562e2b72b995623464327f64600debb247c0779e2bc26680dc8fcb384e",
+   "hand/start/cage": "6990affe779e1a500940a7489dcc4d9347c58b40d1dbee4531f0b4a3259cacdc",
+   "foot/foot/cage.L": "b852aa1cc2b558f41369567d56625799dc718b043336f518a1f958a114324459",
+   "body/drawing": "956d8b2fa1e1c5d2fc9672c805956658beac75a11a9466ee7b6e95d5caaa1635",
+   "hand/drawing": "501cf9ae1cdb804ae1fa082805a7b8a2693d2949e27c192bd1c709fbedcc8e3a",
+   "foot/drawing": "747d7438bae98ad8d25544aa4b24385d75f4f6764f4e9c270631c393a3c030aa",
+   "body/cage": "d1360e6d6b81b7be3d12e686a9eb21faaf94bc8b6274838756788572df8615c1",
+   "body/skin": "ace8854349ff8eadf477dc1fba227dbd235138e4610084635d6d817c6c7a9494"
+  },
+  "body.start_rosy": {
+   "body/torso": "62387f2239c5b5f0286254aebbd3c59bb8e456b7910c7de5b62aa05551ee24d1",
+   "hand/start/cage": "ff3bf3a7f45ff74c1669c588652f6a7d586a6da96d771f5bf871050f7147f112",
+   "foot/foot/cage.L": "922b3f4aebe5ad3ce7c645c418a54d13daca9b16d9f35b9d4f279be4e2051d67",
+   "body/drawing": "1de4d80e87468dbefd65a49d5ba745db6d50edcfe44a4e16690ceb7ca5af6a12",
+   "hand/drawing": "59b9c1bb0618051820ccd0a95c191a019716b85d2abe7e001a1d4c70c2859c79",
+   "foot/drawing": "cb3ec49132f0c7ea1cded70b551a9ff9cdbe780820d0a3138e70bdaeba32f457",
+   "body/cage": "af1cbc926b9373f9717d17e50200e1a840be09993fb4d5903f6b56a40e296b43",
+   "body/skin": "9e4c71c2abef39a8a57bd7beeed4ab75eb87fbf70926f6e691c26939250dc2d5"
+  },
+  "body.start_shorekeeper": {
+   "body/torso": "25e4c7d2e2745b38802bfbd3deb410ce61e81d0d95732e86444dd9bcbf91a757",
+   "hand/start/cage": "6f53adc41676b467f4485aa465b5e98170f1f00c4df2d8d0cb6a12f482aee7f0",
+   "foot/foot/cage.L": "12f09923e2064e3af9561512645eb70b40a713b5d8aec0e4990eb7d0e1ba1730",
+   "body/drawing": "492151bb428b82e1f6e9d964b7bc929d024b147de010968ed48e886006ad2666",
+   "hand/drawing": "ffd75f4a5c0e612983d044fb1686e577f11c54895c0f993587f20fafa226c116",
+   "foot/drawing": "2012fc941bb7f96fceae1e1dc170ad80d3c45e0eab260d34125a7ce04b2db654",
+   "body/cage": "b9d9975791f6ae335af3e0ba4fda26c542a8d7aaa238453434fad57e61479837",
+   "body/skin": "9e0019fb5225d1863e2dc0d0bad632bef487768a65f5f11cfcfd7ec0e4dc16c5"
+  },
+  "body.start_venus": {
+   "body/torso": "ec1a41a9bcb50ddae10df73555c5538d71ca909c9cb251bdfda22211bb4c36fb",
+   "hand/start/cage": "b46393ad1b3ee615f571bbbd550c56a6752ebb2dc9f3673514cf2e51cb98d5e5",
+   "foot/foot/cage.L": "14a37bf764a50ac7da1d6fd68890474269790a4bf6ed1fbaaee73c413bada1eb",
+   "body/drawing": "53ff715b92cd4968860984065f83b528b97f7ded83e6fd4ba9787f63b6e092a8",
+   "hand/drawing": "3d4c6e745eb92cec075050a4ed71e2e61bdfef995716778dd8dcca45efb99f8e",
+   "foot/drawing": "2ae24cfe0e808e30d081337658b2fa447c802ce393f057dc2c3bc0f00568caee",
+   "body/cage": "4c5d2b704da304a1ba787ea39cb0960a4e6da99bf0eee73eefb8fce97faaf87c",
+   "body/skin": "c3d2e79543f3eac9cbdf6cf10c36b8b552e7811787d07e4646bbb9158fa634a5"
+  },
+  "body.start_zhu_yuan": {
+   "body/torso": "8702e80dab813f1145749c69a587cf66e05aedad11fd32ec99d64780b5963b89",
+   "hand/start/cage": "346c425f5411ed1c0cb5e98a8da054a9caacb84883c6fbda116b80c7bf68b5c0",
+   "foot/foot/cage.L": "ccf61838a6335ca08fb55f37a2f75abfa1031f12dcef59c6281cc5dd84aadc07",
+   "body/drawing": "f48e9b2326ff7cc4ebc974a101ef6bd2c4b90ff961ea9abf8c3cd57d19992937",
+   "hand/drawing": "04981bfa1326f40672d748d1e76e8642f2b10761523f86c7c18dc70ad0dff8e6",
+   "foot/drawing": "a40a98a0e6b6127057df437ae66fb78180ff5e140c38294fc0f95bb4a7dd2445",
+   "body/cage": "fa508b6cb743095a5e4543490ccc78849d46cb66e28698ec377138a637e94a54",
+   "body/skin": "9104583d51c181061142d18fabf6fbcff8d3c313275d9495a620a55ccc03193e"
+  },
+  "body.start_zhuang": {
+   "body/torso": "2c328c0a0eb0b4b3714a14bb0e32de55d4952e6e1571c371db64fb761b4d6921",
+   "hand/start/cage": "719fc3d65c93e94a5b439c8666b063932eff463e85ac7233f516b6c750695109",
+   "foot/foot/cage.L": "98f61acf7c3f2877a0e2ebc90e0d2d1c9e0173345b27c1de44459fcd79f7178c",
+   "body/drawing": "dc467d36bca00fc7f2e6905fe6839be1682e69142992c8642c854432d25d9f2f",
+   "hand/drawing": "6937a904ca5ab172cd6de221107d19fd2b54f5f628cc19857e2f50336a4504c1",
+   "foot/drawing": "39d0d82094d529255225b7e0451bf342dbbf3cc54d8a045af03ba3bd178451a9",
+   "body/cage": "cceb7d624c62143044a603efe8ac384b886aa1ca89d40965cd50ad40ac1b1678",
+   "body/skin": "7ef6dc48cd4a4bfa0aceb9955e50e9366d728bd93163c4de28c012c8a175cbaf"
+  },
+  "foot.start": {
+   "foot/cage.L": "97e0c40a8ee8b6632dc37bb40634e262dc4911f6366c026dfa7d2d0d94933c00",
+   "foot/curves": "ab65022f7249b88dc898853472153c09d2be0d600940854d9c286e18407891e0",
+   "foot/skin.L": "c5c4fddfcf324b042136db0d2764b35df7013158b190c7b8690cd92875146c20"
+  },
+  "foot.start_belle": {
+   "foot/cage.L": "4d3256eb11ce459b70e0ab24394b949909242eec19c1ff82ca55fe956e26f770",
+   "foot/curves": "0a4073f04b3e7f47ab51387a3c27bea08772c9e2dd162771a0f19298a78cbc0d",
+   "foot/skin.L": "5310976292f71962617f248b1a9d1ba91d082b6f952b05c6f455e1d30f3732bc"
+  },
+  "foot.start_blackbird": {
+   "foot/cage.L": "accfa881c443b965b6f3c548faa789ee69109c34a18e3a5ff0d5a9564146c577",
+   "foot/curves": "fea3b0b490e6bcf34cbcac3faeb7a1e99197c1ad39d3d9fb5d2402841f7d627f",
+   "foot/skin.L": "f99ff93fb306f71bad6abd4b79bf747db845d6a86cfd02fbebeb887631c13d50"
+  },
+  "foot.start_clukay": {
+   "foot/cage.L": "83fe3ff24a200914d10fa2c5f02c600f6878444d021f373b630ae95f97decb58",
+   "foot/curves": "ceb070176cb5383b5bb57ec7de46cb9ffe6dcd8660e5554070fb010abb1f4f59",
+   "foot/skin.L": "4ab79f4bb314637ddfed0921cbef380987cb09a1efd322e120c6340183ffd437"
+  },
+  "foot.start_hsin": {
+   "foot/cage.L": "ba545e1766b5252378d000a81bf0b90bc9d37a3d433b821d04bbe210051b36e7",
+   "foot/curves": "c7eaee7a1544baba1551475aced4433d8e71ca719c23bd28f69d03a27bc85dd7",
+   "foot/skin.L": "b9b96dec1545c29e41f86757ed564d7afcba1a5269a8dc74fa47c21c0b72ca6b"
+  },
+  "foot.start_jingliu": {
+   "foot/cage.L": "f5bbae294b7a6616f112d5304c469b83e2e606ed5e25c29513aa4bc23b17a5c4",
+   "foot/curves": "f663d857a9e9199233f86e3feb9bc286294d7e040dddc3f874aec5c7c78fc161",
+   "foot/skin.L": "beebbc6bbdbf1b641e5ebcb1c3c2ed4468f0a7c79a69aa41527a4d6ac1790313"
+  },
+  "foot.start_mavuika": {
+   "foot/cage.L": "6d0adaf44012c10e8790d36193b587113fc420a1e528a4c8139ab5834ee15517",
+   "foot/curves": "7eca58fb120804717a69f7730ecc4348d3feb7e74e18879f6af2aedc3231c2b2",
+   "foot/skin.L": "df5584647130d02dcfac5a5221387851aabffb0548348bbb936339e91ce8737d"
+  },
+  "garment.start_jacket": {
+   "garment/cage": "ab837569f4b59e28144da2a17fad4957388002fa1028d3288eaafa6d846468ab",
+   "garment/outer": "5dec0e5ff29db7a099df6c7800dcba0da4120a2418d1f0692c5b633554551860",
+   "garment/shell": "0388c8551bbed4a86fd3679ab82047858a32eda090b5795bb30c0a70364e018f"
+  },
+  "garment.start_skirt": {
+   "garment/cage": "a03796d65ff3208754af25177ca8591d874cf9212ca55f1d1d356074c4bef547",
+   "garment/outer": "ae7f6857936638ccc61bc7581b33c525ee17e2d99b859274d065930995bb3457",
+   "garment/shell": "48bd5ad3321eebd198e656b4e68517e9fe286ccec32df7b26af0f833a7be0371"
+  },
+  "hair.start_changli": {
+   "start/seed": "00b2f1d711df279474f1d33ca8ab790e98b3c91367963b7acf3e5c0e4702becc",
+   "start/cage": "10b708b31f6c14d87f87e17dfd39c708e523605332c980323baf66e8fabf7192",
+   "start/teeth_upper": "3e3e671fbfdfd8e6a9dcf53a45c77f36e8c2c8ded7e333eb49f58fcc00e7e0aa",
+   "start/teeth_lower": "e0d560cbdfb3277510d1be65d639344ae22a4281cd603dc33fa9848932ec8fc4",
+   "start/tongue": "6fddcfd11dbaee921e599ae83f56ccd3190dcd39ef95bdb1282b23f0d9fa3301",
+   "start/seat/teeth_upper": "9fd4ef90080bff863e25b8a8aceab722031dc462190c945419c7632f765757c2",
+   "start/seat/teeth_lower": "790dbdf44297f32167d0f8ab258867620ae58778f75e7a7ee0bab85f6cc10e4c",
+   "start/seat/tongue": "317724340a30cc20138cefeeed6e630737f334171751aec0799bb06f06324941",
+   "head/skin": "50ddd1f6748e4bda2a0b82f21580b7a210e89c3cf41b030eab89f94bb4a5f15b",
+   "rails/inner": "1690e68ab7d0f4f80bcf4db89f23e98ba0d8b1343d185573e2eda2424614df6b",
+   "hair/inner": "35fe2fdc30a4ca1122cde62ba793d23db602f3cb18d8702bd277ad61ab30b3b6",
+   "rails/middle": "50cc802ccc9bd264d0e86c6c5982e65fdfae4a7670222f066496843fd7e0d0ca",
+   "hair/middle": "b3af963a79b83b485318b7f342e09600635d6e508df52dc981cdc8eb0e3d56d8",
+   "rails/outer": "9631f40bdc5ec3b42aa491dc78fed3ce2dbfcf173395d328b3b80ed98511f70d",
+   "hair/outer": "23713b1be6cc3c964f0c911b371c699e531b9a976ed6e1aef23621047ee85ecf",
+   "rails/fine": "331c391e0fd66d39b759c101d1c3956f970d6fd3dabd26e76b7ef76246d3f412",
+   "hair/fine": "9fca1872887572e589e3b6499bba1a724f57300b38945513de21511d562ee169"
+  },
+  "hand.start": {
+   "start/cage": "51a913500401169c3c3b68400e17af84a39515ca3073f0a970b478d6148713e9",
+   "hand/curves": "e159c700eb6c77031829bc504759a681adf98eee9575e6691084576f747b0c1c",
+   "hand/skin.L": "c84381085e688b96a0a5a4e429eae31a092e0a99cc3f3d24b37b68311ced0ae1"
+  },
+  "hand.start_changli": {
+   "start/cage": "0c46934a38556970ad26bdfaedd3e63c971f5f9014528668668e706ccf78d211",
+   "hand/curves": "b0d8999661689bf8ae119643daca3559157f43815506b51f79c3cd468f49f6e5",
+   "hand/skin.L": "ad66d2d0cd2caf2d0aba75d5866f0acd25bd4ff599e05c7331aade2f880b567f"
+  },
+  "hand.start_clukay": {
+   "start/cage": "1fa752d4284e61bc6bf4930e1fcfcef6de45ce0d19326c8377770503a27dd621",
+   "hand/curves": "134159aec1ef27a2030bb1fbc1fc02ec963cb1e067d7c8107708f570193a9b02",
+   "hand/skin.L": "9d6972dac6cc25616055d3b4e19816709d6522ff2a3a601b73ba59c2ecbc2e45"
+  },
+  "hand.start_qin": {
+   "start/cage": "a201c08648dd099be2cb0d816472c2743298ab16e1db5d7d7e6b43a4b7f6a392",
+   "hand/curves": "89ca8329648591dcf23a7cd9eaf786b873cf83a44ecf6c884b51c1478c1a3da7",
+   "hand/skin.L": "02ca03cd8400ee1cb0edcb944b015d0f3ded192f70340a5fe943762650379884"
+  },
+  "hand.start_yae_miko": {
+   "start/cage": "99827cd51818b6740366cf62f8920afe6114191d2f697242c41dda2187a29fb7",
+   "hand/curves": "65bfb75ee68e01b4529110f39e5f7688d88e5ab9468d0297af323669cf3941c2",
+   "hand/skin.L": "6195caabc82c093c678d92ae285d231681a6c145b76b6ea32d020e6fd1979a03"
+  },
+  "hand.start_ye": {
+   "start/cage": "f1bbe88ef01e98e5101a09e3a5785173597d440bf46e947eaea3fbf6a9cdf6a0",
+   "hand/curves": "b2f46be524d98c9908f500c5018b038b4d6211ec7e2ca4b3f4e0496967a69e75",
+   "hand/skin.L": "7593f3d2ff6d6eca57d8e90814baecf2a7604e3eca6f749141c496bdb6c8e2a6"
+  },
+  "hand.start_zankou": {
+   "start/cage": "51a913500401169c3c3b68400e17af84a39515ca3073f0a970b478d6148713e9",
+   "hand/curves": "e159c700eb6c77031829bc504759a681adf98eee9575e6691084576f747b0c1c",
+   "hand/skin.L": "c84381085e688b96a0a5a4e429eae31a092e0a99cc3f3d24b37b68311ced0ae1"
+  },
+  "head.start": {
+   "start/seed": "00b2f1d711df279474f1d33ca8ab790e98b3c91367963b7acf3e5c0e4702becc",
+   "start/cage": "eca61ceaffa87a8044e1d5e3d347f90da20551db05c0922034fd86e3e5749700",
+   "start/teeth_upper": "9b0be0a880497bfa6baae40ec67d8835108cd8410252a73721e9aa3f0e2f888a",
+   "start/teeth_lower": "87f726f6c8182ce1e73fbbcaeb7303cd67c4eb22ac80f150c4c3b8a928254c34",
+   "start/tongue": "1cbdad0fe98707e71fb2b1bbf2f58ecd04102cdbe0d2a88ee31ec09cc8b6ba36",
+   "start/seat/teeth_upper": "328292b46aada8f1adf3cc51370223803a2c7be312cbbeb9c2090f41d7d8bf41",
+   "start/seat/teeth_lower": "69c2027e931a94dd65e90680bc35348dc5d70c74b53bfb74524f909e73477d1a",
+   "start/seat/tongue": "0bd9b7d6ba7f92e5418ff804dbb7acdceb468690590daaa731c794fcb235929b",
+   "start/skin": "79289eb27e206e277f85a244d56ff822ead5b6953d0f72af1f5ea4d422c98f4d"
+  },
+  "head.start_ashley": {
+   "start/seed": "00b2f1d711df279474f1d33ca8ab790e98b3c91367963b7acf3e5c0e4702becc",
+   "start/cage": "7a7b1f8dce3e9d28bcfc42f67954fdcf9638015e67344ee4464193433045341e",
+   "start/teeth_upper": "406144f17b1b06ecf25cd0f507234afc32c4ffe93d0b1152bfc255ed20c0c5b4",
+   "start/teeth_lower": "313710fabf818c3c79a93132f35d8b73bf070b8c176d22aabfff7e2a82434fb6",
+   "start/tongue": "7e22821b0759b12a573dc91f69d97275ff2e2c6ad145b50daeac11f6e56381a8",
+   "start/seat/teeth_upper": "da93a0c6055f49804e8e44a2613b3fd9d42a35984aad326ec5ab7cec174dfad9",
+   "start/seat/teeth_lower": "42212480805b079732b580a61abd3d705668bc552a90a22471b63d3cbb2a32b2",
+   "start/seat/tongue": "6b76a1b3a1b468efd4f1e65c5024d04391105b16eac6c59bf43273a091515721",
+   "start/skin": "e587e17e28db98ce33435491c1f7829eca2df93f607b4093b3984c59d606ecad"
+  },
+  "head.start_changli": {
+   "start/seed": "00b2f1d711df279474f1d33ca8ab790e98b3c91367963b7acf3e5c0e4702becc",
+   "start/cage": "10b708b31f6c14d87f87e17dfd39c708e523605332c980323baf66e8fabf7192",
+   "start/teeth_upper": "3e3e671fbfdfd8e6a9dcf53a45c77f36e8c2c8ded7e333eb49f58fcc00e7e0aa",
+   "start/teeth_lower": "e0d560cbdfb3277510d1be65d639344ae22a4281cd603dc33fa9848932ec8fc4",
+   "start/tongue": "6fddcfd11dbaee921e599ae83f56ccd3190dcd39ef95bdb1282b23f0d9fa3301",
+   "start/seat/teeth_upper": "9fd4ef90080bff863e25b8a8aceab722031dc462190c945419c7632f765757c2",
+   "start/seat/teeth_lower": "790dbdf44297f32167d0f8ab258867620ae58778f75e7a7ee0bab85f6cc10e4c",
+   "start/seat/tongue": "317724340a30cc20138cefeeed6e630737f334171751aec0799bb06f06324941",
+   "start/skin": "19a150704268d4647bc85997ac7b1570cff987a48b388069f6fa4b4fe487ef5e"
+  },
+  "head.start_haniel": {
+   "start/seed": "00b2f1d711df279474f1d33ca8ab790e98b3c91367963b7acf3e5c0e4702becc",
+   "start/cage": "7c24a76c8074ad37b7cc6fb414ac5977532c3eee30880ecb4840811358d9f3b1",
+   "start/teeth_upper": "1a2d093215276b01827b8d53c2556c381251692ddb6230d65b97bec082fda2dd",
+   "start/teeth_lower": "59b27730bcff04ef8b692c4c3c1bf2d546398705b40359c7af0b1b0c2b20feae",
+   "start/tongue": "f3d8cd78b4ea80fe23f4e08d1e02a94dbe308552342d264be19c0b96ed73ec45",
+   "start/seat/teeth_upper": "953256f08bdf577ec59c72f5a2e19a5657aaf2c9a4e2dde8d256c0670841c219",
+   "start/seat/teeth_lower": "f3a72fcef53f02c998f16a6e653399b49f3b5cfc6e65467453e08039261d4676",
+   "start/seat/tongue": "8130243d27316dc58248ffa54f44747751c7fbc8eaee4b661e06d1c7171fd68e",
+   "start/skin": "3dcc3cf1f267729553dde7d04161c2916b6df3afb79fc1717d308d776ff240fe"
+  },
+  "head.start_nelly": {
+   "start/seed": "00b2f1d711df279474f1d33ca8ab790e98b3c91367963b7acf3e5c0e4702becc",
+   "start/cage": "8d916ef5095466ce07c5c872c1da365f47fe89f153bd79971b37cd60b507d2ef",
+   "start/teeth_upper": "88886d05822ec5ca7e64a29c342ffaffb63d1c86c64701b8d527bc30416b6072",
+   "start/teeth_lower": "4c252da4ded77bfc57deebd350cd609f439af3c5f383ab1c70ea9853d4657bb8",
+   "start/tongue": "7dca4acce00f1d4a0d50ed2192caf5a2ea79aa3abc9e5bca951f5cf27fa389b8",
+   "start/seat/teeth_upper": "9c7a03ea91df4c41926a197742322c78f102f3ae684cd5d4d5d899d5a94a97ab",
+   "start/seat/teeth_lower": "b2c53fa501170cf1d53459e5820261374728a3e67c21adc6174bb80c079883e2",
+   "start/seat/tongue": "0921eda599a79064342072ea00c25580d6e2fd7776a5cb689825651409ee18ea",
+   "start/skin": "04ae61b54bfda0bac59eeca35e9629623ba0a5c1a27038eebc626804c6459a3f"
+  },
+  "head.start_pelica": {
+   "start/seed": "00b2f1d711df279474f1d33ca8ab790e98b3c91367963b7acf3e5c0e4702becc",
+   "start/cage": "3c7bf475f6d5ce9e248ae2760ffa9064d5799a76a3df5bc0f5f3c25893467236",
+   "start/teeth_upper": "de62e5229a4997c41b94c10adae85e9aa033833aefbc778a374d55f7815236f3",
+   "start/teeth_lower": "6d340a53542caf4ac42415a8f90a68bb2dcea390a5913aaca0f47b845a6df076",
+   "start/tongue": "6e4ea62b23158ff91aed6f9cfff610d394adc57eb80e466f9988dc6ac766f8c5",
+   "start/seat/teeth_upper": "7afae6da1081cdfbd681a3236169d97c23cea1f8885c0457790d1d523121ea1e",
+   "start/seat/teeth_lower": "34d2187d16d99e9545164b8fd3f11116a57d3c6e633b1ea13ab8fe36292303c6",
+   "start/seat/tongue": "b3529617c181c50f137acfda731c336938d011cd51ec12201fb587adedfae50c",
+   "start/skin": "bb80a45696db51e36311d669b5e7996f6fa66f64f3cf519d60fac87a839450f3"
+  },
+  "head.start_terara": {
+   "start/seed": "00b2f1d711df279474f1d33ca8ab790e98b3c91367963b7acf3e5c0e4702becc",
+   "start/cage": "9df9469137d342fc5fa1a3e2c000035389a246eda308b9b954940f2fb8f57a15",
+   "start/teeth_upper": "c92fb1598d0ff104f9f05a3bca60b6d0e1e2606aed05e13c0b89edf3627a5e6f",
+   "start/teeth_lower": "78289eb4bdca70301261d2dbcbacff6071edb5013a35221b95a71fb5bc95fc86",
+   "start/tongue": "d458715929c473360d15c61194e73a2ce2c9b7f1018de9a483f46fea9956f334",
+   "start/seat/teeth_upper": "efef03b15b326dcf54b5ea6c96e14d35409333d9b41e541b8dc09436e952241b",
+   "start/seat/teeth_lower": "2649996cf4ace9beb7a127a5c5d50f458f8fc84dde0d88f497ae0cfb775d2e1c",
+   "start/seat/tongue": "96ed87665f44d56c08ba6e299572b7bd9da3b1146c7ded57476a33f383755f28",
+   "start/skin": "9a4eeda0a1d62545318355c604fe60390a91a3e9a767bcb5be71d3f70f93b7eb"
+  }
+ },
+ "assets": [
+  {
+   "id": "body.neutral",
+   "version": 2,
+   "kind": "geometry",
+   "license": "CC0-1.0",
+   "sha256": "ed518a4745a987e6ad010c752a8910d978e83f7770523f357b31539b5c04b05c",
+   "content_file_sha256": "986e1a64eac6590e7f1352aca888ecbd3cfbf8110b4eee20198a0b51f1c7bb41",
+   "asset_file_sha256": "92bfe1b3a341ada1a91de03889f25c972d5d7e9b13d319a3ec228e8e8983f767"
+  },
+  {
+   "id": "body.start",
+   "version": 3,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "afa2a6291226d09a81edce18a3a479d1203711ee1f546db0382576873cf0a57a",
+   "content_file_sha256": "d8726e1bfa6c183f21c63b683678b590c57a352ebb77bd2744d6026d38b617c7",
+   "asset_file_sha256": "6d970704e1245dc09ecf40bb1c9be5bdfc9600681754d81d078db65bb6d3ae10"
+  },
+  {
+   "id": "body.start_ashley",
+   "version": 2,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "d790be60e2ebb6a48110ae0f559f77acf1b7fcc234cdb085c97b35e0d2609e1e",
+   "content_file_sha256": "02ae00771444ac89c0db9fdeae9a6ee0296bcba1d330acb8104bc260aa1e7b98",
+   "asset_file_sha256": "aacf17c5ad0745e86a5f58d7a59f64785f02514f34cab787aa1e1247098e5eb7"
+  },
+  {
+   "id": "body.start_ashley/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC0-1.0",
+   "sha256": "c743e1a8729d95047bc03687e311f88589976aaa132a042389cab968c88547ab",
+   "content_file_sha256": "2023d2e9e76c896ef2163783bf9a88316ff38ec8215674e80cd1fe931e252ba4",
+   "asset_file_sha256": "cb12bbcd9fe53584646020bd5e7277e081ce4af3b6db643475a6ca04ff1a49ec"
+  },
+  {
+   "id": "body.start_augulia",
+   "version": 2,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "62706b0e43e922b224d064159664932196c4e50d5527b093743428bc339de9d0",
+   "content_file_sha256": "a9114e20e243cd562332c2f8dbfa98589cc50b14760f8f398c3c7a563abc2c1c",
+   "asset_file_sha256": "d46c1c6ec07d3aece874d5505147ff3028e02bafda636632e6f148fe7fc479d7"
+  },
+  {
+   "id": "body.start_augulia/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC0-1.0",
+   "sha256": "e733706d3118393c4e4a0c39625ebf85cc7a0bafa66f785730f507490da15c3e",
+   "content_file_sha256": "11c5f8293d33936a67f6872ca7b4cb196c4f51500471a9ee118a587382b506dd",
+   "asset_file_sha256": "5d5c04de2abf4032e3fe9ffb5befcad58bbab7de6e664928221076e860cd321a"
+  },
+  {
+   "id": "body.start_chen",
+   "version": 2,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "5b8d56c9de41eb07628d2e9d64d30df25481cad7a0e89a3144ba2ff875354b4e",
+   "content_file_sha256": "ae8f9fe9dc9cb0563e44e0ba6e3035e22b2d4d0b8c58dd6e98114c38ee3913a7",
+   "asset_file_sha256": "65c5e0b405c2f7db048f057c70479621c0e7aa7fbbda98872eb705d398f4ce01"
+  },
+  {
+   "id": "body.start_chen/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC0-1.0",
+   "sha256": "3095dcbecfac0bab4448349b291a9ab1a99f754cfc62160a30b8c733e838f3e4",
+   "content_file_sha256": "5a7d5c67e4e7e70303136d8faab6ea0cff830e617a304fa1ebcbd5807a33d9ee",
+   "asset_file_sha256": "39f6e4ac90b3945e4c76a36cd922d55916e455ec305d1438c9a8556ca3a2236a"
+  },
+  {
+   "id": "body.start_daffodill",
+   "version": 2,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "3db68174f28c8ae5b5b3d74b9a9de48019079b2cafe5fe14f7ff73caeea83615",
+   "content_file_sha256": "a339c281ba11665ed3f52ed6a35e545de13cb0e4371721a7acfa59d8d743da99",
+   "asset_file_sha256": "3982c47cc4ec2b396c681c6dd9b8dc8a4ca48c0539c3a2a715a90eb9be9080bb"
+  },
+  {
+   "id": "body.start_daffodill/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC0-1.0",
+   "sha256": "618cc2879f5dbd33c093346e0b6bd9221ff1222be196bd15bcaad0967ce650f7",
+   "content_file_sha256": "c03207e392272bc1db84ec511cf3defe0861b034eddcb9eb7441234a2413e7fe",
+   "asset_file_sha256": "61bb33956b218e906a980f7ba20b048d0924ab49975dace0ff8b1913c747f9e0"
+  },
+  {
+   "id": "body.start_daiyan",
+   "version": 2,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "b9dfdf29273e030bfa3916c8934d95b8116fe112dbaccfddb50581755b289ec1",
+   "content_file_sha256": "e9712b59df43b141e9e30356e8d177bca1a18f7b33e682c2681bb66121edb31e",
+   "asset_file_sha256": "c80eb6b49f69252e8d2add4f8163ce25695249348c0e3bd7c31eaa2f6d4a20e4"
+  },
+  {
+   "id": "body.start_daiyan/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC0-1.0",
+   "sha256": "c9184999b0534628a78e74c15dacb3b383377a933651c2a0fadae7b33902f7d9",
+   "content_file_sha256": "e681ebe04ea077ddd80eba2fb1cd7631a267e8f07d77eaa3e4e390a8ed1b070b",
+   "asset_file_sha256": "0edd9d27aff3cd08cb2a2210e872c1997543909dc194994fcb75bf111554cb31"
+  },
+  {
+   "id": "body.start_eula",
+   "version": 2,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "5467630367d3746eb87484cf5a410bac5a7f2c27d779685c96aaa3e5b0dbe7fe",
+   "content_file_sha256": "8b05e707f4bea3b1bd97786c314fefd3e0f958fa9b18ed20ba1a1bbf71eec772",
+   "asset_file_sha256": "095aa516851eec42f9c78421072308d15d5036a5269bae4204762bd8ca5a2e1a"
+  },
+  {
+   "id": "body.start_eula/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC0-1.0",
+   "sha256": "812b5299645ad4bca564ac54521f6c065ddec6093c884d1a0d52c915b377d076",
+   "content_file_sha256": "ff915ff22fc1cae65c86692b661d1e4d6ca277b47d13ec4d7cf61a737ed65001",
+   "asset_file_sha256": "32cb51e6faecc5e81544c61ab5d0a8939b248c70b09a25ada32f6ed1ac9db220"
+  },
+  {
+   "id": "body.start_evelyn",
+   "version": 2,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "2158c7edb55385fbadce6242200ed58dd70bb483bb515391d34d98ec76895f79",
+   "content_file_sha256": "a209117425baced62b63f0423e852c0c6c52cb10ba2c5d034ae6c242ce22d022",
+   "asset_file_sha256": "92128c27ce53360457be2ca469113edd52768bb6d28df0f0301347e42aa9662b"
+  },
+  {
+   "id": "body.start_evelyn/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC0-1.0",
+   "sha256": "25422fd0da1ddca1f081fff17c5350e43b1949bf09b2fe824d6ce034a81a8b9c",
+   "content_file_sha256": "5dd9834b8be31b9dbb1cd28bca9249a40cf72cbc1b1aa2987f8924c16e64a9be",
+   "asset_file_sha256": "fae51c1fa4b5b2e57ce38abf6de13bf720a236fc445eaa43547d64acc485884a"
+  },
+  {
+   "id": "body.start_feixiao",
+   "version": 2,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "e37d47b1f5549e960fb363718d283a5034177c0e362abed6bfa716b5242559e5",
+   "content_file_sha256": "1b30d82f394f7b8bc7f6f418f766eac99dddaca92fae5e6aacc4d78bf0ea94b3",
+   "asset_file_sha256": "11be5777fe57b566c235ffd74a95a258bd5a243052eb31326b803a48ff8de5c4"
+  },
+  {
+   "id": "body.start_feixiao/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC0-1.0",
+   "sha256": "967fb92a46b05fec7f4b114f9c857fddb01a09c5583d297b312bd09b17fa2883",
+   "content_file_sha256": "903dd16f3c1ee58e95bfd32747ce1fe5300ea702a6a4703d3609ca6d3ee946e8",
+   "asset_file_sha256": "9de47ac7bcd1358d1c9ac76574ed45d78b3e28bbf39e943dc11a9b5162ec093a"
+  },
+  {
+   "id": "body.start_ganyu",
+   "version": 2,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "4e16ad8af4b029b5859ee923a1e9d06ef44af98f12b4d173f313835088bebce6",
+   "content_file_sha256": "a3fc3982dbc9cc2bcc38ae15b0d59900482a6b919a038b3baec145dfd4a38068",
+   "asset_file_sha256": "4a978d1d31fb2a706000c4e47256717fc50f8d4c8c05aeec60cf4795d5a0f4dd"
+  },
+  {
+   "id": "body.start_ganyu/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC0-1.0",
+   "sha256": "fe2916f4ff392f9138316111e5cf12806729a44ffd8e5687ff0adec1e9309814",
+   "content_file_sha256": "e132e0bb23c1b433bbdaf40e82f8ec095d8588fcecd48b048c5478d685ab31bf",
+   "asset_file_sha256": "f6fc72495c9b4fb1513f5d16f9f91cdf4af3b96979cf854d1784d3f5b396b184"
+  },
+  {
+   "id": "body.start_hotori",
+   "version": 2,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "6f867063515be172dbe82a86b97986194b5a19c18613a79592690bfb29162779",
+   "content_file_sha256": "4ca258d39fc9c30dce2054ba1f20a3f92fc2b21e1790fc2c327b9d2c638621ab",
+   "asset_file_sha256": "8fed8fe541262b3bae61cf554aba62a479f4397014094106c3c43b650fad189b"
+  },
+  {
+   "id": "body.start_hotori/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC0-1.0",
+   "sha256": "edbe93cb34c885bdc3aaf99fd0b5184d08e8bccdf148f23551dea9563e410c16",
+   "content_file_sha256": "fbe42bdc0c436e2d2eb67b860484033b8a676b3abc4f00e7680c90afb8147827",
+   "asset_file_sha256": "d3829eaa2a7ac6fef29ca05b6abe2f8671067234af1fee2845fbb5ef24376b93"
+  },
+  {
+   "id": "body.start_jiuyuan",
+   "version": 2,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "da1158147e2862d61ddc10454a0c8763123a496af2ce4276c30dbc502d634cdb",
+   "content_file_sha256": "eec4d863565c0a6d788338693a03bedb0d24da16d9d89cf3a06042113995513a",
+   "asset_file_sha256": "2be6529e2449163afe4889eaf436bf5708c5b69ecdb388c6c569258fd23e571c"
+  },
+  {
+   "id": "body.start_jiuyuan/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC0-1.0",
+   "sha256": "25a6ef6f2720f63887161978117d93b0d4f316b3d337f3a7456147c7dc84913f",
+   "content_file_sha256": "6330f8e9d4f99d1b6130ead0585356f7ede14d82059fbbb283c207b3a5e0be4e",
+   "asset_file_sha256": "c0335a7d3733e6bdb059d9ae6cb402b39ea66974c3a594ec831f3837649a223d"
+  },
+  {
+   "id": "body.start_mifu",
+   "version": 2,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "c6ed06dad67844cceaaa7a34792444dcca984bd831a890a93839578655fe42a8",
+   "content_file_sha256": "00c4968cc7852b6cce3e281783091da4125f571cac3abcc1d9bf30cb2823d532",
+   "asset_file_sha256": "c53af90ee05aa88993d994fcfc25c25849b19c4992a0746678dce19cba99020b"
+  },
+  {
+   "id": "body.start_mifu/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC0-1.0",
+   "sha256": "03187a3c78187fe8b4c8d1ea91845d51c5dcc3704d01bb162d4db9e0f3133802",
+   "content_file_sha256": "0a5917c0fdd3c73a92e8a2ad94e278c37a2f78123f68d44b21fa2b35b4d69658",
+   "asset_file_sha256": "97dfbd9bfd40d9b5fc2c4f2c975bf6599569137ac356f95119f00021e0304383"
+  },
+  {
+   "id": "body.start_miyabi",
+   "version": 2,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "68ea2b06e545b553ef4225dde731714870f99e5b3e6b6618a3d3d000818815dc",
+   "content_file_sha256": "205832b9f1c8678201b273f3cd2b7f3af86f372610b856d416bd0d1869b28fd6",
+   "asset_file_sha256": "803370be699279a83856dd4e988b6465a9c630201445963fba4525ed34f8b4b4"
+  },
+  {
+   "id": "body.start_miyabi/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC0-1.0",
+   "sha256": "6159489e131cb99cc714d43e800a0365c0ccb706610ff48fb2d939587d89fd92",
+   "content_file_sha256": "65bf72b200362a0ab27f0d1a209e68d4b44f8516dc6ddcbcb1ebc797abc7c5b8",
+   "asset_file_sha256": "73ca470e28c37a0ea0ebc79d6e259c61d46af1ae1d27b0e5b99e904245cea140"
+  },
+  {
+   "id": "body.start_nita",
+   "version": 2,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "123f332fa1b42a579cc78e6a49e09191ddb055a49a85df9ba2586639885d6cfb",
+   "content_file_sha256": "0e1da94e1587a3cc589b103b7b5f1dbcc68b56edb0c593554037e27c8d847639",
+   "asset_file_sha256": "5ad0585eb81829d8441cdde0c9caeb1f2628540aebd0b461682b2dedf08ad754"
+  },
+  {
+   "id": "body.start_nita/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC0-1.0",
+   "sha256": "fcf97597786069c82712ab74bc9b8fb28a4b397242f82af98e52f01b7bf58bca",
+   "content_file_sha256": "9d12550e27d108a77702465061b631317ac223bb6b66da7ae3a1d4856bb6060b",
+   "asset_file_sha256": "63596dc3dc20d86d29054b2b9ae1b9582ff0e839f1e2f50e1c5364df338ccaa2"
+  },
+  {
+   "id": "body.start_qu",
+   "version": 2,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "dc93b7db3d14edaf3d2126a09e60d94958c3709294f929e6b0ab69ddc9ef4a3b",
+   "content_file_sha256": "7a43be7a9e383caba99dc4a19ce63c566ccd9cd0bae341c62d640df6ef46fd29",
+   "asset_file_sha256": "5d7abdaacc15112f938133fb4b52046c3b795b3508e1406f80768a2425bdbe12"
+  },
+  {
+   "id": "body.start_qu/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC0-1.0",
+   "sha256": "f3aa5547e69d0ce833198ea14d3d8c86fd00d03f7dee05a6aa9b068a3da3d10f",
+   "content_file_sha256": "74f465deaca33c506648dc3e3ddbbc7b7f7d30ed3888fd720bb198daa7ee3b30",
+   "asset_file_sha256": "e720ded491e502e614e8ac8e1df05426069499e6ce50e938a922bd9be490e7b7"
+  },
+  {
+   "id": "body.start_rosy",
+   "version": 2,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "b4d4b8f85a31e96f5f4d1d71035a9de3e6d9d8e90ef048239717645f35a93c3c",
+   "content_file_sha256": "f6e357b298178dccf2618b4a54e5be20426ad32793265106aa3ff30e6f1935c2",
+   "asset_file_sha256": "f721e35e335fc57031eb7b8958210d75e4eab49693ad13635abdeca4cc161f3d"
+  },
+  {
+   "id": "body.start_rosy/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC0-1.0",
+   "sha256": "3684296ea5dd33c7a686125c1e52d580b898b4a396af0f9894277f7ad5b2b742",
+   "content_file_sha256": "d63e14ec0092d316b5685e959a5c6fa4a77d85ae06fa981f95e70ba45164fd25",
+   "asset_file_sha256": "0f902d275bc0d5c24c787e2532c5408193ed120e3c636d3407e439be66a35e33"
+  },
+  {
+   "id": "body.start_shorekeeper",
+   "version": 2,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "8e75c40c17204724e040a581ef8ad288bc49f3d8be1afd71223e372a1427d8d0",
+   "content_file_sha256": "e2c1c355c4c243fc7bd1a998e0c05c896678b27b4d1e2ffaa562f360e8f50699",
+   "asset_file_sha256": "185315804ef4e01d62960e757eeb63a218d520831d67ad0e7d437cb97a97451a"
+  },
+  {
+   "id": "body.start_shorekeeper/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC0-1.0",
+   "sha256": "6445052ff1087d22690c618de6de6bc8d277d074d3761c54f482a1079c5fb559",
+   "content_file_sha256": "6fd42f523eca54050c87c862c17498e5276dd558c24e8eefaa3b43e169abd6a6",
+   "asset_file_sha256": "0f89af6cce61a4cdee8ec4de27ce45ae942f824c94f3f3ab88a8fd7eee988067"
+  },
+  {
+   "id": "body.start_venus",
+   "version": 2,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "d95f8afb69c94a4d2efdfa81bae335f5db92c2d2588eb316ab87bc2af87acc2b",
+   "content_file_sha256": "3d59146abee33a99cdf6e69b79ebc351ecb773d373f6374fcbbb891102ecbba8",
+   "asset_file_sha256": "ef45bfa75cd632af4bc2a409f5fc14c88d096bc39f8c8764b4ed106f567f5efc"
+  },
+  {
+   "id": "body.start_venus/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC0-1.0",
+   "sha256": "9eca3e4dd476e3a5dd3186dc0a6a6cdd44b92f9263324191948801a9bfd5d1cf",
+   "content_file_sha256": "ec3a0d8bf9126b71aa4e0038d290b37a862567cd634e4b05dee8d7db135b310e",
+   "asset_file_sha256": "2dc4797cd183461ff2327821b4826af81decc13e67e32c4b46fe6434856c0a94"
+  },
+  {
+   "id": "body.start_zhu_yuan",
+   "version": 2,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "c819e608de7d14aa8b2d947cc065b45444fe5ac1edc4487af924b7b0c7eea578",
+   "content_file_sha256": "34dedc9eed151593f4d337a7bee42e84eab6f6ec6704309865e53918c835b4e9",
+   "asset_file_sha256": "b7c323b02e586fc1315e91a1826ec5ae51ce0351c895e9ff597c7b8ede7a6ba8"
+  },
+  {
+   "id": "body.start_zhu_yuan/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC0-1.0",
+   "sha256": "d6e150fedf1622b2408222e66a031340862ba24559d4ea3c42a7d04e7ce51dee",
+   "content_file_sha256": "3cdaf76e44a362f3dd8848ca0366bf9c83211747c465e91f5b5be69add731e99",
+   "asset_file_sha256": "c08992f1d604b608b6b954cf4d84358796794132c7288b419e59a575d2d0218d"
+  },
+  {
+   "id": "body.start_zhuang",
+   "version": 2,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "e1b380a453946a8f13ff8a8b7104246955040355e7774bf3ae50bbb1950a9196",
+   "content_file_sha256": "20690b5342727302185766c30f6a01252a21938ee2f7c3a52abb94a553732c9e",
+   "asset_file_sha256": "46b572d64347d7b2e53b1de85b1d5ee5bb36d99f210e1ee14d42a9292e0d748b"
+  },
+  {
+   "id": "body.start_zhuang/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC0-1.0",
+   "sha256": "d5fb2340dc022cfba3eca4773c4a585383e35b4b5b72cd4b40ec4e03bfab8e36",
+   "content_file_sha256": "397b6dc3e27064876e9f161b8416959d97556572dc8015358951b75fbe7a07c0",
+   "asset_file_sha256": "362aef72ae28c3026997b9bc5db85cd53c60ade722e4492ece84ef3068c93bdd"
+  },
+  {
+   "id": "curve.network",
+   "version": 1,
+   "kind": "algorithm",
+   "license": "MIT",
+   "sha256": "5848f43ade351a1877fcbc110f8cebc2db48fc3a3237a566cb10c395e5b40cbf",
+   "content_file_sha256": "49bb07a72deb813242c19ca85920fa4ba39c5d160b7dc11f9f7c45eacdddbe13",
+   "asset_file_sha256": "a548f8b2297a4a4d93b301966fd221efba4d2a2b541a068b8d8fe748a613c6fa"
+  },
+  {
+   "id": "foot.neutral",
+   "version": 1,
+   "kind": "geometry",
+   "license": "CC0-1.0",
+   "sha256": "396eb790293d235671eeb4d5cf7204e1bbdd76d01733ac37c125dfea3780fa53",
+   "content_file_sha256": "081594b4eb5c438dc590d9b603d622368366c8b948e4aa3b44bedf2bf7646aca",
+   "asset_file_sha256": "aeb61a4e45ac2a4784d3bf032e0b6b7d86f44b07da28c60157ff172198a323b2"
+  },
+  {
+   "id": "foot.start",
+   "version": 2,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "e1afd0a5a6c8650d12fc8205c2c191ce04de04c8ae15374eaa2bedbcbb859f75",
+   "content_file_sha256": "82495e3b57c666c9c31cfde62faf38a636a5462aa13248a4d755c4d3ebff2fcb",
+   "asset_file_sha256": "f5dd6716bffd4758e5867b268ad815b816e4227010d2ed47f5238eca7f333ddb"
+  },
+  {
+   "id": "foot.start/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC0-1.0",
+   "sha256": "49be42a8c1b97383e798c8ce468d45d9c030fc50243d44ee416364910f422771",
+   "content_file_sha256": "7de540a938510d575599b692be24fb2781bd1b4b4f8555ccc9609fdad9b377db",
+   "asset_file_sha256": "f63bb696a7e30a01ed870298e5891b56845dbfcb38a1c28c6656628d4d09ddf7"
+  },
+  {
+   "id": "foot.start_belle",
+   "version": 2,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "a4969a16dae4e58cb268eebaa5b0c4d029d9e3926917c98aee70535fecb25695",
+   "content_file_sha256": "c63efa478ac519d42129c9cb8b17c1e9f9397f4e304d12384c1cb5b56738c5e7",
+   "asset_file_sha256": "7b1bb7932a356a9488be7fee73accfd96ec69e64b1cdbe38252f9ca9c0a1e776"
+  },
+  {
+   "id": "foot.start_belle/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC0-1.0",
+   "sha256": "816153a01beda250a4b8ebee93e909e30f2fff1ed3f5cda743ca865ca2d3dabf",
+   "content_file_sha256": "83b8bc5d12c56a0f9ab0f33ef91194f9ed03e596769a3a7c655a852c5fd6b8b7",
+   "asset_file_sha256": "f22c6d603b53d3c7271e2cf91db3a09b4b1004a60ffe446f5136411b7992495c"
+  },
+  {
+   "id": "foot.start_blackbird",
+   "version": 2,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "541e574a51cbe079e93ea284ca217d6f06bda13bfd9c27ac04e31c97499cdd9f",
+   "content_file_sha256": "88334facd95e2a7e7c0b6561bf39ba0ba7c2067fba50e3abe61c0d3424f70686",
+   "asset_file_sha256": "706c2371ffedd535499e939750a7bd38643db74579a5335e218f600a3c03dcf8"
+  },
+  {
+   "id": "foot.start_blackbird/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC0-1.0",
+   "sha256": "296425c4c1cdf999ebabdf8094c1f4065ccb7b04ff4b973e16f776b22ef35529",
+   "content_file_sha256": "1567f7816b81ba2cc1fd1168119d085fbe96999770e99674e93d1743b23dcb17",
+   "asset_file_sha256": "4b96988bcb619f7a16e920ce7a65186725f013d9eebd7924cb6fb5febb94894b"
+  },
+  {
+   "id": "foot.start_clukay",
+   "version": 2,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "3bc73e24a676dae2176dd8e7b530389c5a3db45dec02163511d3437e0d864130",
+   "content_file_sha256": "e27fc32ceaf467e9bec63515c6ba9d652fe3917bdbb93ea8a0b87a5d80ca7daa",
+   "asset_file_sha256": "7fbd501dba1f85c7c74322eb3f1b16e792075ec5f0ba5966911abfb3b49305fa"
+  },
+  {
+   "id": "foot.start_clukay/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC0-1.0",
+   "sha256": "b314af27ba33fea27af37d08ffef18fd2de06ecf164dec1a5e733e6d8ec509a5",
+   "content_file_sha256": "59bc390392fb3fd51b92ed16f5e40a8ba2a344315df18764c63a219e3f26a017",
+   "asset_file_sha256": "b76d0f7110c98c8a41904bd78b23eca65e6903a4c851c1312fa44873cef7eaed"
+  },
+  {
+   "id": "foot.start_hsin",
+   "version": 2,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "b0c92ab9311be62a15a78556a1d5f41d2679d7da74abb5525b497d63f6908348",
+   "content_file_sha256": "3108e34ef1b31c7916dbfba6b5e3d163c94df138aae02abbc37f114c47c4928b",
+   "asset_file_sha256": "1bdab1f58362a56a19cdef75aaf1041064ec4002ecca791b9008cb28d207cd3b"
+  },
+  {
+   "id": "foot.start_hsin/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC0-1.0",
+   "sha256": "ddcf098af95034f24fed670468507c6d08b79b3012a721240f745bec7b111303",
+   "content_file_sha256": "6eb50587e0566c87c4c97de087786a3261bb2ebd4b1c594b51e80f2ffbd28701",
+   "asset_file_sha256": "4b5bd14be2f7603294370429d6f071a278bc1acf1bfb49dabb5406b70ebb099a"
+  },
+  {
+   "id": "foot.start_jingliu",
+   "version": 2,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "d6339986042a468c093516e57327a813143c8ab0384bf208d3021a40dc2c405c",
+   "content_file_sha256": "0425aa206856fc3de5e996fb68572ddde5cbd3832faa8c31238e14c2e659f87a",
+   "asset_file_sha256": "4275ef014e50bcb06427836195b59475c0e9b6521b3f7b33de60816395875300"
+  },
+  {
+   "id": "foot.start_jingliu/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC0-1.0",
+   "sha256": "ef5746c61dc340784ab8cc0b36db3292a91c31aede7eb96bf4fc3d4d3cc4fe79",
+   "content_file_sha256": "3724c621de0aee1ae9b8e6ca1c4813140163c8f34cd5d849a30e56a8e73cfe33",
+   "asset_file_sha256": "64bca6ee90a37812bb1555409750fabf8da9f62ffa6b4f73b916d52aac4e5fa7"
+  },
+  {
+   "id": "foot.start_mavuika",
+   "version": 2,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "b16803d5f0b4407c93a85646a55b176a2eeaef353526f27ab008d385432706c7",
+   "content_file_sha256": "98b5f5e5d1a37fbb1723c3431da6be1f6548d717134d2efc6a440dc404ae2042",
+   "asset_file_sha256": "991ace9e45b393d79b4875efed860c57ac88af1676f93f4e851f125dd627b622"
+  },
+  {
+   "id": "foot.start_mavuika/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC0-1.0",
+   "sha256": "e4e481bb6d1adc9a501448fe36fe6bdebc7513b0804dbded3c0e2a9ae9854698",
+   "content_file_sha256": "609490fe03a6851fb54bfb596bf728548c01bfe7346319fbd2eb1b7bb1b85e99",
+   "asset_file_sha256": "63ba58ecd13e8f4333cc86e64359e201bc461d78c209be3968ec4f8f6628d772"
+  },
+  {
+   "id": "garment.panels",
+   "version": 1,
+   "kind": "algorithm",
+   "license": "MIT",
+   "sha256": "d45a7d6392690e1c768d0cbd7246e5f931f648bae5e78eac9cf2d79b8aac0143",
+   "content_file_sha256": "82028119ef7498e5301dff854f2e5e750a979aeab1b3039700ed83715aedbc6c",
+   "asset_file_sha256": "3817eabc7dd746b93c6a13e3eca78d4a19126da4ffb59341dfa1e4f398102554"
+  },
+  {
+   "id": "garment.start_jacket",
+   "version": 1,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "83cf93cb1362d72f45d3ae1f932dd6cf100caaafa3cbc7391c98b362e650ef3e",
+   "content_file_sha256": "22fc35056e931bbc88e63b542d4d495b15fbde62a2b06a45e1dc9bdfa4207a9b",
+   "asset_file_sha256": "78d2315a2d721a36b65882fe2489b5c9841a0fff00909c84620b60855b8c5024"
+  },
+  {
+   "id": "garment.start_skirt",
+   "version": 1,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "5b8ab16df2cb6c8ce717626847d33f4082ea9813bdefd0de38f31248e424aea5",
+   "content_file_sha256": "283fd1e25ce05fc8b375a6dca8e286c4dd75ff83540de58ac27b5c988e5e5335",
+   "asset_file_sha256": "054a86f54f92ed3609cb51aa644b9892131fb4624759aa604eb8e1af300a6ea5"
+  },
+  {
+   "id": "hair.start_changli",
+   "version": 2,
+   "kind": "recipe",
+   "license": "CC-BY-4.0",
+   "sha256": "4ad2e0aed5381977a75f835be1cd543c57f3cc4fccc0970c6c95f02a2cae32e6",
+   "content_file_sha256": "d5ff9608d551e7eed1feff00e17a9d1a9e6ee1f117efe36f5e77763b97084a74",
+   "asset_file_sha256": "98dd326dd7971e066f6bd7106460747bc6ff28ab75f4a6adab05ad8864c5bdd8"
+  },
+  {
+   "id": "hair.start_changli/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC-BY-4.0",
+   "sha256": "b915f4de9ba2ab205028e45da5920e7cc958353d2f192e65c661368fb24315b4",
+   "content_file_sha256": "5a9fa1f45833e151df6aca30a14cee70e0760a192f38f75350b043decb60353d",
+   "asset_file_sha256": "b0e2f97de69629b750e440e73dee88b47e62bfaade07b0cbc3c4bae91b8a3cad"
+  },
+  {
+   "id": "hand.neutral",
+   "version": 1,
+   "kind": "geometry",
+   "license": "CC0-1.0",
+   "sha256": "5cbc1778ddef53773ba0a77cb5ebcaa0a1aaef975d26728ee3b2949def0b4397",
+   "content_file_sha256": "f46e081b1e961e070bf833bf4d22c75e2f7eb6e5c4a9e4784b28eea00c09eb19",
+   "asset_file_sha256": "18b4c2c3bc54f03680b42478302b4f133c907bbed1954b4153c78b7889bc6ab9"
+  },
+  {
+   "id": "hand.start",
+   "version": 2,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "f96dfaff31ff7784071f17c901f3611c8380e87f92af72f07c03098b5bff134f",
+   "content_file_sha256": "8c12c36359c4f703217bde1f7d2597ee19bb1dc601f98abfaeae25f7df2516e6",
+   "asset_file_sha256": "033cb26dca034a1fa5769cb980361880a40fd55e9ddd51847ceff61921baf59f"
+  },
+  {
+   "id": "hand.start_changli",
+   "version": 2,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "64a55633e4671f1c300f590509a8a566ef3ccb9756a1749fd8baa6e279f6f591",
+   "content_file_sha256": "27c73805239929fc79b33562ca1b55e00081b83ebc238775198751132ca5f119",
+   "asset_file_sha256": "4a20a2bfea032ec0dbe89403d99392d63d9421ab442b30e086792f33c14bf34b"
+  },
+  {
+   "id": "hand.start_changli/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC0-1.0",
+   "sha256": "85e2583f2c2e266e197fb42bd94b9e661b71a83fe7bfceac3d43f339dc85f9dc",
+   "content_file_sha256": "fe7cfbdd8433d7d2bff73b15bd73da031a2380eef38c77251dba01ef7943674f",
+   "asset_file_sha256": "978318c592d58849210dc249bb5ba436dca09bf642d038890bb87579cf62f175"
+  },
+  {
+   "id": "hand.start_clukay",
+   "version": 2,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "e1410ddd41c9ae8e0bcf758024cb60e860b94f34c1bbd07d33f5fec5636f5e2e",
+   "content_file_sha256": "8871e548f266af79b31de89df00838a7cbec544f32da200f170e30a6b8dbeb53",
+   "asset_file_sha256": "5711c7a2c5a440734c9dcdd5bfb8bb18af95f5a0d959815da6a08afff10101b8"
+  },
+  {
+   "id": "hand.start_clukay/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC0-1.0",
+   "sha256": "bbf7934ffdcca59e358b5ec74a434da062ac8e50a531753941c02bc33f6abf98",
+   "content_file_sha256": "2a9b5b0e55e8121cb606cf4ef78c7ed7e0139b3958363102def6476983505a1d",
+   "asset_file_sha256": "bf326ace072be182c15d8bf226a50729f35a5dc07a061fe2788e8d83f8b24652"
+  },
+  {
+   "id": "hand.start_qin",
+   "version": 2,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "ee54d9ada9e312f1669870c0da4af69f50f720f6736b9143bb415618cd678047",
+   "content_file_sha256": "c66eced7a8b2a1dd204aaf047a872804d0a9afba09057c02d460f350e17d15f4",
+   "asset_file_sha256": "c11ceb5ad5f41b641b6d0cacbb2099803192ef2b50c3b2c63cc60de4aa57bf25"
+  },
+  {
+   "id": "hand.start_qin/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC0-1.0",
+   "sha256": "5f47ecc85a16db67697b402b836011c14c5ea949cd97b7558d0f263fcabcf07a",
+   "content_file_sha256": "8f07510238638e6ef0b3185f404463ce533804078771f566e656e6c6c71c4faf",
+   "asset_file_sha256": "1129966d46e9e1e7b960160b1a88233ae3bbeab3befc901d20c3b2140c986ca6"
+  },
+  {
+   "id": "hand.start_yae_miko",
+   "version": 2,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "203cdddc91c0769e92995442374ce25533e1d2cd3928e6a6783e27a5f6eedbf8",
+   "content_file_sha256": "2ae77df4d50b22fece938b5d1e2c8c074c640f280050562cce9ead97fe64cc5f",
+   "asset_file_sha256": "753cf30caf733f8f4c06155f8dacaeee0a677385f21d3729de71d22e5a347fb9"
+  },
+  {
+   "id": "hand.start_yae_miko/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC0-1.0",
+   "sha256": "8e568023dc15db78e13c8f9e8f3b44ed88ecd92922083bf35b8d229def6fb2a8",
+   "content_file_sha256": "fb67492f42078691b645c17d8130a06947b2a2716b9995c7ea2320214c262bbe",
+   "asset_file_sha256": "b8e33ad98ab3773713acd24ff8a37403fe7619681be5cede9ff1cf097b902acc"
+  },
+  {
+   "id": "hand.start_ye",
+   "version": 2,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "76334174b329922284524303b53fadfb0352a8f16268e405652dff533a1684d3",
+   "content_file_sha256": "af612924212575afd786b4083a02a76116f409ee2e95b4c095bb15346f2a87a3",
+   "asset_file_sha256": "7fb71baaae4662427761cc381d46eb93a19dd78e95f1bdb047fa69c9e8102f8a"
+  },
+  {
+   "id": "hand.start_ye/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC0-1.0",
+   "sha256": "d9317144765219670aad95b79d78b4c5407f28476100df18785b82f37ea4dc9b",
+   "content_file_sha256": "3e4c1b8bfa8c3a862dfdf63f87bf645aeb9dde2f3ad44e7456f9a2dea83d3b3f",
+   "asset_file_sha256": "5611e923b21e2d51a138796c4fa8d44d77231c81670fdad2a99bd5795a9bc016"
+  },
+  {
+   "id": "hand.start_zankou",
+   "version": 2,
+   "kind": "recipe",
+   "license": "CC0-1.0",
+   "sha256": "6dee0f55896a5bfea53e4d3d18b213a60c98875fd0248513704ae83950a79ee1",
+   "content_file_sha256": "97af5c3f464cc26d3d640ebda7e1cb056c6dcbde3d85c2b9bf0ae3dd9e1fbf4e",
+   "asset_file_sha256": "44d287d2c4229514326fd85ab6447fa537ce8a041d7b40e00fc9276a95d407b3"
+  },
+  {
+   "id": "hand.start_zankou/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC0-1.0",
+   "sha256": "171355495539b69fbf19377b2b018019dcf9094aada727bc83707a12c93a0123",
+   "content_file_sha256": "66ffe55769168bdb77a2449ecbd95d35270cd05a3ba2f7e20a63cddebc7992e0",
+   "asset_file_sha256": "efcee957567c2cdf5cfa933be8adc7797998a42e6482af07506b6f195db68110"
+  },
+  {
+   "id": "head.ear_plain",
+   "version": 3,
+   "kind": "algorithm",
+   "license": "MIT",
+   "sha256": "6beb1088d1a8f538088704196122b6efc66016842eefceb856952c12803817b4",
+   "content_file_sha256": "c5ffdb0ce6e792065afca9df6a98891dbc18e6b8e15af69b5a135864c0f97d07",
+   "asset_file_sha256": "ef89410f32b570cd384e2b4fca3c7cad1d8dd64652bc56c5c33dd79e3bcd5ecf"
+  },
+  {
+   "id": "head.finish",
+   "version": 3,
+   "kind": "algorithm",
+   "license": "MIT",
+   "sha256": "e3d3495ed968ea4874b89d6a22b89722b117772e9db61c9e52a41d7aa0d4abac",
+   "content_file_sha256": "63ade5f657426f2250bb3ae2d227e9a287a1de0367cdc35257c03c212fbb1316",
+   "asset_file_sha256": "6a647133d7f32596646e8846f5aff27f516bb6d51814a8354cecba6d3de2b3ac"
+  },
+  {
+   "id": "head.seed",
+   "version": 3,
+   "kind": "algorithm",
+   "license": "MIT",
+   "sha256": "b6c842a149b26b6c902912871f2a50b5f8f58bfb40a222209456d09cf583f29d",
+   "content_file_sha256": "eb5180987e3a9d13b52b2437f4381fa2361ee609efdd5dd412a147a9f652b1da",
+   "asset_file_sha256": "f25e10d6038b0e05f0c294668f9bee4398eb4a24a6fbd7daecdf298047624556"
+  },
+  {
+   "id": "head.skin",
+   "version": 2,
+   "kind": "algorithm",
+   "license": "MIT",
+   "sha256": "ca71ab477702aa0672fc79063f04b02dac2ccfef458ef19a92507dd0d3f2416b",
+   "content_file_sha256": "e7d8fc5559943c60c22bf83aa381912afb445bc1804dc9dcfca140bab9899ff4",
+   "asset_file_sha256": "9b36d5b80e67f0de3d99d5e22b8ed859a867a71061b4a2b18319125d0a35f974"
+  },
+  {
+   "id": "head.start",
+   "version": 4,
+   "kind": "recipe",
+   "license": "CC-BY-4.0",
+   "sha256": "28ca6d100fc098e0084eb02b4368fed78838d6254810d10ed6d9e2b8fa2b4b14",
+   "content_file_sha256": "5cb2d584cd98706ef125d577065fad554dba1ec999deecab722000613e2c4e93",
+   "asset_file_sha256": "48a39df685014612e23a257dc263d8cdf7998941d443623605ea6005b659d850"
+  },
+  {
+   "id": "head.start_ashley",
+   "version": 3,
+   "kind": "recipe",
+   "license": "CC-BY-4.0",
+   "sha256": "8702aefcc9645c623444d162058d64c257a1eace12dcd3f5c30e6efb5982aedb",
+   "content_file_sha256": "150d0f7eb63d1eab97ed6b6edc432046a1e3784d02b4e9d82f954cc8e483b786",
+   "asset_file_sha256": "166a2502812c376d93ea9f09b72929b9b14725e64d29d9461ddb4b151462f1a6"
+  },
+  {
+   "id": "head.start_changli",
+   "version": 3,
+   "kind": "recipe",
+   "license": "CC-BY-4.0",
+   "sha256": "33a71b83f7c9ce43aafcdb794c2b6ce33f6be5bec1e37ebfbc95f1198bc57d58",
+   "content_file_sha256": "70ca594d9be33a7397dc05b30e9c153e6769b8b686205ce6d6725ff92570ca25",
+   "asset_file_sha256": "6aaf93fdfcedce5f111df0885df8dd03ca954adc3cb02000266a0bc3747e0752"
+  },
+  {
+   "id": "head.start_haniel",
+   "version": 3,
+   "kind": "recipe",
+   "license": "CC-BY-4.0",
+   "sha256": "c3bca3104f1aa4306d5806cc652e9545d6c12bf2a7691723bd69669ecdf30912",
+   "content_file_sha256": "2143031613e8b49302757a156f0eeaeefe73c114845f4d437d9fb5fe038f7304",
+   "asset_file_sha256": "f333e950411112ed3c5f1176a86504e916d0e94312c981f8f6ddc46bf8221ca7"
+  },
+  {
+   "id": "head.start_nelly",
+   "version": 3,
+   "kind": "recipe",
+   "license": "CC-BY-4.0",
+   "sha256": "a34381e3edd135ce9b1160c46c794c4890c3483ffca9794d3dff1342ffb2fc67",
+   "content_file_sha256": "864b509f03dfc8987f91ddbfb3d5d66585a36832900ac7d6d2f2464424b4974a",
+   "asset_file_sha256": "9be4d5aa00ad7af4be0905829169367865e3b39fd5f5fa9866b068f9b671a452"
+  },
+  {
+   "id": "head.start_pelica",
+   "version": 3,
+   "kind": "recipe",
+   "license": "CC-BY-4.0",
+   "sha256": "cc4e59bc185f94b7840ce8cdf5a4d3162dc54f3b20790ddc3b7a59755e696f42",
+   "content_file_sha256": "436520f782d82bd877c36d6e00cadfc514a84669b37f38cf194ddbd16e4d9bd0",
+   "asset_file_sha256": "e450ff830c38334e1c36a2531203d39af78b534e3cd802ee9c0f05c209cf2e2b"
+  },
+  {
+   "id": "head.start_terara",
+   "version": 3,
+   "kind": "recipe",
+   "license": "CC-BY-4.0",
+   "sha256": "3c60f2ae278fd70c6141e544f288e4a579d7b429a026ebacf1c85b744a2213c8",
+   "content_file_sha256": "14827972f743dd20a7cb0ee16e0b7122dcdebcb7ec4096740d4d31f1786e857d",
+   "asset_file_sha256": "df68fc3ad6bce5b7742f2fca16bd5b599af382d716acef4d28a5f05bd2575bb3"
+  },
+  {
+   "id": "head.static_clearance",
+   "version": 2,
+   "kind": "algorithm",
+   "license": "MIT",
+   "sha256": "ad0ade7c360d312b23edaa81f0c975b07ade602b7de07e45c4420390303740d2",
+   "content_file_sha256": "fee72000da4d79f69df2a3d88c2dbf24a81eeec9b99ac8e85b110d0bc3b8b5c2",
+   "asset_file_sha256": "aac0c1d3f4dd2e08467877294263e757004fab9e90f97289c2b910bb5fb64179"
+  },
+  {
+   "id": "head.uv",
+   "version": 2,
+   "kind": "algorithm",
+   "license": "MIT",
+   "sha256": "768a486dce2186bd029e2578bb2da52780685c4ab2bf3a71cf1d9ec42ca69ce2",
+   "content_file_sha256": "5eece174eeed199fba4975cf55b46fdf430e67be9211b3f861f64f44e5b4cf0e",
+   "asset_file_sha256": "5d616866cba192eb3e393299c1f5a5e7328928a76215423b7157677268c73d59"
+  }
+ ]
+}

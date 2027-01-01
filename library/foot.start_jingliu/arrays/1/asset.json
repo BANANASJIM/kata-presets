@@ -1,0 +1,14 @@
+{
+ "id": "foot.start_jingliu/arrays",
+ "version": 1,
+ "kind": "data",
+ "form": "value",
+ "sha256": "ef5746c61dc340784ab8cc0b36db3292a91c31aede7eb96bf4fc3d4d3cc4fe79",
+ "source": "Kata read the curves from its own left foot surface after studying Jingliu (Honkai: Star Rail, dbn-models character study). The local foot pose is preserved. No game mesh, UV, weights or textures are included.",
+ "author": "Kata, from the CC0 mesh by Dan Ulrich",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [],
+ "extra": {},
+ "archive_sha256": "3724c621de0aee1ae9b8e6ca1c4813140163c8f34cd5d849a30e56a8e73cfe33"
+}

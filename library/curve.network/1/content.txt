@@ -1,0 +1,137 @@
+"""Rebuild a cage from a drawing of curves on its smooth surface. Hands, feet and bodies share it.
+
+`drawing` walks the named lines on the evaluated surface and adds paths for the points they miss. `replay` solves for
+the cage whose surface runs through the curves. Every point is covered, so the result depends on the curves and the
+layout of the cage, and not on the shape the cage had before.
+"""
+
+import numpy as np
+from kata import Geometry, Data
+from kata.algorithms import surface, topology
+
+
+def supports(cage, covered):
+    """Continue through regular quads. Choose paths on topology alone, before reading positions."""
+    n = len(cage.point["id"])
+    links = [set() for _ in range(n)]
+    turned = {}
+    for f in cage.corner["point"].reshape(-1, 4).tolist():
+        for k, i in enumerate(f):
+            a, b = f[k - 1], f[(k + 1) % 4]
+            links[i].update((a, b))
+            for u, v in ((a, b), (b, a)):
+                turned.setdefault((i, u), set()).add(v)
+
+    def grow(a, b):
+        path = [a, b]
+        for _ in range(2):
+            while len(path) < 48:
+                i, j = path[-2:]
+                nxt = links[j] - turned[j, i] - {i}
+                if len(nxt) != 1:
+                    break
+                k = next(iter(nxt))
+                if k in path:
+                    break
+                path.append(k)
+            path.reverse()
+        return path
+
+    missing = set(range(n)) - covered
+    while missing:
+        i = min(missing)
+        path = max(
+            (grow(i, j) for j in sorted(links[i])),
+            key=lambda p: (len(missing.intersection(p)), len(p)),
+        )
+        missing.difference_update(path)
+        yield path
+
+
+def paths(cage, limit):
+    idx = {int(pid): i for i, pid in enumerate(limit.point["id"])}
+    covered = set()
+    for key in sorted(cage.edge):
+        if not key.startswith("region/"):
+            continue
+        name = key[7:]
+        try:
+            chain = topology.trace_loop(limit, name)
+        except ValueError:
+            continue
+        rows = [idx[i] for i in chain["point_ids"][::2]]
+        if chain["closed"]:
+            rows.append(rows[0])
+        if len(rows) < 2:
+            continue
+        covered.update(rows)
+        yield name, rows
+    for k, rows in enumerate(supports(cage, covered)):
+        yield f"support_{k:04d}", rows
+
+
+def drawing(cage, limit):
+    p = limit.point["position"]
+    return {
+        name: {"points": p[rows].astype(float).round(10).tolist()}
+        for name, rows in paths(cage, limit)
+    }
+
+
+def replay(cage: Geometry, guides: Data) -> Geometry:
+    """Least squares on known subdivision samples. Shared knots contribute once."""
+    v, r = surface.subd_evaluate(cage, level=2, derivatives=True)
+    ids = cage.point["id"]
+    if not np.array_equal(r["controls"], ids) or not np.array_equal(
+        v.point["id"][: len(ids)], ids
+    ):
+        raise ValueError("Use a continuous control cage, without duplicated seam rows.")
+    lines = guides.value["curves"]
+    count = np.zeros(len(v.point["id"]), int)
+    target = np.zeros((len(count), 3))
+    for name, rows in paths(cage, v):
+        pts = np.asarray(lines[name]["points"])
+        if pts.shape != (len(rows), 3):
+            raise ValueError(f"{name} needs {len(rows)} ordered XYZ knots")
+        np.add.at(count, rows, 1)
+        np.add.at(target, rows, pts)
+    take = count > 0
+    if not take[: len(ids)].all():
+        raise ValueError("Incomplete curve network")
+    J = r["jacobian"]
+    row = np.repeat(np.arange(len(count)), np.diff(J["offsets"]))
+    mask = take[row]
+    a = np.asarray(J["indices"])[mask]
+    w = np.asarray(J["weights"], float)[mask]
+    b = (np.cumsum(take) - 1)[row[mask]]
+
+    def op(p):
+        return np.stack([np.bincount(b, weights=w * x[a]) for x in p.T], 1)
+
+    def adj(q):
+        return np.stack(
+            [np.bincount(a, weights=w * x[b], minlength=len(ids)) for x in q.T], 1
+        )
+
+    # Preconditioned conjugate gradients for the positive definite normal equations.
+    x = cage.point["position"].astype(float)
+    mass = np.bincount(a, weights=w * w)[:, None]
+    r = adj(target[take] / count[take, None] - op(x))
+    d = r / mass
+    norm = (r * d).sum()
+    for _ in range(180):
+        if abs(r).max() < 1.0e-10:
+            break
+        q = adj(op(d))
+        t = norm / (d * q).sum()
+        x += t * d
+        r -= t * q
+        u = r / mass
+        new = (r * u).sum()
+        d = u + (new / norm) * d
+        norm = new
+    else:
+        raise ValueError(
+            "Curve network did not converge. Check coverage and point order."
+        )
+    return cage.replace(point={"position": x.astype("f")})

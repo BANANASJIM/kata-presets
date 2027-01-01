@@ -1,0 +1,19 @@
+{
+ "id": "hand.start",
+ "version": 2,
+ "kind": "recipe",
+ "form": "recipe",
+ "sha256": "f96dfaff31ff7784071f17c901f3611c8380e87f92af72f07c03098b5bff134f",
+ "source": "Default start hand. Uses the published hand.start_zankou drawing and control cage without an additional fit.",
+ "author": "Kata, from the CC0 mesh by Dan Ulrich",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [
+  [
+   "hand.start_zankou",
+   2
+  ]
+ ],
+ "extra": {},
+ "archive_sha256": null
+}

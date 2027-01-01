@@ -1,0 +1,35 @@
+{
+ "id": "body.start_mifu",
+ "version": 2,
+ "kind": "recipe",
+ "form": "recipe",
+ "sha256": "c6ed06dad67844cceaaa7a34792444dcca984bd831a890a93839578655fe42a8",
+ "source": "Kata sampled its own subdivision surfaces after studying Mifu, Arknights: Endfield. Measured regions include portions of shoulder, arm, side torso and thigh. Inferred regions include other shoulder, armoured leg, hands and feet. The opposite hand and foot are mirrored.",
+ "author": "Kata, from the CC0 mesh by Dan Ulrich",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [
+  [
+   "body.neutral",
+   2
+  ],
+  [
+   "hand.neutral",
+   1
+  ],
+  [
+   "foot.neutral",
+   1
+  ],
+  [
+   "curve.network",
+   1
+  ],
+  [
+   "body.start_mifu/arrays",
+   1
+  ]
+ ],
+ "extra": {},
+ "archive_sha256": null
+}

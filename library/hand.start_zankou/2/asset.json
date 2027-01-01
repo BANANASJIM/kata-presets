@@ -1,0 +1,27 @@
+{
+ "id": "hand.start_zankou",
+ "version": 2,
+ "kind": "recipe",
+ "form": "recipe",
+ "sha256": "6dee0f55896a5bfea53e4d3d18b213a60c98875fd0248513704ae83950a79ee1",
+ "source": "Kata read 233 curves on its own fitted hand surface after studying Zankou (Neverness to Everness). The drawing preserves the observed articulation. The cage comes from hand.neutral. No game mesh, UV, weight or texture is included.",
+ "author": "Kata, from the CC0 mesh by Dan Ulrich",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [
+  [
+   "hand.neutral",
+   1
+  ],
+  [
+   "curve.network",
+   1
+  ],
+  [
+   "hand.start_zankou/arrays",
+   1
+  ]
+ ],
+ "extra": {},
+ "archive_sha256": null
+}

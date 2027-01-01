@@ -1,0 +1,27 @@
+{
+ "id": "foot.start_blackbird",
+ "version": 2,
+ "kind": "recipe",
+ "form": "recipe",
+ "sha256": "541e574a51cbe079e93ea284ca217d6f06bda13bfd9c27ac04e31c97499cdd9f",
+ "source": "Kata read the curves from its own left foot surface after studying Blackbird (Neverness to Everness). The local foot pose is preserved. No game mesh, UV, weights or textures are included.",
+ "author": "Kata, from the CC0 mesh by Dan Ulrich",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [
+  [
+   "foot.neutral",
+   1
+  ],
+  [
+   "curve.network",
+   1
+  ],
+  [
+   "foot.start_blackbird/arrays",
+   1
+  ]
+ ],
+ "extra": {},
+ "archive_sha256": null
+}

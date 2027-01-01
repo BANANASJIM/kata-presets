@@ -1,0 +1,14 @@
+{
+ "id": "foot.start/arrays",
+ "version": 1,
+ "kind": "data",
+ "form": "value",
+ "sha256": "49be42a8c1b97383e798c8ce468d45d9c030fc50243d44ee416364910f422771",
+ "source": "The neutral left foot is drawn on foot.neutral. It has a level sole, shaped toes, flush nail beds and a single ankle opening.",
+ "author": "Kata, from the CC0 mesh by Dan Ulrich",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [],
+ "extra": {},
+ "archive_sha256": "7de540a938510d575599b692be24fb2781bd1b4b4f8555ccc9609fdad9b377db"
+}

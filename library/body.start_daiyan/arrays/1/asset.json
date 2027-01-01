@@ -1,0 +1,14 @@
+{
+ "id": "body.start_daiyan/arrays",
+ "version": 1,
+ "kind": "data",
+ "form": "value",
+ "sha256": "c9184999b0534628a78e74c15dacb3b383377a933651c2a0fadae7b33902f7d9",
+ "source": "Kata sampled its own subdivision surfaces after studying Daiyan, Girls' Frontline 2: Exilium. Measured regions include exposed leg sections. Inferred regions include torso, arms, glove openings, palm roots and feet. The opposite hand and foot are mirrored.",
+ "author": "Kata, from the CC0 mesh by Dan Ulrich",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [],
+ "extra": {},
+ "archive_sha256": "e681ebe04ea077ddd80eba2fb1cd7631a267e8f07d77eaa3e4e390a8ed1b070b"
+}

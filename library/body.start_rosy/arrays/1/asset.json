@@ -1,0 +1,14 @@
+{
+ "id": "body.start_rosy/arrays",
+ "version": 1,
+ "kind": "data",
+ "form": "value",
+ "sha256": "3684296ea5dd33c7a686125c1e52d580b898b4a396af0f9894277f7ad5b2b742",
+ "source": "Kata sampled its own subdivision surfaces after studying Rosy, Silver Palace. Measured regions include shoulders, arms and legs down to the feet. Inferred regions include waist and back gaps, hands under gloves. The opposite hand and foot are mirrored.",
+ "author": "Kata, from the CC0 mesh by Dan Ulrich",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [],
+ "extra": {},
+ "archive_sha256": "d63e14ec0092d316b5685e959a5c6fa4a77d85ae06fa981f95e70ba45164fd25"
+}

@@ -1,0 +1,19 @@
+{
+ "id": "garment.start_jacket",
+ "version": 1,
+ "kind": "recipe",
+ "form": "recipe",
+ "sha256": "83cf93cb1362d72f45d3ae1f932dd6cf100caaafa3cbc7391c98b362e650ef3e",
+ "source": "Kata drew and sewed the panels after studying Chen Qianyu (Arknights: Endfield). The named curves were read back from the fitted Kata sheet before cutting and finishing.",
+ "author": "The Kata authors",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [
+  [
+   "garment.panels",
+   1
+  ]
+ ],
+ "extra": {},
+ "archive_sha256": null
+}

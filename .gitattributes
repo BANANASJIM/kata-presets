@@ -1,0 +1,4 @@
+library/**/content.npz filter=lfs diff=lfs merge=lfs -text
+library/**/content.json -text
+library/**/content.txt -text
+library/**/asset.json -text

@@ -1,0 +1,14 @@
+{
+ "id": "body.start_evelyn/arrays",
+ "version": 1,
+ "kind": "data",
+ "form": "value",
+ "sha256": "25422fd0da1ddca1f081fff17c5350e43b1949bf09b2fe824d6ce034a81a8b9c",
+ "source": "Kata sampled its own subdivision surfaces after studying Evelyn, Zenless Zone Zero (aequdsama study). Measured regions include torso, limbs, left hand and feet. Inferred regions include toe gaps and nail edges. The opposite hand and foot are mirrored.",
+ "author": "Kata, from the CC0 mesh by Dan Ulrich",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [],
+ "extra": {},
+ "archive_sha256": "5dd9834b8be31b9dbb1cd28bca9249a40cf72cbc1b1aa2987f8924c16e64a9be"
+}

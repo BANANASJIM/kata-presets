@@ -1,0 +1,1368 @@
+"""The seed of the start head: the standard cage of a stylised game head, all quads and mirror symmetric, on a plain egg.
+
+One call gives points with small readable IDs, quads, face regions, every line a character pulls (`edge["region/<name>"]`),
+landmarks under their standard names, creases and UV seams. The shape is only a rough one: curves give the real one.
+Whole numbers that matter: eye opening 24 points with 4 plain rings round it, mouth 24 with 5, neck ring 30, ear root 14.
+Only three poles a side stand on the skull and the neck: one on the front of the crown, one behind it, one in the fold under the ear.
+"""
+
+from __future__ import annotations
+
+import math
+from typing import Any
+
+import numpy as np
+from kata import Geometry
+
+
+def _smoothstep(edge0: float, edge1: float, x: float) -> float:
+    t = max(0.0, min(1.0, (x - edge0) / (edge1 - edge0)))
+    return t * t * (3.0 - 2.0 * t)
+
+
+def _lerp(a: np.ndarray, b: np.ndarray, t: float) -> np.ndarray:
+    return (1.0 - t) * a + t * b
+
+
+def _sample_polyline(pts: np.ndarray, n_segs: int) -> np.ndarray:
+    """Resample an open polyline into n_segs + 1 arc-length uniform points."""
+    pts = np.asarray(pts, dtype=np.float64)
+    diffs = np.diff(pts, axis=0)
+    seg_lens = np.linalg.norm(diffs, axis=1)
+    cum = np.concatenate([[0.0], np.cumsum(seg_lens)])
+    total = cum[-1]
+    if total < 1e-12:
+        return np.repeat(pts[:1], n_segs + 1, axis=0)
+    ts = np.linspace(0.0, total, n_segs + 1)
+    out = np.zeros((n_segs + 1, pts.shape[1]), dtype=np.float64)
+    for d in range(pts.shape[1]):
+        out[:, d] = np.interp(ts, cum, pts[:, d])
+    return out
+
+
+class _HalfMeshBuilder:
+    """Explicit all-quad mesh builder with vertex reuse and face region tags."""
+
+    def __init__(self) -> None:
+        self.verts: list[np.ndarray] = []
+        self.quads: list[tuple[int, int, int, int]] = []
+        self.regions: list[str] = []
+        self.midline_ids: set[int] = set()
+        self.locked_ids: set[int] = set()
+        self.tags: dict[str, int] = {}
+        self.late: set[int] = set()  # points the first start head did not have
+        self.face_end = 0  # those before it keep the IDs they had there
+        self.grids: dict[str, list[list[int]]] = {}  # rows of points of the big patches, for measuring
+
+    def add_v(
+        self,
+        xyz: np.ndarray | tuple[float, float, float],
+        *,
+        midline: bool = False,
+        locked: bool = False,
+    ) -> int:
+        p = np.asarray(xyz, dtype=np.float64).copy()
+        if midline:
+            p[0] = 0.0
+        vid = len(self.verts)
+        self.verts.append(p)
+        if midline:
+            self.midline_ids.add(vid)
+        if locked:
+            self.locked_ids.add(vid)
+        return vid
+
+    def add_quad(self, a: int, b: int, c: int, d: int, region: str) -> int:
+        fid = len(self.quads)
+        self.quads.append((a, b, c, d))
+        self.regions.append(region)
+        return fid
+
+    def build_grid(
+        self,
+        rows: list[list[int]],
+        region_fn: Any,
+        *,
+        flip: bool = False,
+    ) -> None:
+        nr = len(rows) - 1
+        nc = len(rows[0]) - 1
+        for r in range(nr):
+            for c in range(nc):
+                v00 = rows[r][c]
+                v01 = rows[r][c + 1]
+                v11 = rows[r + 1][c + 1]
+                v10 = rows[r + 1][c]
+                reg = region_fn(r, c) if callable(region_fn) else str(region_fn)
+                if not flip:
+                    self.add_quad(v00, v01, v11, v10, reg)
+                else:
+                    self.add_quad(v00, v10, v11, v01, reg)
+
+    def stepdown_strip(
+        self,
+        in_chain: list[int],
+        out_pts: np.ndarray,
+        pattern: list[int],
+        region: str,
+        *,
+        out_chain: list[int] | None = None,
+        start_midline: bool = False,
+        end_midline: bool = False,
+        flip: bool = False,
+    ) -> list[int]:
+        """Connect `in_chain` (N+1 verts) to a reduced `out_chain` (M+1 verts) in one quad row."""
+        in_edges = sum(3 if p == -3 else p for p in pattern)
+        out_edges = sum(1 if p == -3 else p for p in pattern)
+        if len(in_chain) != in_edges + 1:
+            raise ValueError(f"stepdown_strip input length {len(in_chain)} != {in_edges + 1}")
+        if out_chain is None:
+            if len(out_pts) != out_edges + 1:
+                raise ValueError(f"stepdown_strip out_pts length {len(out_pts)} != {out_edges + 1}")
+            out_chain = []
+            for j in range(out_edges + 1):
+                is_mid = (j == 0 and start_midline) or (j == out_edges and end_midline)
+                out_chain.append(self.add_v(out_pts[j], midline=is_mid))
+        else:
+            if len(out_chain) != out_edges + 1:
+                raise ValueError(f"stepdown_strip out_chain length {len(out_chain)} != {out_edges + 1}")
+
+        def _emit(a: int, b: int, c: int, d: int) -> None:
+            if not flip:
+                self.add_quad(a, b, c, d, region)
+            else:
+                self.add_quad(a, d, c, b, region)
+
+        i_idx = 0
+        o_idx = 0
+        for p in pattern:
+            if p > 0:
+                for _ in range(p):
+                    t0, t1 = in_chain[i_idx], in_chain[i_idx + 1]
+                    b0, b1 = out_chain[o_idx], out_chain[o_idx + 1]
+                    _emit(t0, t1, b1, b0)
+                    i_idx += 1
+                    o_idx += 1
+            elif p == -3:
+                t0, t1, t2, t3 = (
+                    in_chain[i_idx],
+                    in_chain[i_idx + 1],
+                    in_chain[i_idx + 2],
+                    in_chain[i_idx + 3],
+                )
+                b0, b1 = out_chain[o_idx], out_chain[o_idx + 1]
+                p_t0, p_t1, p_t2, p_t3 = (
+                    self.verts[t0],
+                    self.verts[t1],
+                    self.verts[t2],
+                    self.verts[t3],
+                )
+                p_b0, p_b1 = self.verts[b0], self.verts[b1]
+                p_i1 = 0.14 * p_t0 + 0.42 * p_t1 + 0.32 * p_b0 + 0.12 * p_b1
+                p_i2 = 0.14 * p_t3 + 0.42 * p_t2 + 0.32 * p_b1 + 0.12 * p_b0
+                i1 = self.add_v(p_i1)
+                i2 = self.add_v(p_i2)
+                _emit(t0, t1, i1, b0)
+                _emit(t1, t2, i2, i1)
+                _emit(t2, t3, b1, i2)
+                _emit(b0, i1, i2, b1)
+                i_idx += 3
+                o_idx += 1
+            else:
+                raise ValueError(f"Unsupported pattern token: {p}")
+
+        return out_chain
+
+
+class _StarAnimeHeadSurface:
+    """A smooth star-shaped egg with rough features, to place points on."""
+
+    def __init__(self, params: dict[str, float]) -> None:
+        self.H = float(params.get("bare_skull_height_m", 0.188))
+        self.E = float(params.get("eye_height_m", 0.084))  # 0.447 * H
+        self.W_head = float(params.get("head_half_width_m", 0.0705))
+        self.W_chk = float(params.get("cheek_half_width_m", 0.0605))
+        self.D_front = float(params.get("face_front_z_m", 0.0695))
+        self.D_back = float(params.get("occiput_z_m", -0.102))
+        self.ipd = float(params.get("ipd_m", 0.0730))
+        self.eye_w = float(params.get("eye_width_m", 0.0305))
+        self.eye_h = float(params.get("eye_height_open_m", 0.0170))
+        self.mouth_y = float(params.get("mouth_y_m", 0.0305))
+        self.mouth_half_w = float(params.get("mouth_half_width_m", 0.0115))
+        self.nose_tip_y = float(params.get("nose_tip_y_m", 0.0550))
+        self.nose_protrude = float(params.get("nose_protrude_m", 0.0098))
+        self.gonion_y = float(params.get("gonion_y_m", 0.0310))
+        self.gonion_x = float(params.get("gonion_x_m", 0.0515))
+        self.neck_y = float(params.get("neck_y_m", -0.038))
+        self.neck_rx = float(params.get("neck_half_width_m", 0.0285))  
+        self.neck_rz = float(params.get("neck_half_depth_m", 0.03825))  
+        self.neck_zc = float(params.get("neck_center_z_m", -0.024))
+        self.y_offset = float(params.get("y_offset_m", 0.0))
+
+        self.center = np.array([0.0, 0.097, -0.018], dtype=np.float64)
+
+    def radius(self, dx: float, dy: float, dz: float) -> float:
+        """C2-smooth scalar radius R(d) along unit direction d = (dx, dy, dz), strictly even in dx."""
+        dx2 = dx * dx
+        dy2 = dy * dy
+        dz2 = dz * dz
+
+        w_back = 0.5 * (1.0 - dz)
+        rx = self.W_head
+        ry_up = self.H - self.center[1]
+        ry_dn = 0.097
+        w_dn = _smoothstep(0.18, -0.22, dy)
+        ry = ry_up * (1.0 - w_dn) + ry_dn * w_dn
+
+        rz_f = self.D_front - self.center[2]
+        rz_b = self.center[2] - self.D_back
+        rz = rz_f * (1.0 - w_back) + rz_b * w_back
+
+        r = 1.0 / math.sqrt(dx2 / (rx * rx) + dy2 / (ry * ry) + dz2 / (rz * rz))
+
+        # 1. Smooth convex anime cranium
+        r += 0.0035 * (w_back ** 2) * math.exp(-((dy - 0.10) / 0.50) ** 2)
+        front_pos = max(0.0, dz)
+        r -= 0.0022 * (front_pos ** 3) * math.exp(-((dy - 0.30) / 0.38) ** 2)
+        r -= 0.0028 * dx2 * _smoothstep(0.00, 0.65, dy) * _smoothstep(-0.20, 0.70, dz)
+
+        # 2. Fuller feminine modern anime lower-face / 45-deg cheek / soft V-jaw
+        chin_dir_w = math.exp(-(((dy + 0.78) / 0.38) ** 2 + (dx / 0.44) ** 2)) * _smoothstep(0.08, 0.65, dz)
+        r += 0.0230 * chin_dir_w
+
+        cheek_45 = (
+            math.exp(-(((dx - 0.46) / 0.30) ** 2)) + math.exp(-(((dx + 0.46) / 0.30) ** 2))
+        ) * math.exp(-((dy + 0.44) / 0.32) ** 2) * _smoothstep(0.22, 0.78, dz)
+        r += 0.0072 * cheek_45
+
+        jaw_fill = (
+            math.exp(-(((dx - 0.38) / 0.28) ** 2)) + math.exp(-(((dx + 0.38) / 0.28) ** 2))
+        ) * math.exp(-((dy + 0.68) / 0.24) ** 2) * _smoothstep(0.15, 0.75, dz)
+        r += 0.0048 * jaw_fill
+
+        # Gentle, strictly convex lower mastoid & sub-occipital taper (no mushroom shelf!)
+        lower_mastoid = _smoothstep(-0.02, -0.80, dy) * _smoothstep(0.35, -0.55, dz)
+        r -= 0.0095 * lower_mastoid
+        lower_back = _smoothstep(-0.04, -0.82, dy) * (w_back ** 1.4)
+        r -= 0.0085 * lower_back
+
+        # 3. Localized front-face anatomical relief
+        if dz > 0.20 and dy < 0.45:
+            x = abs(r * dx)
+            y = self.center[1] + r * dy
+            w_face = _smoothstep(0.25, 0.65, dz) * (1.0 - _smoothstep(0.112, 0.142, y))
+            dr = 0.0
+
+            ex = self.ipd * 0.5
+            ey = self.E
+            dy_e = (y - ey) / (self.eye_h * 0.92)
+            dr -= 0.0044 * (
+                math.exp(-(((x - ex) / (self.eye_w * 0.72)) ** 2 + dy_e * dy_e) * 1.1)
+                + math.exp(-(((x + ex) / (self.eye_w * 0.72)) ** 2 + dy_e * dy_e) * 1.1)
+            )
+            dr += 0.0015 * (
+                math.exp(-(((x - ex * 0.85) / 0.022) ** 2 + ((y - (ey + 0.017)) / 0.009) ** 2))
+                + math.exp(-(((x + ex * 0.85) / 0.022) ** 2 + ((y - (ey + 0.017)) / 0.009) ** 2))
+            )
+
+            # Delicate modern anime nose
+            if 0.040 <= y <= 0.088:
+                if y >= self.nose_tip_y:
+                    t_br = max(0.0, min(1.0, (y - self.nose_tip_y) / (0.080 - self.nose_tip_y)))
+                    h_y = (1.0 - t_br) ** 1.45
+                else:
+                    t_un = max(0.0, min(1.0, (self.nose_tip_y - y) / (self.nose_tip_y - 0.0450)))
+                    h_y = (1.0 - t_un) ** 1.60
+                nose_hw = 0.0106 + 0.0028 * (1.0 - abs(y - 0.053) / 0.036)
+                dr += self.nose_protrude * h_y * math.exp(-((x / nose_hw) ** 2))
+                dr += 0.0012 * (
+                    math.exp(-(((x - 0.0095) / 0.0058) ** 2 + ((y - 0.050) / 0.0052) ** 2))
+                    + math.exp(-(((x + 0.0095) / 0.0058) ** 2 + ((y - 0.050) / 0.0052) ** 2))
+                )
+
+            # Soft anime lips + horizontal lower-lip cushion + soft mentolabial dip
+            mw = self.mouth_half_w
+            dr += 0.0022 * math.exp(-(((y - (self.mouth_y + 0.0038)) / 0.0044) ** 2 + (x / (mw * 1.24)) ** 2))
+            dr += 0.0030 * math.exp(-(((y - (self.mouth_y - 0.0050)) / 0.0048) ** 2 + (x / (mw * 1.22)) ** 2))
+            dr -= 0.0018 * math.exp(-(((y - (self.mouth_y - 0.0118)) / 0.0050) ** 2 + (x / (mw * 1.42)) ** 2))
+            dr += 0.0018 * math.exp(-(((y - 0.0085) / 0.0090) ** 2 + (x / 0.016) ** 2))
+            dr -= 0.0018 * (
+                math.exp(-(((x - mw * 1.05) / 0.0070) ** 2 + ((y - self.mouth_y) / 0.0070) ** 2))
+                + math.exp(-(((x + mw * 1.05) / 0.0070) ** 2 + ((y - self.mouth_y) / 0.0070) ** 2))
+            )
+
+            r += dr * w_face
+
+        return r
+
+    def eval_dir(self, d: np.ndarray, extra_r: float = 0.0) -> np.ndarray:
+        n = float(np.linalg.norm(d))
+        du = np.array([0.0, 0.0, 1.0], dtype=np.float64) if n < 1e-12 else d / n
+        if du[0] < 0.0:
+            du = du.copy()
+            du[0] = 0.0
+            du /= max(float(np.linalg.norm(du)), 1e-12)
+        r = self.radius(float(du[0]), float(du[1]), float(du[2])) + extra_r
+        p = self.center + r * du
+        if abs(du[0]) < 1e-12:
+            p[0] = 0.0
+        return p
+
+    def eval_angles(self, theta: float, phi: float, extra_r: float = 0.0) -> np.ndarray:
+        cp = math.cos(phi)
+        d = np.array([max(0.0, cp * math.sin(theta)), math.sin(phi), cp * math.cos(theta)], dtype=np.float64)
+        return self.eval_dir(d, extra_r=extra_r)
+
+    def project(self, p: np.ndarray, extra_r: float = 0.0) -> np.ndarray:
+        v = np.asarray(p, dtype=np.float64) - self.center
+        v[0] = max(0.0, v[0])
+        return self.eval_dir(v, extra_r=extra_r)
+
+    def face_pt(self, x: float, y: float, extra_r: float = 0.0) -> np.ndarray:
+        x = max(0.0, float(x))
+        y = float(y)
+        z_est = self.D_front - 0.008 * ((x / 0.055) ** 2) - 0.012 * (((y - 0.075) / 0.085) ** 2)
+        p = np.array([x, y, max(self.center[2] + 0.015, z_est)], dtype=np.float64)
+        for _ in range(8):
+            v = p - self.center
+            v[0] = max(0.0, v[0])
+            n = float(np.linalg.norm(v))
+            du = v / max(n, 1e-12)
+            r = self.radius(float(du[0]), float(du[1]), float(du[2])) + extra_r
+            rem = r * r - x * x - (y - self.center[1]) ** 2
+            if rem > 1e-6:
+                z_new = self.center[2] + math.sqrt(rem)
+                p = np.array([x, y, 0.25 * p[2] + 0.75 * z_new], dtype=np.float64)
+            else:
+                p = self.eval_dir(du, extra_r=extra_r)
+                break
+        return self.project(p, extra_r=extra_r)
+
+    def neck_ring_pt(self, s: float) -> np.ndarray:
+        ang = s * math.pi
+        x = max(0.0, self.neck_rx * math.sin(ang))
+        z = self.neck_zc + self.neck_rz * math.cos(ang)
+        y = self.neck_y + 0.0030 * (1.0 - math.cos(ang)) * 0.5
+        return np.array([x, y, z], dtype=np.float64)
+
+
+def _laplacian_smooth_2d_coords(
+    coords: dict[int, np.ndarray],
+    adj: dict[int, set[int]],
+    fixed: set[int],
+    iters: int = 80,
+    lam: float = 0.45,
+) -> None:
+    for _ in range(iters):
+        nxt: dict[int, np.ndarray] = {}
+        for vid, p in coords.items():
+            if vid in fixed or not adj.get(vid):
+                continue
+            nbrs = [coords[n] for n in adj[vid] if n in coords]
+            if nbrs:
+                avg = np.mean(nbrs, axis=0)
+                nxt[vid] = (1.0 - lam) * p + lam * avg
+        coords.update(nxt)
+
+
+def _half_head() -> tuple[Any, ...]:
+    """The +X half: points and quads, named lines, landmarks, seams and creases."""
+    surf = _StarAnimeHeadSurface({})
+    mb = _HalfMeshBuilder()
+    face2d: dict[int, np.ndarray] = {}
+    face2d_fixed: set[int] = set()
+    face2d_dr: dict[int, float] = {}
+
+    def add_face_v(x: float, y: float, *, midline: bool = False, fixed: bool = False, dr: float = 0.0, late: bool = False) -> int:
+        xv = 0.0 if midline else max(0.0, float(x))
+        yv = float(y)
+        vid = mb.add_v(surf.face_pt(xv, yv, extra_r=dr), midline=midline, locked=fixed)
+        face2d[vid] = np.array([xv, yv], dtype=np.float64)
+        if fixed or midline:
+            face2d_fixed.add(vid)
+        if dr != 0.0:
+            face2d_dr[vid] = dr
+        if late:
+            mb.late.add(vid)
+        return vid
+
+    # =========================================================================
+    # 1. MOUTH: 12 half-edges (24v full mouth) x 5 concentric lip rings
+    # =========================================================================
+    mw = surf.mouth_half_w
+    my = surf.mouth_y
+
+    def _mouth_ring_pts(rx: float, ry_up: float, ry_dn: float, p_m: float, bow: float) -> np.ndarray:
+        ts_dense = np.linspace(0.0, 1.0, 60)
+        up_dense = np.zeros((60, 2), dtype=np.float64)
+        dn_dense = np.zeros((60, 2), dtype=np.float64)
+        for idx, t in enumerate(ts_dense):
+            ang_u = 0.5 * math.pi * (1.0 - t)
+            ca, sa = math.cos(ang_u), math.sin(ang_u)
+            up_dense[idx] = [rx * (max(0.0, ca) ** (2.0 / p_m)), my + ry_up * (max(0.0, sa) ** (2.0 / p_m)) + bow * (ca ** 2)]
+            ang_d = -0.5 * math.pi * t
+            cad, sad = math.cos(ang_d), math.sin(ang_d)
+            dn_dense[idx] = [rx * (max(0.0, cad) ** (2.0 / p_m)), my - ry_dn * (max(0.0, -sad) ** (2.0 / p_m)) + bow * (cad ** 2)]
+        up_s = _sample_polyline(up_dense, 6)
+        dn_s = _sample_polyline(dn_dense, 6)
+        up_s[0, 0] = 0.0
+        dn_s[-1, 0] = 0.0
+        return np.vstack([up_s, dn_s[1:]])
+
+    mouth_rings_cfg = [
+        (mw * 1.00, 0.0022, 0.0024, 2.00, 0.0005, -0.0005),
+        (mw * 1.10, 0.0034, 0.0037, 2.04, 0.0004,  0.0000),  # rim: the lip face starts here, so its thickness is a line of its own
+        (mw * 1.26, 0.0052, 0.0062, 2.08, 0.0003,  0.0004),
+        (mw * 1.62, 0.0086, 0.0110, 2.16, 0.0001,  0.0002),
+        (mw * 2.02, 0.0118, 0.0162, 2.24, 0.0000,  0.0000),
+        (mw * 2.44, 0.0150, 0.0218, 2.30, 0.0000,  0.0000),
+    ]
+
+    mouth_rings: list[list[int]] = []
+    for r_idx, (rx, ry_up, ry_dn, p_m, bow, dr_ring) in enumerate(mouth_rings_cfg):
+        pts2 = _mouth_ring_pts(rx, ry_up, ry_dn, p_m, bow)
+        ring_ids: list[int] = []
+        for k in range(13):
+            is_mid = (k == 0 or k == 12)
+            is_fixed = (r_idx == 0) or is_mid or (r_idx in (1, 2) and k in (5, 6, 7)) or (r_idx == 5 and k in (0, 3, 12))
+            ring_ids.append(add_face_v(pts2[k, 0], pts2[k, 1], midline=is_mid, fixed=is_fixed, dr=dr_ring))
+        mouth_rings.append(ring_ids)
+
+    def _mouth_region(r: int, k: int) -> str:
+        if r <= 2:
+            return "upper_lip" if k < 6 else "lower_lip"
+        if r == 3:
+            if k < 5:
+                return "upper_lip"
+            if k < 7:
+                return "cheek.L"
+            return "lower_lip"
+        if k < 4:
+            return "upper_lip"
+        if k < 8:
+            return "cheek.L"
+        return "chin"
+
+    mb.build_grid(mouth_rings, _mouth_region, flip=False)
+    mb.tags["mouth_corner.L"] = mouth_rings[0][6]
+    mb.tags["mouth_upper_mid"] = mouth_rings[0][0]
+    mb.tags["mouth_lower_mid"] = mouth_rings[0][12]
+
+    # =========================================================================
+    # 2. NOSE: 3 cols x 4 rows sitting on mouth_rings[5][0..3]
+    # =========================================================================
+    m_top = mouth_rings[5][0:4]
+    nose_rows_y = [
+        face2d[m_top[0]][1],
+        0.5 * (face2d[m_top[0]][1] + surf.nose_tip_y - 0.0050),
+        surf.nose_tip_y - 0.0050,
+        surf.nose_tip_y,
+        surf.nose_tip_y + 0.0028,
+        surf.nose_tip_y + 0.0055,
+    ]
+    nose_rows_w = [face2d[m_top[3]][0], 0.0172, 0.0168, 0.0152, 0.0138, 0.0126]
+    nose_grid: list[list[int]] = [list(m_top)]
+    for r in range(1, 6):
+        row_ids: list[int] = []
+        w_r = nose_rows_w[r]
+        y_r = nose_rows_y[r]
+        for c in range(4):
+            t = c / 3.0
+            y_c = y_r - (0.0014 * (t ** 1.3) if r <= 3 else 0.0004 * t)
+            x_c = w_r * (t ** 1.32)
+            is_mid = (c == 0)
+            is_fix = is_mid or (r == 3 and c <= 1) or (r == 5 and c == 0)
+            row_ids.append(add_face_v(x_c, y_c, midline=is_mid, fixed=is_fix, late=r == 1))
+        nose_grid.append(row_ids)
+
+    mb.build_grid(nose_grid, "nose", flip=False)
+    mb.tags["nose_tip"] = nose_grid[3][0]
+
+    # =========================================================================
+    # 3. NASOLABIAL BAND: 2 concentric rings around Nose + Mouth
+    # =========================================================================
+    nl_top_0 = list(nose_grid[5])
+    nl_sb_0 = [nose_grid[r][3] for r in range(5, -1, -1)] + list(
+        mouth_rings[5][4:13]
+    )
+    nl_tops: list[list[int]] = [nl_top_0]
+    nl_sbs: list[list[int]] = [nl_sb_0]
+
+    for r_nl in (1, 2):
+        prev_top = nl_tops[-1]
+        prev_sb = nl_sbs[-1]
+        n_top = len(prev_top) - 1
+        n_sb = len(prev_sb) - 1
+
+        step_top_y = 0.0022
+        step_side_x = 0.0056 if r_nl == 1 else 0.0062
+        step_bot_y = 0.0044
+
+        new_top: list[int] = []
+        for k in range(n_top + 1):
+            p = face2d[prev_top[k]]
+            is_mid = (k == 0)
+            nx = 0.0 if is_mid else p[0] + 0.0016 * (k / n_top)
+            ny = p[1] + step_top_y
+            new_top.append(add_face_v(nx, ny, midline=is_mid, fixed=is_mid))
+
+        pc = face2d[prev_top[-1]]
+        corner_vid = add_face_v(pc[0] + step_side_x * 0.85, pc[1] + step_top_y * 0.85)
+        new_top.append(corner_vid)
+
+        new_sb: list[int] = [corner_vid]
+        for k in range(n_sb + 1):
+            p = face2d[prev_sb[k]]
+            is_mid = (k == n_sb)
+            if k == 0:
+                t_vec = face2d[prev_sb[1]] - p
+            elif k == n_sb:
+                t_vec = p - face2d[prev_sb[k - 1]]
+            else:
+                t_vec = face2d[prev_sb[k + 1]] - face2d[prev_sb[k - 1]]
+            n_vec = np.array([-t_vec[1], t_vec[0]], dtype=np.float64)
+            n_len = float(np.linalg.norm(n_vec))
+            n_vec = n_vec / n_len if n_len > 1e-12 else np.array([1.0, 0.0])
+            s_step = step_side_x * abs(n_vec[0]) + step_bot_y * abs(n_vec[1])
+            nx = 0.0 if is_mid else max(0.0, p[0] + n_vec[0] * s_step)
+            ny = p[1] + n_vec[1] * s_step
+            if is_mid:
+                ny = 0.0045 if r_nl == 1 else 0.0000
+            new_sb.append(add_face_v(nx, ny, midline=is_mid, fixed=is_mid, late=k == 4 + (r_nl - 1)))
+
+        for k in range(n_top):
+            reg = "nose" if (r_nl == 1 or k < 2) else "cheek.L"
+            mb.add_quad(prev_top[k], prev_top[k + 1], new_top[k + 1], new_top[k], reg)
+        mb.add_quad(prev_top[-1], new_sb[1], corner_vid, new_top[-2], "cheek.L")
+        for k in range(n_sb):
+            if k >= n_sb - 4:
+                reg = "chin"
+            elif r_nl == 1 and k < 4:
+                reg = "nose"
+            else:
+                reg = "cheek.L"
+            mb.add_quad(prev_sb[k], prev_sb[k + 1], new_sb[k + 2], new_sb[k + 1], reg)
+
+        nl_tops.append(new_top)
+        nl_sbs.append(new_sb)
+
+    mb.tags["chin"] = nl_sbs[2][-1]
+
+    # =========================================================================
+    # 4. EYE ORBITAL RINGS: 24v eye aperture (8 bottom, 4 outer, 8 top, 4 inner) x 4 concentric orbital rings
+    # =========================================================================
+    ex = surf.ipd * 0.5
+    ey = surf.E
+    ew = surf.eye_w * 0.5
+    eh = surf.eye_h * 0.5
+
+    def _eye_ring_pts(sx: float, sy_up: float, sy_dn: float, p_e: float, lift: float) -> np.ndarray:
+        # Even arc length round the whole loop: 0..8 bottom, 8..12 outer, 12..20 top, 20..24 inner.
+        n_dense = 200
+        angs = np.linspace(-0.74 * math.pi, 1.26 * math.pi, n_dense + 1)
+        dense = np.zeros((n_dense + 1, 2), dtype=np.float64)
+        for idx, ang in enumerate(angs):
+            ca, sa = math.cos(ang), math.sin(ang)
+            ux = (abs(ca) ** (2.0 / p_e)) * (1.0 if ca >= 0 else -1.0)
+            uy = (abs(sa) ** (2.0 / p_e)) * (1.0 if sa >= 0 else -1.0)
+            rx = ew * sx
+            ry = eh * (sy_up if uy >= 0 else sy_dn)
+            arch = 0.0012 * max(0.0, uy) * (1.0 + 0.35 * ux) * (1.0 / sx)
+            x = max(0.0110 + 0.0015 * max(0.0, 1.65 - sx), ex + ux * rx)
+            y = ey + uy * ry + lift * ux + arch
+            dense[idx] = [x, y]
+        pts = _sample_polyline(dense, 24)[:-1]
+        return pts
+
+    eye_rings_cfg = [
+        (1.00, 1.00, 1.00, 2.00, 0.0015, -0.0018),
+        (1.16, 1.28, 1.28, 2.05, 0.0012, -0.0005),
+        (1.33, 1.56, 1.56, 2.10, 0.0009,  0.0002),
+        (1.50, 1.86, 1.84, 2.15, 0.0006,  0.0002),
+        (1.68, 2.16, 2.14, 2.20, 0.0003,  0.0000),
+    ]
+
+    eye_rings: list[list[int]] = []
+    for r_idx, (sx, sy_up, sy_dn, p_e, lift, dr_r) in enumerate(eye_rings_cfg):
+        pts2 = _eye_ring_pts(sx, sy_up, sy_dn, p_e, lift)
+        ring_ids = [
+            add_face_v(pts2[k, 0], pts2[k, 1], fixed=(r_idx == 0), dr=dr_r)
+            for k in range(24)
+        ]
+        eye_rings.append(ring_ids)
+
+    for r in range(4):
+        for k in range(24):
+            k1 = (k + 1) % 24
+            mb.add_quad(
+                eye_rings[r][k],
+                eye_rings[r + 1][k],
+                eye_rings[r + 1][k1],
+                eye_rings[r][k1],
+                "eye_socket.L",
+            )
+
+
+    # =========================================================================
+    # 5. NASAL BRIDGE: 2 cols x 4 rows
+    # =========================================================================
+    eye_inner_b2t = [eye_rings[4][k % 24] for k in range(24, 19, -1)]
+    bridge_grid: list[list[int]] = []
+    for r in range(5):
+        pe = face2d[eye_inner_b2t[r]]
+        v0 = add_face_v(0.0, pe[1], midline=True, fixed=True)
+        v1 = add_face_v(0.5 * pe[0], pe[1])
+        bridge_grid.append([v0, v1, eye_inner_b2t[r]])
+
+    mb.build_grid(bridge_grid, lambda r, c: "brow" if r == 3 else "nose", flip=False)
+
+    # =========================================================================
+    # 6. ONE BAND round both eyes and the bridge
+    # =========================================================================
+    g_top_0 = bridge_grid[4][:3] + [eye_rings[4][k] for k in range(19, 11, -1)]
+    g_right_0 = [eye_rings[4][k] for k in range(12, 7, -1)]
+    g_bot_0 = bridge_grid[0][:3] + [eye_rings[4][k] for k in range(1, 9)]
+
+    pt, pr, pb = g_top_0, g_right_0, g_bot_0
+    nt, nr, nb = len(pt) - 1, len(pr) - 1, len(pb) - 1
+
+    dy_top = 0.0085
+    dx_right = 0.0055
+    dy_bot = 0.0042
+
+    g_top_1: list[int] = []
+    for k in range(nt + 1):
+        p = face2d[pt[k]]
+        is_mid = (k == 0)
+        g_top_1.append(add_face_v(0.0 if is_mid else p[0] + 0.0005 * (k / nt), p[1] + dy_top, midline=is_mid))
+    p_tr = face2d[pt[-1]]
+    v_tr = add_face_v(p_tr[0] + dx_right, p_tr[1] + dy_top * 0.85)
+    g_top_1.append(v_tr)
+
+    g_bot_1: list[int] = []
+    for k in range(nb + 1):
+        if k <= 5:
+            g_bot_1.append(nl_tops[2][k])
+        else:
+            p = face2d[pb[k]]
+            g_bot_1.append(add_face_v(p[0] + 0.0006 * (k / nb), p[1] - dy_bot))
+    p_br = face2d[pb[-1]]
+    v_br = add_face_v(p_br[0] + dx_right, p_br[1] - dy_bot * 0.85)
+    g_bot_1.append(v_br)
+
+    g_right_1: list[int] = [v_tr]
+    for k in range(nr + 1):
+        p = face2d[pr[k]]
+        g_right_1.append(add_face_v(p[0] + dx_right, p[1]))
+    g_right_1.append(v_br)
+
+    for k in range(nt):
+        mb.add_quad(pt[k], pt[k + 1], g_top_1[k + 1], g_top_1[k], "brow")
+    mb.add_quad(pt[-1], g_right_1[1], v_tr, g_top_1[-2], "brow")
+    for k in range(nr):
+        reg = "brow" if k < 2 else "cheek.L"
+        mb.add_quad(pr[k], pr[k + 1], g_right_1[k + 2], g_right_1[k + 1], reg)
+    mb.add_quad(pb[-1], g_bot_1[-2], v_br, g_right_1[-2], "cheek.L")
+    for k in range(nb):
+        reg = "nose" if k < 2 else "cheek.L"
+        mb.add_quad(pb[k], g_bot_1[k], g_bot_1[k + 1], pb[k + 1], reg)
+
+    # =========================================================================
+    # 7. CHEEK + JAWLINE CONTOUR BAND: 6 cols wide x 16 rows long
+    # =========================================================================
+    chk_top = g_bot_1[5:12]
+    chk_left = nl_sbs[2]
+
+    p_gbr = face2d[chk_top[-1]]
+    # Smooth single C2 curve from G_br -> Cheek -> Gonion -> Under-jaw -> Chin
+    full_jaw_ctrl = np.array([
+        p_gbr,
+        [0.5 * (p_gbr[0] + surf.W_chk) + 0.002, 0.5 * (p_gbr[1] + surf.gonion_y) + 0.007],
+        [surf.gonion_x + 0.001, surf.gonion_y + 0.006],
+        [surf.gonion_x * 0.88, surf.gonion_y * 0.72],
+        [surf.gonion_x * 0.65, surf.gonion_y * 0.30 - 0.002],
+        [surf.gonion_x * 0.34, -0.005],
+        [0.0, -0.010],
+    ], dtype=np.float64)
+    outer_2d = _sample_polyline(full_jaw_ctrl, 16)
+
+    CHK = 6
+    chk_grid: list[list[int]] = []
+    for i in range(17):
+        row_ids = []
+        p_in = face2d[chk_left[i]]
+        p_out = outer_2d[i]
+        for j in range(CHK + 1):
+            if i == 0:
+                row_ids.append(chk_top[j])
+            elif j == 0:
+                row_ids.append(chk_left[i])
+            else:
+                t = j / CHK
+                p_ij = _lerp(p_in, p_out, t)
+                is_mid = (i == 16)
+                is_fix = is_mid or (j == CHK and i in (8, 16))
+                if is_mid:
+                    row_ids.append(add_face_v(0.0, p_ij[1], midline=True, fixed=True))
+                else:
+                    row_ids.append(add_face_v(p_ij[0], p_ij[1], fixed=is_fix, late=i == 6))
+        chk_grid.append(row_ids)
+
+    for i in range(16):
+        for j in range(CHK):
+            if j >= CHK - 2 or i >= 11:
+                reg = "jaw.L" if not (i >= 13 and j < 3) else "chin"
+            else:
+                reg = "cheek.L"
+            mb.add_quad(chk_grid[i][j], chk_grid[i + 1][j], chk_grid[i + 1][j + 1], chk_grid[i][j + 1], reg)
+
+    # =========================================================================
+    # 8. FOREHEAD: 11 cols x 6 plain rows; the last one is the front of the crown
+    # =========================================================================
+    fh_bot = g_top_1
+    mb.face_end = len(mb.verts) + 48  # up to the fourth row
+    fh_grid: list[list[int]] = [list(fh_bot)]
+    fh_dy = [0.0085, 0.0090, 0.0095, 0.0095]
+    for r in range(4):
+        prev = fh_grid[-1]
+        row_ids = []
+        for c in range(12):
+            p = face2d[prev[c]]
+            is_mid = (c == 0)
+            dx = 0.0 if is_mid else (0.0002 if r < 2 else -0.0018) * (c / 11.0)
+            row_ids.append(add_face_v(0.0 if is_mid else p[0] + dx, p[1] + fh_dy[r], midline=is_mid))
+        fh_grid.append(row_ids)
+
+    mb.build_grid(fh_grid, "forehead", flip=False)
+
+    f2d_adj: dict[int, set[int]] = {v: set() for v in face2d}
+    for a, b, c, d in mb.quads:
+        for u, v in ((a, b), (b, c), (c, d), (d, a)):
+            if u in f2d_adj and v in f2d_adj:
+                f2d_adj[u].add(v)
+                f2d_adj[v].add(u)
+
+    for vid in fh_grid[-1]:
+        face2d_fixed.add(vid)
+    for r in range(len(fh_grid)):
+        face2d_fixed.add(fh_grid[r][-1])
+    for vid in g_right_1:
+        face2d_fixed.add(vid)
+    for i in range(17):
+        face2d_fixed.add(chk_grid[i][CHK])
+    for r in range(6):
+        face2d_fixed.add(nose_grid[r][0])
+    for vid in eye_rings[0]:
+        face2d_fixed.add(vid)
+    for vid in mouth_rings[0]:
+        face2d_fixed.add(vid)
+
+    _laplacian_smooth_2d_coords(face2d, f2d_adj, face2d_fixed, iters=85, lam=0.45)
+
+    for vid, xy in face2d.items():
+        if vid in mb.midline_ids:
+            xy[0] = 0.0
+        dr = face2d_dr.get(vid, 0.0)
+        mb.verts[vid] = surf.face_pt(xy[0], xy[1], extra_r=dr)
+
+    # Submental under-chin midline and jaw floor
+    # Anchor Gonion right along the smooth continuation of chk_grid[0..7][CHK] (theta=0.95, phi=-0.62)
+    p_chin_3d = mb.verts[chk_grid[16][0]].copy()
+    p_gon_3d = surf.eval_angles(0.95, -0.62)
+    mb.verts[chk_grid[8][CHK]] = p_gon_3d
+
+    p_sub_end = np.array([0.0, p_chin_3d[1] - 0.004, p_chin_3d[2] - 0.030], dtype=np.float64)
+    for j in range(1, CHK + 1):
+        t = j / CHK
+        p_m = _lerp(p_chin_3d, p_sub_end, t)
+        p_m[1] += 0.0010 * math.sin(t * math.pi)
+        mb.verts[chk_grid[16][j]] = p_m
+
+    for i in range(9, 16):
+        t = (i - 8) / 8.0
+        p_t = _lerp(p_gon_3d, p_sub_end, t)
+        p_t[0] += 0.0038 * math.sin(t * math.pi)
+        p_t[1] -= 0.0020 * math.sin(t * math.pi)
+        p_t[2] += 0.0052 * math.sin(t * math.pi)
+        mb.verts[chk_grid[i][CHK]] = p_t
+
+    for i in range(8, 16):
+        p0 = mb.verts[chk_grid[i][0]]
+        p4 = mb.verts[chk_grid[i][CHK]]
+        for j in range(1, CHK):
+            t = j / CHK
+            p_lin = _lerp(p0, p4, t)
+            p_proj = surf.project(p_lin)
+            w_jaw = _smoothstep(8.0, 15.0, float(i))
+            p_jaw = _lerp(p_proj, p_lin, 0.56 * w_jaw)
+            p_jaw[0] += 0.0026 * math.sin(t * math.pi) * (1.0 - (i - 8) / 8.0)
+            p_jaw[2] += 0.0024 * math.sin(t * math.pi)
+            mb.verts[chk_grid[i][j]] = p_jaw
+
+    p_gbr_3d = mb.verts[chk_grid[0][CHK]].copy()
+    ramus_3d_raw = np.array([surf.project(_lerp(p_gbr_3d, p_gon_3d, k / 20.0)) for k in range(21)])
+    ramus_3d = _sample_polyline(ramus_3d_raw, 8)
+    for i in range(1, 8):
+        mb.verts[chk_grid[i][CHK]] = surf.project(ramus_3d[i])
+
+    p_fh_mid = mb.verts[fh_grid[-1][0]] - surf.center
+    p_fh_end = mb.verts[fh_grid[-1][-1]] - surf.center
+    phi_fh_mid = math.atan2(p_fh_mid[1], math.hypot(p_fh_mid[0], p_fh_mid[2]))
+    theta_fh_end = math.atan2(p_fh_end[0], p_fh_end[2])
+    phi_fh_end = math.atan2(p_fh_end[1], math.hypot(p_fh_end[0], p_fh_end[2]))
+    for step in (0.13, 0.26):
+        fh_grid.append([
+            mb.add_v(surf.eval_angles(t * (theta_fh_end + 0.4 * step), (phi_fh_mid + step) * (1.0 - t) + (phi_fh_end + 0.9 * step) * t), midline=t == 0.0)
+            for t in (c / 11.0 for c in range(12))
+        ])  # fmt: skip
+    mb.build_grid(fh_grid[4:], "forehead", flip=False)
+    phi_crown_front_end = phi_fh_end + 0.24
+    theta_crown_front_end = theta_fh_end + 0.11
+
+    # =========================================================================
+    # 9. THREE UNBROKEN COLUMNS BEHIND THE CHEEK, from the hairline round the jaw to the throat midline:
+    #    ridge (A) = front root of the ear, then the edge of the jaw
+    #    groove (B) = back root of the ear, then the fold where the face meets the neck
+    #    behind (C) = first line of the neck and of the skull behind the ear
+    #    No pole sits on A or B except the four corners of the ear root.
+    # =========================================================================
+    cheek_line = (
+        [fh_grid[r][-1] for r in range(6, 0, -1)]
+        + list(g_right_1)
+        + [chk_grid[i][CHK] for i in range(1, 17)]
+    )
+    n_rows = len(cheek_line) - 1  # 28
+    EAR_R0, EAR_R1 = 7, 14
+    NAPE = 15  # the row of C right under the ear; it runs round the nape, where the skull ends and the neck begins
+    SKULL_ROWS = 18  # rows of C that run on round the back; the rest of C carries the neck columns
+
+    theta_side_0 = max(theta_crown_front_end + 0.55, 1.42)
+    theta_side_1 = 2.48
+    phi_crown_back = 0.62
+
+    def _side_head_pt(col_frac: float, row_frac: float) -> np.ndarray:
+        theta = theta_side_0 + col_frac * (theta_side_1 - theta_side_0)
+        phi_top = phi_crown_front_end * (1.0 - col_frac) + phi_crown_back * col_frac + 0.04 * math.sin(col_frac * math.pi)
+        phi_bot = -0.56 + 0.08 * col_frac
+        phi = phi_top + row_frac * (phi_bot - phi_top)
+        return surf.eval_angles(theta, phi)
+
+    behind_pts = [_side_head_pt(0.0, r / NAPE) for r in range(NAPE + 1)]
+    corner = behind_pts[-1]
+    throat = np.array([0.0, p_sub_end[1] - 0.004, p_sub_end[2] - 0.022], dtype=np.float64)
+    n_low = n_rows - NAPE
+    for j in range(1, n_low + 1):
+        t = j / n_low
+        p_c = surf.neck_ring_pt(0.60 * (1.0 - t))
+        p_c[0] *= 1.12
+        p_c[2] = surf.neck_zc + 1.08 * (p_c[2] - surf.neck_zc)
+        w = _smoothstep(0.0, 0.45, t)
+        q = _lerp(corner, p_c, w)
+        q[1] = _lerp(corner[1], throat[1], t ** 0.8)
+        if j == n_low:
+            q = throat
+        behind_pts.append(q)
+
+    def _column(f: float) -> list[int]:
+        out: list[int] = []
+        for i in range(n_rows + 1):
+            p = _lerp(mb.verts[cheek_line[i]], behind_pts[i], f)
+            if i < NAPE - 1:
+                p = surf.project(p)
+            out.append(mb.add_v(p, midline=(i == n_rows)))
+        return out
+
+    side_1, side_2 = _column(0.22), _column(0.44)  # plain cheek columns, so the ridge does not drag the eye outwards
+    ridge, groove, behind = _column(0.64), _column(0.80), _column(1.0)
+    for i in range(n_rows):
+        reg = "cranium" if i < 6 else "jaw.L"
+        for a, b in ((cheek_line, side_1), (side_1, side_2), (side_2, ridge)):
+            mb.add_quad(a[i], a[i + 1], b[i + 1], b[i], reg)
+        if not (EAR_R0 <= i < EAR_R1):
+            mb.add_quad(ridge[i], ridge[i + 1], groove[i + 1], groove[i], "mastoid.L" if EAR_R0 - 2 <= i < EAR_R0 else reg)
+        reg_c = "mastoid.L" if EAR_R0 - 2 <= i <= EAR_R1 else "cranium" if i < NAPE else "neck"
+        mb.add_quad(groove[i], groove[i + 1], behind[i + 1], behind[i], reg_c)
+
+    # =========================================================================
+    # 10. SIDE OF THE SKULL BEHIND THE EAR: 2 columns; below the nape its rows run round the neck
+    # =========================================================================
+    ring_at = lambda k, t, p: _lerp(p, surf.neck_ring_pt(k / 15.0), t)  # noqa: E731
+    side_cols, occ_cols, low = 2, 3, SKULL_ROWS - NAPE
+    side_grid: list[list[int]] = [[behind[r]] for r in range(SKULL_ROWS + 1)]
+    for r in range(SKULL_ROWS + 1):
+        for c in range(1, side_cols + 1):
+            p = _side_head_pt(c / side_cols, min(r, NAPE) / NAPE)
+            side_grid[r].append(mb.add_v(ring_at(n_rows - SKULL_ROWS + c, max(0, r - NAPE) / (low + 6), p)))
+    for r in range(SKULL_ROWS):
+        for c in range(side_cols):
+            reg = "neck" if r >= NAPE else "mastoid.L" if c == 0 and EAR_R0 - 2 <= r <= EAR_R1 else "cranium"
+            mb.add_quad(side_grid[r][c], side_grid[r + 1][c], side_grid[r + 1][c + 1], side_grid[r][c + 1], reg)
+
+    # =========================================================================
+    # 11. CROWN: 3 columns from front to back. The outer 8 columns of the forehead turn at its front corner, the one pole
+    #     there, and cross the head as rows; behind them follow the columns of the temple, the ear and the back.
+    # =========================================================================
+    crown_side = [*fh_grid[6][occ_cols:], side_1[0], side_2[0], ridge[0], groove[0], *side_grid[0]]
+    crown_rows = len(crown_side) - 1
+    s_ang_front, s_ang_back = phi_fh_mid + 0.26, math.pi - phi_crown_back
+    crown_grid: list[list[int]] = [fh_grid[6][: occ_cols + 1]]
+    for r in range(1, crown_rows + 1):
+        s_ang = s_ang_front + (r / crown_rows) * (s_ang_back - s_ang_front)
+        p_mid = surf.eval_angles(0.0, s_ang) if s_ang <= math.pi * 0.5 else surf.eval_angles(math.pi, math.pi - s_ang)
+        p_side = mb.verts[crown_side[r]]
+        crown_grid.append([mb.add_v(p_mid if c == 0 else surf.project(_lerp(p_mid, p_side, c / occ_cols)), midline=c == 0) for c in range(occ_cols)] + [crown_side[r]])
+    mb.build_grid(crown_grid, "cranium", flip=False)
+    mb.tags["crown"] = crown_grid[7][0]
+
+    # =========================================================================
+    # 12. OCCIPUT AND NAPE: 3 columns down to the neck
+    # =========================================================================
+    occ_grid: list[list[int]] = [list(crown_grid[crown_rows])]
+    for r in range(1, SKULL_ROWS + 1):
+        phi = phi_crown_back + (min(r, NAPE) / NAPE) * (-0.48 - phi_crown_back)
+        row_ids = []
+        for c in range(occ_cols):
+            p = surf.eval_angles(math.pi - (c / occ_cols) * (math.pi - theta_side_1), phi)
+            row_ids.append(mb.add_v(ring_at(15 - c, max(0, r - NAPE) / (low + 6), p), midline=c == 0))
+        occ_grid.append([*row_ids, side_grid[r][side_cols]])
+    mb.build_grid(occ_grid[: NAPE + 1], "cranium", flip=False)
+    mb.build_grid(occ_grid[NAPE:], "neck", flip=False)
+
+    # =========================================================================
+    # 13. NECK: 15 columns a side, none of them ends. Those of the front hang from the fold under the jaw.
+    # =========================================================================
+    neck_top = [behind[i] for i in range(n_rows, SKULL_ROWS - 1, -1)] + side_grid[SKULL_ROWS][1:] + occ_grid[SKULL_ROWS][-2::-1]
+    assert len(neck_top) == 16
+    top_pts = [mb.verts[v].copy() for v in neck_top]
+    neck_rows: list[list[int]] = []
+    for r in range(1, 7):
+        t = r / 6.0
+        row_ids = []
+        for k in range(16):
+            p_top, p_ring = top_pts[k], surf.neck_ring_pt(k / 15.0)
+            s_xz = _smoothstep(0.0, 0.85, t)
+            p = np.array([_lerp(p_top[0], p_ring[0], s_xz), _lerp(p_top[1], p_ring[1], t), _lerp(p_top[2], p_ring[2], s_xz)])
+            row_ids.append(mb.add_v(p_ring if r == 6 else p, midline=k in (0, 15), locked=r == 6))
+        neck_rows.append(row_ids)
+    mb.build_grid([neck_top, *neck_rows], "neck", flip=True)
+
+    # =========================================================================
+    # 14. RELAX THE SHELL (the ear is not there yet)
+    # =========================================================================
+    v_adj: list[set[int]] = [set() for _ in range(len(mb.verts))]
+    for a, b, c, d in mb.quads:
+        for u, v in ((a, b), (b, c), (c, d), (d, a)):
+            v_adj[u].add(v)
+            v_adj[v].add(u)
+    for i in range(EAR_R0 + 1, EAR_R1):  # the strip the ear will grow from keeps its width
+        v_adj[ridge[i]].add(groove[i])
+        v_adj[groove[i]].add(ridge[i])
+    hard_locked: set[int] = set(mb.locked_ids) | set(eye_rings[0]) | set(mouth_rings[0])
+    hard_locked |= {nose_grid[r][0] for r in range(6)} | {mb.tags["chin"]}
+    free_of_shell: set[int] = {v for fi, reg in enumerate(mb.regions) if reg == "neck" for v in mb.quads[fi]}
+    free_of_shell |= {chk_grid[i][CHK] for i in range(9, 17)} | set(ridge[NAPE + 1:]) | set(groove[NAPE:])
+    near: set[int] = {n for v in free_of_shell for n in v_adj[v]} - free_of_shell
+    near2: set[int] = {n for v in near for n in v_adj[v]} - free_of_shell - near
+    w_shell = {v: 0.0 if v in free_of_shell else 0.4 if v in near else 0.75 if v in near2 else 1.0 for v in range(len(mb.verts))}
+    mb.verts[chk_grid[8][CHK]] = 0.55 * mb.verts[chk_grid[8][CHK]] + 0.225 * (mb.verts[chk_grid[7][CHK]] + mb.verts[chk_grid[9][CHK]])
+    for _ in range(40):
+        updates: dict[int, np.ndarray] = {}
+        for vid in range(len(mb.verts)):
+            if vid in hard_locked:
+                continue
+            p, ws, is_mid = mb.verts[vid], w_shell[vid], vid in mb.midline_ids
+            nbrs = [n for n in v_adj[vid] if n in mb.midline_ids] if is_mid else list(v_adj[vid])
+            if is_mid and len(nbrs) != 2:
+                continue
+            p_new = 0.55 * p + 0.45 * np.mean([mb.verts[n] for n in nbrs], axis=0)
+            if ws > 0.0:
+                p_new = (1.0 - ws) * p_new + ws * surf.project(p_new, extra_r=face2d_dr.get(vid, 0.0))
+            if is_mid:
+                p_new[0] = 0.0
+            updates[vid] = p_new
+        for vid, p_new in updates.items():
+            mb.verts[vid] = p_new
+
+    # The old jaw corner leaves a dent where the shell projection fades out; let the lower cheek settle on its own.
+    settle = {v for i in range(4, 16) for v in chk_grid[i][3:]} | set(side_1[8:28]) | set(side_2[8:28])
+    for _ in range(40):
+        moved = {v: 0.5 * mb.verts[v] + 0.5 * np.mean([mb.verts[n] for n in v_adj[v]], axis=0) for v in settle - mb.midline_ids}
+        for vid, p_new in moved.items():
+            mb.verts[vid] = p_new
+
+    # The cheek and the floor of the jaw were laid by hand and are uneven, and a pull keeps what no curve speaks against. Let the
+    # whole sheet between the nose, the mouth, the eye and the ear settle; it fades out over the lines that hold it.
+    sheet = {v for row in chk_grid[1:] for v in row} | set(side_1[7:]) | set(side_2[7:]) | set(nl_sbs[1][3:]) | set(nl_sbs[2][2:])
+    for _ in range(300):
+        moved = {}
+        for v in sheet:
+            near = [mb.verts[n] for n in v_adj[v]]
+            if v in mb.midline_ids:
+                near += [p * [-1.0, 1.0, 1.0] for p in near if p[0] > 1e-9]
+            moved[v] = 0.4 * mb.verts[v] + 0.6 * np.mean(near, axis=0)
+        for v, p_new in moved.items():
+            mb.verts[v] = p_new
+
+    # =========================================================================
+    # 15. EAR: a thin box grown out of the ridge/groove strip. Front plate hangs on A, back plate on B,
+    #     one row of quads is the rim. Its rows are the rows of the cheek, so the cheek runs straight onto it.
+    # =========================================================================
+    ear_rows, ear_cols = EAR_R1 - EAR_R0, 5
+    mid_r = (EAR_R0 + EAR_R1) // 2
+    n_ear = mb.verts[ridge[mid_r]] - surf.center
+    n_ear[1] = 0.0
+    n_ear /= max(float(np.linalg.norm(n_ear)), 1e-12)
+    out_dir = 0.80 * n_ear + np.array([0.0, 0.0, -0.60])
+    out_dir /= float(np.linalg.norm(out_dir))
+    front_plate: list[list[int]] = []
+    back_plate: list[list[int]] = []
+    for r in range(ear_rows + 1):
+        u = 2.0 * r / ear_rows - 1.0
+        width = 0.021 * math.sqrt(max(0.0, 1.0 - 0.62 * u * u))
+        fa, ba = mb.verts[ridge[EAR_R0 + r]], mb.verts[groove[EAR_R0 + r]]
+        f_row, b_row = [ridge[EAR_R0 + r]], [groove[EAR_R0 + r]]
+        for k in range(1, ear_cols + 1):
+            t = k / ear_cols
+            pf = fa + out_dir * width * t
+            pinch = (1.0 - t) ** 1.5
+            pb = pf + (ba - fa) * pinch + np.array([0.0, 0.0, -0.0035]) * (1.0 - pinch)
+            f_row.append(mb.add_v(pf))
+            b_row.append(mb.add_v(pb))
+        front_plate.append(f_row)
+        back_plate.append(b_row)
+    # The bowl of the ear: three rings let into the front plate. Outwards from it: the ridge, the edge of the bowl, its floor.
+    top_b, low_b, in_b, out_b = 1, ear_rows - 1, 1, ear_cols - 1
+    ring0 = [front_plate[top_b][k] for k in range(in_b, out_b + 1)] + [front_plate[r][out_b] for r in range(top_b + 1, low_b)]
+    ring0 += [front_plate[low_b][k] for k in range(out_b, in_b - 1, -1)] + [front_plate[r][in_b] for r in range(low_b - 1, top_b, -1)]
+    mid_ear = np.mean([mb.verts[v] for v in ring0], axis=0)
+    into = np.cross(out_dir, [0.0, 1.0, 0.0])
+    into *= -np.sign(into[2]) / np.linalg.norm(into)  # away from the face: into the ear
+    ear_rings = [ring0]
+    for share, deep in ((0.30, -0.0006), (0.48, 0.0012), (0.62, 0.0032)):
+        ear_rings.append([mb.add_v(_lerp(mb.verts[v], mid_ear, share) + into * deep) for v in ring0])
+    for a_ring, b_ring in zip(ear_rings, ear_rings[1:], strict=False):
+        for k in range(len(ring0)):
+            j = (k + 1) % len(ring0)
+            mb.add_quad(a_ring[k], b_ring[k], b_ring[j], a_ring[j], "ear.L")
+    n_r, n_c = low_b - top_b, out_b - in_b
+    last = ear_rings[-1]
+    floor: list[list[int]] = [[0] * (n_c + 1) for _ in range(n_r + 1)]
+    floor[0] = last[: n_c + 1]
+    floor[n_r] = last[n_c + n_r : 2 * n_c + n_r + 1][::-1]
+    for r in range(1, n_r):
+        a_v, b_v = last[-r], last[n_c + r]
+        floor[r] = [a_v, *front_plate[top_b + r][in_b + 1 : out_b], b_v]
+        for c in range(1, n_c):
+            mb.verts[floor[r][c]] = _lerp(mb.verts[a_v], mb.verts[b_v], c / n_c) + into * 0.0004
+    for r in range(n_r):
+        for c in range(n_c):
+            mb.add_quad(floor[r][c], floor[r + 1][c], floor[r + 1][c + 1], floor[r][c + 1], "ear.L")
+    for r in range(ear_rows):
+        for k in range(ear_cols):
+            if not (top_b <= r < low_b and in_b <= k < out_b):
+                mb.add_quad(front_plate[r][k], front_plate[r + 1][k], front_plate[r + 1][k + 1], front_plate[r][k + 1], "ear.L")
+            mb.add_quad(back_plate[r][k + 1], back_plate[r + 1][k + 1], back_plate[r + 1][k], back_plate[r][k], "ear_back.L")
+        mb.add_quad(front_plate[r][-1], front_plate[r + 1][-1], back_plate[r + 1][-1], back_plate[r][-1], "ear.L")
+    for k in range(ear_cols):
+        mb.add_quad(front_plate[0][k], front_plate[0][k + 1], back_plate[0][k + 1], back_plate[0][k], "ear.L")
+        mb.add_quad(front_plate[-1][k], back_plate[-1][k], back_plate[-1][k + 1], front_plate[-1][k + 1], "ear.L")
+
+    def _rim(plate: list[list[int]]) -> list[int]:
+        return plate[0][:-1] + [row[-1] for row in plate] + plate[-1][-2::-1]
+
+    # =========================================================================
+    # 16. INSIDE OF THE MOUTH: rows rolled in from the lip line, then a wall. Nothing behind it can show.
+    # =========================================================================
+    lip_line = mouth_rings[0]
+    at = np.array([mb.verts[v] for v in lip_line])
+    at = (at + at[::-1]) / 2  # shut: upper and lower points share their places
+    at[:, 1] = at[:, 1].mean()
+    for v, p in zip(lip_line, at, strict=True):
+        mb.verts[v] = p.copy()
+    middle = np.array([0.0, at[0][1], at[0][2]])
+    turn = np.arange(13) * math.pi / 12
+    side, up = np.sin(turn), np.cos(turn)
+    side[np.abs(side) < 1e-9] = up[np.abs(up) < 1e-9] = 0.0
+    square = np.vectorize(lambda v: math.copysign(abs(v) ** 0.62, v))
+    inside: list[list[int]] = []
+    for deep_up, deep_down, high, low, wide in ((0.0012, 0.0018, 0.0022, 0.0026, 0.0006), (0.0025, 0.0046, 0.006, 0.0065, 0.0025)):
+        deep = np.where(up > 0, deep_up, deep_down)
+        rise = np.where(up > 0, high, low) * square(up)
+        inside.append([mb.add_v(at[k] + [side[k] * wide, rise[k], -deep[k]], midline=k in (0, 12)) for k in range(13)])
+    for roof_z, floor_z, side_z, wide, high, low in (
+        (-0.0032, -0.0087, -0.0142, 0.0175, 0.0133, -0.0127), (-0.0082, -0.0132, -0.0182, 0.021, 0.0153, -0.0152),
+        (-0.0272, -0.0272, -0.0292, 0.023, 0.0178, -0.0157), (-0.0412, -0.0412, -0.0392, 0.022, 0.0178, -0.0142),
+    ):  # fmt: skip
+        z = np.where(up > 0, roof_z, floor_z)
+        z = z + (side_z - z) * side**2
+        inside.append([
+            mb.add_v(middle + [square(side[k]) * wide, (high + low) / 2 + square(up[k]) * (high - low) / 2, z[k]], midline=k in (0, 12))
+            for k in range(13)
+        ])  # fmt: skip
+    mb.build_grid([*inside[::-1], lip_line], "mouth_inside")
+    end = inside[-1]
+    wall = [end[:4]]
+    for r in range(1, 6):
+        a, b = mb.verts[end[0]], mb.verts[end[12]]
+        rim = mb.verts[end[3 + r]]
+        mid = _lerp(a, b, r / 6)
+        wall.append([mb.add_v(_lerp(mid, rim, c / 3), midline=c == 0) for c in range(3)] + [end[3 + r]])
+    wall.append([end[12], end[11], end[10], end[9]])
+    mb.build_grid(wall, "mouth_inside", flip=True)
+
+    # =========================================================================
+    # 17. NAMES. A line runs from the middle outwards, from the top down, or from the inner corner of the eye to the outer.
+    # =========================================================================
+    nb: dict[int, set[int]] = {}
+    beside: dict[int, set[int]] = {}
+    for f, q in enumerate(mb.quads):
+        for k in range(4):
+            nb.setdefault(q[k], set()).update((q[k - 1], q[(k + 1) % 4]))
+            beside.setdefault(q[k], set()).add(f)
+
+    def across(a: int, stop: set[int], most: int = 60) -> list[int]:
+        """The row of the cage that leaves the midline at `a`, as far as a pole, a border or `stop`."""
+        line = [a, min((v for v in nb[a] if v not in mb.midline_ids), key=lambda v: abs(mb.verts[v][0] - mb.verts[a][0]))]
+        while len(line) <= most and line[-1] not in stop:
+            i, j = line[-2:]
+            if len(nb[j]) != 4 or len(beside[j]) != 4:
+                break
+            close = {v for f in beside[j] if f in beside[i] for v in mb.quads[f]}
+            line.append(next(v for v in nb[j] if v not in close))
+        return line
+
+    upper = (
+        [crown_grid[r][0] for r in range(7, 0, -1)]
+        + [fh_grid[r][0] for r in range(6, 0, -1)] + [g_top_1[0]]
+        + [bridge_grid[r][0] for r in range(4, -1, -1)]
+        + [nl_tops[2][0], nl_tops[1][0], *(nose_grid[r][0] for r in range(5, 0, -1))]
+        + [mouth_rings[r][0] for r in range(5, -1, -1)]
+    )  # fmt: skip
+    lower = (
+        [mouth_rings[r][12] for r in range(6)]
+        + [nl_sbs[1][-1], *(chk_grid[16][j] for j in range(CHK + 1))]
+        + [side_1[-1], side_2[-1], ridge[-1], groove[-1], behind[-1], *(row[0] for row in neck_rows)]
+    )
+    back = [crown_grid[r][0] for r in range(7, crown_rows + 1)] + [occ_grid[r][0] for r in range(1, NAPE + 1)]
+    nape_down = [occ_grid[r][0] for r in range(NAPE, SKULL_ROWS + 1)] + [row[-1] for row in neck_rows]
+    lines: dict[str, list[int]] = {  # on the midline; every other line has a side, .L or .R
+        "mid_crown": upper[:8],
+        "mid_forehead": upper[7:17],
+        "mid_brow": upper[16:20],
+        "mid_nose": upper[19:24],
+        "mid_nose_under": upper[23:27],
+        "mid_philtrum": upper[26:29],
+        "mid_lip_top": upper[28:30],
+        "mid_lip_top_in": upper[29:32],
+        "mid_lip_low_in": lower[:2],
+        "mid_lip_low": lower[1:4],
+        "mid_chin_hollow": lower[3:7],
+        "mid_chin": lower[6:9],
+        "mid_under_chin": lower[8:18],
+        "mid_throat": lower[17:],
+        "mid_back": back,
+        "mid_nape": nape_down,
+    }
+    sided: dict[str, list[int]] = {
+        "mouth_upper": mouth_rings[0][:7],
+        "mouth_lower": mouth_rings[0][:5:-1],
+        "neck_ring": list(neck_rows[-1]),
+    }
+    for r in range(1, 5):
+        sided[f"lip{r}_upper"] = mouth_rings[r][:7]
+        sided[f"lip{r}_lower"] = mouth_rings[r][:5:-1]
+    for r, row in enumerate(inside, 1):
+        sided[f"mouth_in{r}"] = row
+    for r, name in enumerate(("eye", "lid1", "lid2", "lid3", "lid4")):
+        ring = eye_rings[r]
+        sided[f"{name}_upper"] = [ring[k] for k in range(22, 9, -1)]
+        sided[f"{name}_lower"] = [ring[k % 24] for k in range(22, 35)]
+    ends = set(ridge) | {behind[-1]}
+    for name, start in (
+        ("across_hairline", fh_grid[5][0]), ("across_forehead", fh_grid[4][0]), ("across_brow_high", fh_grid[3][0]), ("across_brow_low", fh_grid[2][0]),
+        ("across_brow", fh_grid[1][0]), ("across_temple", g_top_1[0]), ("across_frown", bridge_grid[4][0]), ("across_glabella", bridge_grid[3][0]),
+        ("across_bridge", bridge_grid[2][0]), ("across_nose_root", bridge_grid[1][0]), ("across_bridge_low", bridge_grid[0][0]),
+        ("across_cheek_top", nl_tops[2][0]), ("across_nose_high", nl_tops[1][0]), ("across_cheek", nose_grid[5][0]), ("across_nose_ridge", nose_grid[4][0]), ("across_nose_tip", nose_grid[3][0]),
+        ("across_nose_base", nose_grid[2][0]), ("across_philtrum", nose_grid[1][0]), ("across_muzzle", nose_grid[0][0]),
+        ("across_chin_front", lower[6]), ("across_jaw", lower[8]), ("across_under_chin", lower[11]),
+    ):  # fmt: skip
+        sided[name] = across(start, ends)
+
+    def away(line: list[int], stop: set[int]) -> list[int]:
+        """Straight on from the last edge of `line`, as far as `stop` or a pole."""
+        line = list(line)
+        while line[-1] not in stop:
+            i, j = line[-2:]
+            if len(nb[j]) != 4 or len(beside[j]) != 4:
+                break
+            close = {v for f in beside[j] if f in beside[i] for v in mb.quads[f]}
+            line.append(next(v for v in nb[j] if v not in close))
+        return line
+
+    sided |= {
+        "across_crown": [*fh_grid[6], side_1[0], side_2[0], ridge[0]],  # bends at the pole on the front of the crown
+        "bridge_side": [g_top_1[1], *(bridge_grid[r][1] for r in range(4, -1, -1)), nl_tops[2][1]],
+        "under_eye": list(g_bot_1[5:]),  # carries across_cheek_top on below the eye, from the pole beside the nose
+        "muzzle_in": mouth_rings[5][3:],  # the two rings between the lips and the fold beside the nose
+        "muzzle_out": nl_sbs[1][4:],
+        "nasolabial": list(nl_sbs[2]),
+        "cheek_1": [row[1] for row in chk_grid],
+        "cheek_2": [row[2] for row in chk_grid],
+        "cheek_arc": [row[3] for row in chk_grid],
+        "cheek_4": [row[4] for row in chk_grid],
+        "jawline": [row[5] for row in chk_grid],
+        "jaw_edge": list(g_right_1) + [row[CHK] for row in chk_grid[1:]],
+        "hair_edge": [*(row[-1] for row in fh_grid[:0:-1]), g_right_1[0]],  # jaw_edge upwards to the hair
+        "side_1": list(side_1),
+        "side_2": list(side_2),
+        "skull_ridge": ridge[: EAR_R0 + 1],
+        "skull_groove": groove[: EAR_R0 + 1],
+        "skull_behind": behind[: NAPE + 1],
+        "skull_top": [*crown_grid[11][:3], ridge[0]],
+        "skull_high": [*side_grid[3], *occ_grid[3][-2::-1]],
+        "skull_ear_top": [*side_grid[EAR_R0], *occ_grid[EAR_R0][-2::-1]],
+        "skull_low": [*side_grid[11], *occ_grid[11][-2::-1]],
+        "skull_side": [row[1] for row in side_grid[: NAPE + 1]],
+        "skull_corner": [row[side_cols] for row in side_grid[: NAPE + 1]],
+        "skull_back": [row[2] for row in occ_grid[: NAPE + 1]],
+        "nape": [*side_grid[NAPE], *occ_grid[NAPE][-2::-1]],
+        "nape_low1": [*side_grid[NAPE + 1], *occ_grid[NAPE + 1][-2::-1]],
+        "nape_low2": [*side_grid[NAPE + 2], *occ_grid[NAPE + 2][-2::-1]],
+        "nape_low3": [*side_grid[NAPE + 3], *occ_grid[NAPE + 3][-2::-1]],
+        "ear_front": ridge[EAR_R0 : EAR_R1 + 1],
+        "ear_back": groove[EAR_R0 : EAR_R1 + 1],
+        "ear_rim_front": _rim(front_plate),
+        "ear_rim_back": _rim(back_plate),
+        "ear_helix": _rim([row[:-1] for row in front_plate[1:-1]]),  # the groove inside the rolled edge
+        "jaw_ridge": ridge[EAR_R1:],
+        "jaw_groove": groove[EAR_R1:],
+        "neck_top": behind[EAR_R1:],
+    }
+    turn_ear = len(ring0) - n_r  # a ring starts at its upper corner next to the face and goes over the top
+    for ring, name, front in zip(ear_rings[1:], ("ear_antihelix", "ear_bowl", "ear_floor"), ("ear_tragus", "ear_bowl_front", "ear_floor_front"), strict=True):
+        sided[name] = ring[: turn_ear + 1]
+        sided[front] = [ring[0], *ring[:turn_ear - 1:-1]]
+    for r, k in enumerate((2, 4, 6), 1):  # rows over the crown, front to back; the first ones come from the forehead
+        sided[f"crown_{r}"] = [*crown_grid[k][:3], crown_side[k]]
+    for c in range(1, 11):  # up the forehead
+        sided[f"brow_col{c}"] = [row[c] for row in fh_grid[::-1]]
+    for k in range(5):  # from the rings round the eye back to the ear
+        sided[f"temple_{k + 1}"] = away([eye_rings[3][12 - k], eye_rings[4][12 - k]] if k not in (0, 4) else [eye_rings[4][12 - k], g_right_1[1 if k == 0 else 5]], ends)
+    for c in (1, 2, 3):  # down the nose to the upper lip
+        sided[f"nose_col{c}"] = [nl_tops[2][c], nl_tops[1][c], *(nose_grid[r][c] for r in range(5, 0, -1)), mouth_rings[5][c]]
+    for k, name in ((4, "ray_up"), (5, "ray_lip"), (6, "ray_corner"), (7, "ray_side"), (8, "ray_low"), (9, "ray_mid"), (10, "ray_chin"), (11, "ray_in")):  # out from the mouth
+        sided[name] = away([mouth_rings[4][k], mouth_rings[5][k]], ends)
+    for k in range(1, 15):  # straight up from the neck ring: in front as far as the fold under the jaw, behind as far as the nape
+        line = [neck_rows[-1][k], neck_rows[-2][k]]
+        line = away(line, set(groove) | set(sided["nape"]))
+        sided[f"neck_col{k}"] = line[::-1]
+    for r in range(1, 6):
+        sided[f"neck_row{r}"] = list(neck_rows[r - 1])
+    lines |= {f"{name}.L": line for name, line in sided.items()}
+
+    marks = {
+        "crown": upper[0], "brow.front": upper[16], "nose.root": upper[19], "nose.tip": upper[23], "muzzle.front": upper[27],
+        "mouth.top": lip_line[0], "mouth.bottom": lip_line[12], "mouth.L": lip_line[6], "chin.front": lower[7], "chin.bottom": lower[8],
+        "eye.L.inner": eye_rings[0][22], "eye.L.outer": eye_rings[0][10], "eye.L.top": eye_rings[0][16], "eye.L.bottom": eye_rings[0][4],
+    }  # fmt: skip
+    mb.grids = {"fh": fh_grid, "crown": crown_grid, "side": side_grid, "occ": occ_grid, "neck": neck_rows, "front": front_plate, "back": back_plate, "rings": ear_rings, "floor": floor}
+    pairs = lambda line: list(zip(line, line[1:], strict=False))  # noqa: E731
+    seams = pairs(ridge[: EAR_R0 + 1]) + pairs(lines["skull_top.L"])  # face | skull: under the hair
+    seams += pairs(sided["ear_rim_back"]) + pairs(sided["ear_back"])  # back of the ear
+    seams += [(ridge[EAR_R0], groove[EAR_R0]), (ridge[EAR_R1], groove[EAR_R1])]
+    seams += pairs(sided["jaw_groove"])  # face | neck: down in the fold under the jaw
+    seams += [(groove[EAR_R1], behind[EAR_R1]), (behind[EAR_R1], behind[NAPE]), *pairs(sided["nape"])]  # skull | neck
+    seams += pairs(lip_line)
+    # Keep the occipital meridian continuous for a centered skull chart.
+    # Keep only the closed lip seam sharp; ear roots, lobe rims, and jaw/neck
+    # transitions start crease-free so downstream pulls do not inherit pinches.
+    creases = {e: 3.0 for e in pairs(lip_line)}
+    corners: list[int] = []
+    return mb, lines, marks, seams, creases, corners
+
+
+SIDE = 100000  # the ID of a point or face on the right side is that of its twin on the left plus this
+
+
+def point_ids(mb: _HalfMeshBuilder) -> list[int]:
+    """The points of the face keep the IDs of the first start head, 1 to 550 or so; everything new or moved counts from 2001."""
+    out, old, new = [], 0, 2000
+    for k in range(len(mb.verts)):
+        if k < mb.face_end and k not in mb.late:
+            old += 1
+            out.append(old)
+        else:
+            new += 1
+            out.append(new)
+    return out
+
+
+def head_seed() -> tuple[Geometry, dict[str, Any]]:
+    """The whole seed. Points and faces of the left side (+X) and the midline count from 1, their right twins from 100001."""
+    mb, lines, marks, seams, creases, corners = _half_head()
+    n = len(mb.verts)
+    left = np.array(mb.verts)
+    left[sorted(mb.midline_ids), 0] = 0.0
+    twins = [k for k in range(n) if k not in mb.midline_ids]
+    right = {k: n + i for i, k in enumerate(twins)}
+    other = lambda k: right.get(k, k)  # noqa: E731
+    positions = np.vstack([left, left[twins] * [-1.0, 1.0, 1.0]]).astype(np.float32)
+    own = point_ids(mb)
+    ids = np.array(own + [own[k] + SIDE for k in twins], np.uint64)
+    quads = mb.quads + [tuple(other(v) for v in q[::-1]) for q in mb.quads]
+    m = len(mb.quads)
+    face = {
+        "size": np.full(2 * m, 4, np.int32),
+        "id": np.array([f + 5001 for f in range(m)] + [f + 5001 + SIDE for f in range(m)], np.uint64),
+    }
+    for name in sorted(set(mb.regions)):
+        here = np.array([r == name for r in mb.regions])
+        none = np.zeros(m, bool)
+        if name.endswith(".L"):
+            face[f"region/{name}"] = np.r_[here, none]
+            face[f"region/{name[:-1]}R"] = np.r_[none, here]
+        else:
+            face[f"region/{name}"] = np.r_[here, here]
+    row: dict[tuple[int, int], int] = {}
+    for q in quads:
+        for k in range(4):
+            row.setdefault((min(q[k - 1], q[k]), max(q[k - 1], q[k])), len(row))
+    find = lambda a, b: row[min(a, b), max(a, b)]  # noqa: E731  # a line that leaves the cage's edges fails here
+    edge: dict[str, np.ndarray] = {"point": np.array(sorted(row, key=row.get), np.uint32)}
+    crease = np.zeros(len(row), np.float32)
+    for (a, b), v in creases.items():
+        crease[[find(a, b), find(other(a), other(b))]] = v
+    seam = np.zeros(len(row), bool)
+    for a, b in seams:
+        seam[[find(a, b), find(other(a), other(b))]] = True
+    edge |= {"crease": crease, "seam": seam}
+    for name, line in lines.items():
+        one, two = np.zeros(len(row), bool), np.zeros(len(row), bool)
+        for a, b in zip(line, line[1:], strict=False):
+            one[find(a, b)] = two[find(other(a), other(b))] = True
+        if name.endswith(".L"):
+            edge[f"region/{name}"] = one
+            edge[f"region/{name[:-1]}R"] = two
+        else:
+            edge[f"region/{name}"] = one | two
+
+    first: dict[int, tuple[int, int]] = {}
+    for f, q in enumerate(quads):
+        for k in range(3):  # the first three corners are the first triangle, which every reader agrees on
+            first.setdefault(q[k], (f, k))
+
+    def mark(v: int) -> dict[str, Any]:
+        f, k = first[v]
+        return {"face": int(face["id"][f]), "triangle": 0, "barycentric": [float(k == j) for j in range(3)]}
+
+    landmarks = {}
+    for name, v in marks.items():
+        landmarks[name] = mark(v)
+        if ".L" in name:
+            landmarks[name.replace(".L", ".R")] = mark(other(v))
+    corner = {"point": np.array(quads, np.uint32).ravel()}
+    sharp = np.zeros(len(ids), np.float32)
+    sharp[corners + [other(v) for v in corners]] = 1.5
+    out = Geometry(point={"id": ids, "position": positions, "corner_sharpness": sharp}, corner=corner, face=face, edge=edge, whole={"landmarks": landmarks})
+    counts = np.bincount(np.array(list(row)).ravel())
+    return out, {"points": len(ids), "quads": len(quads), "max_valence": int(counts.max()), "lines": sorted(lines), "landmarks": sorted(landmarks)}

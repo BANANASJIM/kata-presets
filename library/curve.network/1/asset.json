@@ -1,0 +1,20 @@
+{
+ "id": "curve.network",
+ "version": 1,
+ "kind": "algorithm",
+ "form": "code",
+ "sha256": "5848f43ade351a1877fcbc110f8cebc2db48fc3a3237a566cb10c395e5b40cbf",
+ "source": "A least-squares fit of a subdivision cage to curves on its own limit surface. Supersedes hand.network and foot.network.",
+ "author": "The Kata authors",
+ "license": "MIT",
+ "public": true,
+ "uses": [],
+ "extra": {
+  "entry": "replay",
+  "live": [
+   "cage",
+   "guides"
+  ]
+ },
+ "archive_sha256": null
+}

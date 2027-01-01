@@ -1,0 +1,17 @@
+{
+ "id": "head.seed",
+ "version": 3,
+ "kind": "algorithm",
+ "form": "code",
+ "sha256": "b6c842a149b26b6c902912871f2a50b5f8f58bfb40a222209456d09cf583f29d",
+ "source": "own topology generator",
+ "author": "Kata start head",
+ "license": "MIT",
+ "public": true,
+ "uses": [],
+ "extra": {
+  "entry": "head_seed",
+  "live": []
+ },
+ "archive_sha256": null
+}

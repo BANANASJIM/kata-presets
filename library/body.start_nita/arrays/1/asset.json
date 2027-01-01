@@ -1,0 +1,14 @@
+{
+ "id": "body.start_nita/arrays",
+ "version": 1,
+ "kind": "data",
+ "form": "value",
+ "sha256": "fcf97597786069c82712ab74bc9b8fb28a4b397242f82af98e52f01b7bf58bca",
+ "source": "Kata sampled its own subdivision surfaces after studying Nita, Snowbreak: Containment Zone. Measured regions include exposed forearm and waist. Inferred regions include sleeves, gloves, belt, legs and boots. The opposite hand and foot are mirrored.",
+ "author": "Kata, from the CC0 mesh by Dan Ulrich",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [],
+ "extra": {},
+ "archive_sha256": "9d12550e27d108a77702465061b631317ac223bb6b66da7ae3a1d4856bb6060b"
+}

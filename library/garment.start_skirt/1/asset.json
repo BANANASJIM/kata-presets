@@ -1,0 +1,19 @@
+{
+ "id": "garment.start_skirt",
+ "version": 1,
+ "kind": "recipe",
+ "form": "recipe",
+ "sha256": "5b8ab16df2cb6c8ce717626847d33f4082ea9813bdefd0de38f31248e424aea5",
+ "source": "Kata drew the front panels, side panels, ridges and valleys by hand after studying Shorekeeper (Wuthering Waves). Kata sewed its own quad cage, adjusted it with smoothed, limited displacements toward the reference and cleared the mannequin. The curves were read from the fitted Kata cage.",
+ "author": "The Kata authors",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [
+  [
+   "garment.panels",
+   1
+  ]
+ ],
+ "extra": {},
+ "archive_sha256": null
+}

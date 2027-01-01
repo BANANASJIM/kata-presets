@@ -1,0 +1,14 @@
+{
+ "id": "hand.start_clukay/arrays",
+ "version": 1,
+ "kind": "data",
+ "form": "value",
+ "sha256": "bbf7934ffdcca59e358b5ec74a434da062ac8e50a531753941c02bc33f6abf98",
+ "source": "Kata read 233 curves on its own fitted hand surface after studying Clukay (Girls' Frontline 2: Exilium). The drawing preserves the observed articulation. The cage comes from hand.neutral. No game mesh, UV, weight or texture is included.",
+ "author": "Kata, from the CC0 mesh by Dan Ulrich",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [],
+ "extra": {},
+ "archive_sha256": "2a9b5b0e55e8121cb606cf4ef78c7ed7e0139b3958363102def6476983505a1d"
+}

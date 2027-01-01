@@ -1,0 +1,127 @@
+"""Take the bowl and the folds out of the ears: a plain, slightly rounded front, as many game heads have under long hair."""
+
+from __future__ import annotations
+
+from typing import Any
+
+import numpy as np
+from kata import Geometry
+
+
+def _pt_tri_dist(pts: np.ndarray, a: np.ndarray, b: np.ndarray, c: np.ndarray) -> np.ndarray:
+    """Minimum Euclidean distance from each point in `pts` (N, 3) to triangles (M, 3)."""
+    ab = b - a
+    ac = c - a
+    p = pts[:, None, :]
+    ap = p - a[None, :, :]
+    d1 = np.einsum("nmk,mk->nm", ap, ab)
+    d2 = np.einsum("nmk,mk->nm", ap, ac)
+
+    bp = p - b[None, :, :]
+    d3 = np.einsum("nmk,mk->nm", bp, ab)
+    d4 = np.einsum("nmk,mk->nm", bp, ac)
+
+    cp = p - c[None, :, :]
+    d5 = np.einsum("nmk,mk->nm", cp, ab)
+    d6 = np.einsum("nmk,mk->nm", cp, ac)
+
+    vc = d1 * d4 - d3 * d2
+    vb = d5 * d2 - d1 * d6
+    va = d3 * d6 - d5 * d4
+
+    denom = np.where(np.abs(va + vb + vc) > 1e-20, va + vb + vc, 1.0)
+    v_bar = vb / denom
+    w_bar = vc / denom
+    closest = a[None, :, :] + v_bar[..., None] * ab[None, :, :] + w_bar[..., None] * ac[None, :, :]
+
+    m_a = (d1 <= 0.0) & (d2 <= 0.0)
+    closest = np.where(m_a[..., None], a[None, :, :], closest)
+
+    m_b = (d3 >= 0.0) & (d4 <= d3)
+    closest = np.where(m_b[..., None], b[None, :, :], closest)
+
+    m_ab = (vc <= 0.0) & (d1 >= 0.0) & (d3 <= 0.0)
+    t_ab = d1 / np.where(np.abs(d1 - d3) > 1e-20, d1 - d3, 1.0)
+    closest = np.where(m_ab[..., None], a[None, :, :] + t_ab[..., None] * ab[None, :, :], closest)
+
+    m_c = (d6 >= 0.0) & (d5 <= d6)
+    closest = np.where(m_c[..., None], c[None, :, :], closest)
+
+    m_ac = (vb <= 0.0) & (d2 >= 0.0) & (d6 <= 0.0)
+    t_ac = d2 / np.where(np.abs(d2 - d6) > 1e-20, d2 - d6, 1.0)
+    closest = np.where(m_ac[..., None], a[None, :, :] + t_ac[..., None] * ac[None, :, :], closest)
+
+    m_bc = (va <= 0.0) & ((d4 - d3) >= 0.0) & ((d5 - d6) >= 0.0)
+    d43 = d4 - d3
+    d56 = d5 - d6
+    t_bc = d43 / np.where(np.abs(d43 + d56) > 1e-20, d43 + d56, 1.0)
+    closest = np.where(m_bc[..., None], b[None, :, :] + t_bc[..., None] * (c - b)[None, :, :], closest)
+
+    d2_min = np.sum((p - closest) ** 2, axis=-1).min(axis=1)
+    return np.sqrt(np.maximum(d2_min, 0.0))
+
+
+def ear_plain(cage: Geometry, *, amount: float = 0.4, round_m: float = 0.0006) -> tuple[Geometry, dict[str, Any]]:
+    """Blend toward a harmonic fill while preserving clearance against the posterior ear wall.
+
+    0.0 preserves the guides exactly, 0.4 smooths the folds while retaining 60% of their relief,
+    and 1.0 gives a plain ear for a tucked or hidden ear. The edge of the ear and its root stay
+    as they are; draw those with `ear_rim_front`, `ear_rim_back`, `ear_front` and `ear_back`,
+    and then no line inside. `round_m` is how far the middle of the plain front stands out.
+    """
+    if not 0 <= amount <= 1:
+        raise ValueError("ear amount must be in [0, 1]")
+    if amount == 0:
+        return cage, {"most_m": 0.0}
+    place = np.array(cage.point["position"], float)
+    ends = np.asarray(cage.edge["point"], int)
+    quads = np.asarray(cage.corner["point"], int).reshape(-1, 4)
+    most = 0.0
+    for side in ("L", "R"):
+        ear = quads[np.asarray(cage.face[f"region/ear.{side}"], bool)]
+        back = quads[np.asarray(cage.face[f"region/ear_back.{side}"], bool)]
+        rim = np.concatenate(
+            [
+                ends[np.asarray(cage.edge[f"region/{name}.{side}"], bool)].ravel()
+                for name in ("ear_rim_front", "ear_rim_back", "ear_front", "ear_back")
+            ]
+        )
+        inner = np.setdiff1d(ear, rim)
+        row = {int(v): k for k, v in enumerate(inner)}
+        ring: dict[int, set[int]] = {int(v): set() for v in inner}
+        for quad in ear.tolist():
+            for k in range(4):
+                for a, b in ((quad[k], quad[k - 1]), (quad[k - 1], quad[k])):
+                    if a in ring:
+                        ring[a].add(b)
+        spread = np.eye(len(inner))
+        known = np.zeros((len(inner), 3))
+        for v, near in ring.items():
+            for w in near:
+                if w in row:
+                    spread[row[v], row[w]] -= 1.0 / len(near)
+                else:
+                    known[row[v]] += place[w] / len(near)
+        flat = np.linalg.solve(spread, known)
+        hill = np.linalg.solve(spread, np.ones(len(inner)))  # highest in the middle, nothing at the edge
+        out = np.zeros(3)
+        for quad in ear.tolist():
+            if all(v in ring for v in quad):
+                a, b, c, d = place[quad]
+                out += np.cross(c - a, d - b)
+        out_unit = out / np.linalg.norm(out)
+        flat += np.outer(hill / hill.max() * round_m, out_unit)
+
+        # Keep minimum pinna wall thickness clear of ear_back on swept or curved ears.
+        ba = np.concatenate([place[back[:, 0]], place[back[:, 0]]], axis=0)
+        bb = np.concatenate([place[back[:, 1]], place[back[:, 2]]], axis=0)
+        bc = np.concatenate([place[back[:, 2]], place[back[:, 3]]], axis=0)
+        d_back = _pt_tri_dist(flat, ba, bb, bc)
+        shortfall = np.maximum(0.0, 0.0022 - d_back)
+        if shortfall.any():
+            flat += np.outer(shortfall, out_unit)
+
+        move = amount * (flat - place[inner])
+        most = max(most, float(np.linalg.norm(move, axis=1).max()))
+        place[inner] += move
+    return cage.replace(point={"position": place.astype(np.float32)}), {"most_m": most}

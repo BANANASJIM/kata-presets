@@ -1,0 +1,14 @@
+{
+ "id": "body.start_zhuang/arrays",
+ "version": 1,
+ "kind": "data",
+ "form": "value",
+ "sha256": "d5fb2340dc022cfba3eca4773c4a585383e35b4b5b72cd4b40ec4e03bfab8e36",
+ "source": "Kata sampled its own subdivision surfaces after studying Zhuang Fangyi, Arknights: Endfield. Measured regions include torso, legs, arms, left hand and feet in the alternate outfit. Inferred regions include toe gaps and covered transitions. The opposite hand and foot are mirrored.",
+ "author": "Kata, from the CC0 mesh by Dan Ulrich",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [],
+ "extra": {},
+ "archive_sha256": "397b6dc3e27064876e9f161b8416959d97556572dc8015358951b75fbe7a07c0"
+}

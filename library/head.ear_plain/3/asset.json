@@ -1,0 +1,17 @@
+{
+ "id": "head.ear_plain",
+ "version": 3,
+ "kind": "algorithm",
+ "form": "code",
+ "sha256": "6beb1088d1a8f538088704196122b6efc66016842eefceb856952c12803817b4",
+ "source": "harmonic filling of the front of the ear",
+ "author": "Kata start head",
+ "license": "MIT",
+ "public": true,
+ "uses": [],
+ "extra": {
+  "entry": "ear_plain",
+  "live": []
+ },
+ "archive_sha256": null
+}

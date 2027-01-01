@@ -1,0 +1,17 @@
+{
+ "id": "head.finish",
+ "version": 3,
+ "kind": "algorithm",
+ "form": "code",
+ "sha256": "e3d3495ed968ea4874b89d6a22b89722b117772e9db61c9e52a41d7aa0d4abac",
+ "source": "lips, ripples and symmetry over surface.subd_fair and shape.symmetrize",
+ "author": "Kata start head",
+ "license": "MIT",
+ "public": true,
+ "uses": [],
+ "extra": {
+  "entry": "head_finish",
+  "live": []
+ },
+ "archive_sha256": null
+}

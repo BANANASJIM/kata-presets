@@ -1,0 +1,14 @@
+{
+ "id": "foot.start_clukay/arrays",
+ "version": 1,
+ "kind": "data",
+ "form": "value",
+ "sha256": "b314af27ba33fea27af37d08ffef18fd2de06ecf164dec1a5e733e6d8ec509a5",
+ "source": "Kata read the curves from its own left foot surface after studying Klukai (Girls' Frontline 2: Exilium). The local foot pose is preserved. No game mesh, UV, weights or textures are included.",
+ "author": "Kata, from the CC0 mesh by Dan Ulrich",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [],
+ "extra": {},
+ "archive_sha256": "59bc390392fb3fd51b92ed16f5e40a8ba2a344315df18764c63a219e3f26a017"
+}

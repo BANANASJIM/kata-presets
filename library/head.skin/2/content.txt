@@ -1,0 +1,39 @@
+"""The smooth skin of a head cage, ready for the eye tools. Glue over `surface.subd_evaluate`.
+
+It leaves the named lines behind, which `subd_evaluate` carries at 0.2 s a line, and puts each landmark that stands on a
+cage point back on that point of the skin: `subd_evaluate` lands it inside a face, and `face.eye_rig` takes vertices only."""
+
+from __future__ import annotations
+
+import numpy as np
+from kata import Geometry
+from kata.algorithms.shading import recompute_normals
+from kata.algorithms.surface import subd_evaluate
+
+
+def head_skin(cage: Geometry, *, level: int = 3) -> Geometry:
+    """Points of the cage keep their IDs on the skin."""
+    quads = np.asarray(cage.corner["point"], int).reshape(-1, 4)
+    ids = np.asarray(cage.point["id"])
+    face = {int(i): k for k, i in enumerate(cage.face["id"])}
+    stands = {}
+    for name, mark in cage.whole.get("landmarks", {}).items():
+        weights = np.asarray(mark["barycentric"], float)
+        if weights.max() > 1 - 1e-6:
+            k = ((0, 1, 2), (0, 2, 3))[mark["triangle"]][int(weights.argmax())]
+            stands[name] = int(ids[quads[face[int(mark["face"])], k]])
+    skin, _ = subd_evaluate(cage.replace(edge={k: None for k in cage.edge if k.startswith("region/")}), level=level)
+    for name in ("uv", "uv1"):
+        if name in cage.corner and name not in skin.corner:
+            raise ValueError(f"subdivision dropped {name}")
+    corners = np.asarray(skin.corner["point"], int).reshape(-1, 4)
+    row = {int(i): k for k, i in enumerate(skin.point["id"])}
+    marks = dict(skin.whole.get("landmarks", {}))
+    wanted = {row[v]: v for v in stands.values()}
+    first = {}
+    for f, k in zip(*np.where(np.isin(corners[:, :3], list(wanted))), strict=True):
+        first.setdefault(wanted[int(corners[f, k])], (f, k))
+    for name, v in stands.items():
+        f, k = first[v]
+        marks[name] = {"face": int(skin.face["id"][f]), "triangle": 0, "barycentric": [float(k == j) for j in range(3)]}
+    return recompute_normals(skin.replace(whole={"landmarks": marks}))

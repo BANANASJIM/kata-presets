@@ -1,0 +1,14 @@
+{
+ "id": "hand.start_yae_miko/arrays",
+ "version": 1,
+ "kind": "data",
+ "form": "value",
+ "sha256": "8e568023dc15db78e13c8f9e8f3b44ed88ecd92922083bf35b8d229def6fb2a8",
+ "source": "Kata read 233 curves on its own fitted hand surface after studying Yae Miko (Genshin Impact). The drawing preserves the observed articulation. The cage comes from hand.neutral. No game mesh, UV, weight or texture is included.",
+ "author": "Kata, from the CC0 mesh by Dan Ulrich",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [],
+ "extra": {},
+ "archive_sha256": "fb67492f42078691b645c17d8130a06947b2a2716b9995c7ea2320214c262bbe"
+}
