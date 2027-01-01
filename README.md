@@ -2,6 +2,8 @@
 
 **Heads, hands, feet, bodies, hair and clothes that an AI agent can open and reshape.**
 
+**[Kata](https://github.com/BANANASJIM/kata) · [Documentation](https://bananasjim.github.io/kata/)**
+
 ![A ponytail, two heads, a body, a hand, a foot, a jacket and a skirt, all in plain grey](docs/images/overview.webp)
 
 Starting a character from nothing is slow. Open one of these instead and pull it into your own. Each one is a recipe for [Kata](https://github.com/BANANASJIM/kata): a drawing of curves and the steps that turn it into a surface. Move a curve, and the surface follows.
