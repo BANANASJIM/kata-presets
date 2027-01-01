@@ -18,6 +18,7 @@ We looked at these characters while drawing, and measured game models or fan mod
 
 | Preset | Character | From |
 | --- | --- | --- |
+| `head.start` | The lines of the face come from an earlier head of ours after Ashley | Silver Palace |
 | `head.start_nelly` | Nelly | Neverness to Everness |
 | `head.start_haniel` | Haniel | Neverness to Everness |
 | `head.start_ashley` | Ashley, her skull after Lacrimosa (Neverness to Everness) | Silver Palace |
