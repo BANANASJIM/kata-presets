@@ -79,7 +79,7 @@ kata.sheet({"before": parts(style), "after": parts(changed)}, {"front": (0, 3), 
 kata.save(changed, "out/MyHair.kata", cache="none")
 ```
 
-`changed.remove("my_fringe")` takes it back.
+`changed.remove("my_fringe")` takes it back. In `edits`, `{"fringe/3": None}` takes a lock out.
 
 ## Take back a correction
 

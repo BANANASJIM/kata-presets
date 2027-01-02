@@ -17,7 +17,7 @@ You need [Git LFS](https://git-lfs.com) and everything that [Kata needs](https:/
 ```sh
 git clone --recursive https://github.com/BANANASJIM/kata.git
 cd kata
-git checkout c324f6b94a7be43b6b35e5846c56ef3b02e6b9d8   # the Kata these presets were built with
+git checkout 22cd698017a08333509547955a9f1817cb5c6ab4   # the Kata these presets were built with
 git submodule update --init --recursive
 pixi run develop   # builds Kata, which takes a while the first time
 cd ..
@@ -202,7 +202,7 @@ The three haircuts fit all six heads. [Hairstyles](docs/hair.md) shows each from
 - **Some of it is a guess.** Where clothes or hair hid the reference, we filled in the shape. On several bodies that is most of the trunk.
 - **Left hands and feet only.** The right ones are mirrored.
 - **Clothes fit no body exactly.** Check them against yours.
-- **Use the right Kata.** Everything was built with Kata commit `c324f6b`, the one you check out above. `manifest.json` names it too. An older Kata cannot open the hair, because tools it uses are new. A later one may fail for the same kind of reason, so stay on this one if it does.
+- **Use the right Kata.** Everything was built with Kata commit `22cd698`, the one you check out above. `manifest.json` names it too. An older Kata cannot open the hair, because tools it uses are new. A later one may fail for the same kind of reason, so stay on this one if it does.
 
 ## Check your copy
 

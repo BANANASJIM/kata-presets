@@ -1,6 +1,6 @@
 {
  "schema_version": 2,
- "kata_commit": "c324f6b94a7be43b6b35e5846c56ef3b02e6b9d8",
+ "kata_commit": "22cd698017a08333509547955a9f1817cb5c6ab4",
  "openings": {
   "head": {
    "neck": [
@@ -1270,9 +1270,9 @@
    "version": 1,
    "kind": "recipe",
    "license": "CC-BY-4.0",
-   "sha256": "a4333fab431a813c0e94cbd76808e9a21f2c0a47243ad6ea48ed6897ffe6cd9a",
-   "content_file_sha256": "ac7618114d2d677a8e1f0e33663d80787c0d631f8bf36ed0b1468f2aef91d6d8",
-   "asset_file_sha256": "14bdb3b4385532a6784605ef37e30c38591642cc58fe6c54ad145dce8b262b70"
+   "sha256": "aab46ece4b876eb3c95c5ebce583a9d14a3e5119bc15eab02f645b981b03bdfc",
+   "content_file_sha256": "062dccf84746b20209f7b6b7db22ac23ad17f1e53c837b8f5df48278e66d03fa",
+   "asset_file_sha256": "5e200ac3d4595585fc81d21725d265c6953a17ec0c38d907772146080393e232"
   },
   {
    "id": "hair.start_short_layered/arrays",
@@ -1288,9 +1288,9 @@
    "version": 1,
    "kind": "recipe",
    "license": "CC-BY-4.0",
-   "sha256": "aeaa9f0d28edbb6a106990a28002f816d2777c2d54a3588163e6c3eff8076b9f",
-   "content_file_sha256": "db7f66b6067f78a3825a538803b33190043de247352fa01e3c551ecc3008325d",
-   "asset_file_sha256": "1d239201bc53119a07e5f042cbd8c0fe46199b242820f3604bebd110bcb51612"
+   "sha256": "a297aeeacaa37e6b4eb953ec9b5ddde9fcdf04b9d0c713063a23222f515b3a81",
+   "content_file_sha256": "d8bf05d6625fc19f4daafc5e11b5c31824263141deb2ae1b68008cc6db67712c",
+   "asset_file_sha256": "4029db879410236ea858f2871010493686b45822e2d36efc930a4c6f441a81cb"
   },
   {
    "id": "hair.start_side_part_bob/arrays",
@@ -1306,9 +1306,9 @@
    "version": 1,
    "kind": "recipe",
    "license": "CC-BY-4.0",
-   "sha256": "b7a296ef48aa3f1f52b0e2e240573ec35a9f86229c6570a5f76604bea060094d",
-   "content_file_sha256": "be5d2ff33c56a185871083d69eed63be50b0c0096070aeb7e5223a66bcc269d7",
-   "asset_file_sha256": "32f2290430a519e249b35c554c99918b8deb825db6e787d3b76a47de4ec46ade"
+   "sha256": "f172f18e4c537bdb30807bbdab2c9ed9ef1be3bb2c93eabee9b9141067d1d113",
+   "content_file_sha256": "1f029925f89fde92333d4cb20584d106f9cf6673742576f3a4f8a05cabb15bdf",
+   "asset_file_sha256": "65544a7eaf172ae3f1867d6667c9eb80465870f846bf05a7d7818d1c9d6c0484"
   },
   {
    "id": "hair.start_wolf_cut/arrays",
