@@ -1,0 +1,62 @@
+{
+ "id": "hair.start_wolf_cut",
+ "version": 1,
+ "kind": "recipe",
+ "form": "recipe",
+ "sha256": "b7a296ef48aa3f1f52b0e2e240573ec35a9f86229c6570a5f76604bea060094d",
+ "source": "Wolf cut after Avywenna (Arknights: Endfield). Kata fitted three lines per lock to the surface of the finished hair, without points of its mesh. We corrected 70 of these 75 locks by hand and drew 22 others. Layering and taper after YILING0013, three-line-hair (MIT).",
+ "author": "The Kata authors, on the start head based on MarFab (Coniser)",
+ "license": "CC-BY-4.0",
+ "public": true,
+ "uses": [
+  [
+   "head.start_nelly",
+   6
+  ],
+  [
+   "head.skin",
+   2
+  ],
+  [
+   "hair.on_head",
+   1
+  ],
+  [
+   "hair.start_wolf_cut/arrays",
+   1
+  ]
+ ],
+ "extra": {
+  "look": {
+   "style": "wolf cut",
+   "length": "shoulder",
+   "parting": "middle",
+   "fringe": "choppy",
+   "layers": "two or three",
+   "tips": "out",
+   "locks": 97,
+   "locks_seen": 94,
+   "ends_below_chin_mm": 84,
+   "longest_below_chin_mm": 160,
+   "parting_x_mm": 0,
+   "forehead_covered": 0.94,
+   "layers_mean": 2.5,
+   "tips_share": {
+    "out": 0.31,
+    "in": 0.28,
+    "straight": 0.41
+   },
+   "lock_width_mm": [
+    10.9,
+    30.0,
+    44.7
+   ],
+   "lock_height_mm": [
+    1.7,
+    4.5,
+    7.3
+   ]
+  }
+ },
+ "archive_sha256": null
+}

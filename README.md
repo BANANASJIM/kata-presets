@@ -17,7 +17,7 @@ You need [Git LFS](https://git-lfs.com) and everything that [Kata needs](https:/
 ```sh
 git clone --recursive https://github.com/BANANASJIM/kata.git
 cd kata
-git checkout 522b5570ef9a49ea72e12e57bf94f96be96c1ee8   # the Kata these presets were built with
+git checkout c324f6b94a7be43b6b35e5846c56ef3b02e6b9d8   # the Kata these presets were built with
 git submodule update --init --recursive
 pixi run develop   # builds Kata, which takes a while the first time
 cd ..
@@ -83,7 +83,7 @@ Every preset is a folder in `library`, named after what you ask for:
 
 The number is the version. There is one of each. Names begin with the kind, `head`, `hand`, `foot`, `body`, `hair` or `garment`, then `.start`, then the one you pick. A folder `arrays` inside holds the longer curves of that recipe. Folders without `start` in their name are parts that the recipes share.
 
-Most are named after a game character that was looked at while drawing. The [credits](CREDITS.md) say which.
+Most are named after a game character that was looked at while drawing, and haircuts after what they look like. The [credits](CREDITS.md) say which character it was.
 
 ## Heads
 
@@ -170,13 +170,18 @@ Smooth mannequins with hands and feet, open at the neck. Look at the first three
 
 ## Hair
 
-`library/hair.start_changli`
+`library/hair.start_*`
 
-![A high ponytail with two short braids, close up and from the side and the back](docs/images/hair.webp)
+![A side-part bob, a wolf cut, a short layered cut and a high ponytail, from the front left and from behind](docs/images/hair.webp)
 
 | Name | Good for |
 | --- | --- |
+| `hair.start_side_part_bob` | A bob to the shoulders, parted on the left, tucked behind one ear, tips turned in |
+| `hair.start_wolf_cut` | A middle parting, a choppy fringe, tips that flick out, a long lock before each shoulder |
+| `hair.start_short_layered` | Short hair in many layers, parted on the right, with cowlicks |
 | `hair.start_changli` | A high, crossed ponytail with two thin braids and a layered fringe, on `head.start_changli` |
+
+The three haircuts fit all six heads. [Hairstyles](docs/hair.md) shows each from five sides, compares length, parting, fringe, layers and tips, and tells how to change a lock or the head.
 
 ## Clothes
 
@@ -197,7 +202,7 @@ Smooth mannequins with hands and feet, open at the neck. Look at the first three
 - **Some of it is a guess.** Where clothes or hair hid the reference, we filled in the shape. On several bodies that is most of the trunk.
 - **Left hands and feet only.** The right ones are mirrored.
 - **Clothes fit no body exactly.** Check them against yours.
-- **Use the right Kata.** Everything was built with Kata commit `522b557`, the one you check out above. `manifest.json` names it too. An older Kata cannot open the heads and the hair, because the name of a UV setting changed. A later one may fail for the same kind of reason, so stay on this one if it does.
+- **Use the right Kata.** Everything was built with Kata commit `c324f6b`, the one you check out above. `manifest.json` names it too. An older Kata cannot open the hair, because tools it uses are new. A later one may fail for the same kind of reason, so stay on this one if it does.
 
 ## Check your copy
 

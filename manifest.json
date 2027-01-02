@@ -1,6 +1,6 @@
 {
  "schema_version": 2,
- "kata_commit": "522b5570ef9a49ea72e12e57bf94f96be96c1ee8",
+ "kata_commit": "c324f6b94a7be43b6b35e5846c56ef3b02e6b9d8",
  "openings": {
   "head": {
    "neck": [
@@ -509,6 +509,71 @@
    "hair/outer": "23713b1be6cc3c964f0c911b371c699e531b9a976ed6e1aef23621047ee85ecf",
    "rails/fine": "331c391e0fd66d39b759c101d1c3956f970d6fd3dabd26e76b7ef76246d3f412",
    "hair/fine": "9fca1872887572e589e3b6499bba1a724f57300b38945513de21511d562ee169"
+  },
+  "hair.start_short_layered": {
+   "start/seed": "00b2f1d711df279474f1d33ca8ab790e98b3c91367963b7acf3e5c0e4702becc",
+   "start/cage": "2c519a1694a184ae4ed93d6633f1b7c85cef16d6f255f203267668feefdff37b",
+   "start/teeth_upper": "8a754be9764e24ff502b4b0a7d7b131d79b4422b265b0cb2222ec5732b8a046d",
+   "start/teeth_lower": "16ffac0ed7731f04a11188b2329282cfe6b748c70e4d3048b53dcd09c7fbf13d",
+   "start/tongue": "2e29cb2da58fa7aa18a38b4d94af76cd6bfd2ba07cf900d6e02d3737bc76b7f9",
+   "start/seat/teeth_upper": "80490ff25214543cc542d5b76de3e15f937ca74a35c9e77560249d1d9d6dd057",
+   "start/seat/teeth_lower": "56af489da5597695e0af7e7b6157cb77105006b81877529a75f5c739fcf71a06",
+   "start/seat/tongue": "0132917d3e9e5f004c33ffb228670ad08ffcb76beebf33252ef51eeed6023049",
+   "head/skin": "56667316e7d5a1a51c1c13e5a3523f3c65febf3a18460570dcdad5082a13ed12",
+   "rails/main": "19d949b8d45b5626ffc29f835b892f0dba53a3b4e6307d40a2e8995dfcb57583",
+   "hair/main": "f7c0c7572cc7923edbf2bfe0fa85f9fbfd07cbc7f297761bab5b56f86921d628",
+   "rails/temple.R": "2287a4299f41de5b7dbd94d40e1ab718f5e5a52bd147ec47d302ab5ac3386359",
+   "hair/temple.R": "24f0bf0831052fcd23483b487568d717391f7f889f42036f56e0fdd635242d0a",
+   "rails/arches": "66fca664f2619a34a5d0d8c41e90e65ea3e9325dbc4d79bfd5ada6c0c8f72145",
+   "hair/arches": "ed544b8500a088673425ff0caca18284c2fec9ddbcc7aa1e6bf4a561b421f55c",
+   "rails/parting.L": "654621fc7a4b448c4f26f07e0649d762e626c5903e650b2c7763354f0b57ef53",
+   "hair/parting.L": "dbeefbb252ecfd4bd7fffbd735ca996bf54fcaedf66cfc029bc44b7312ffff7a",
+   "rails/hairline": "caed17e653ba21cd10da1b3cc5fe7ceaf431fffcf2d12b33567d9b355775afc9",
+   "hair/hairline": "2b8c031738e2e7f461eaf5af3569e3398174659efbdded7f4cac6e8f2b1b5bc2",
+   "rails/seam": "d4d5d6085c34a26e8d4fb05b6b102df24e927ef0b1fe3c6ee880e35361db7efc",
+   "hair/seam": "bbcd239416cfa753a20273f6422aaa9be074bbd1cec3e32749cd6f1883f4e588",
+   "rails/cowlicks": "74254fe14a576080a4495bb2601fd72bcd6739562e608a3be3d0b721f14a71bb",
+   "hair/cowlicks": "8259986dfa5f3bf814af595976f425a3c2326305b95050cd75863e2195f415ad",
+   "rails/under": "d81a6d395f32f85675b8f65e470e5902e589d80408e8c79bf1315806f018a8df",
+   "hair/under": "25e65cfd1dc036d26af6cb64ab7f83f2125ee362d7f272c1e2bf37066d7b0b90"
+  },
+  "hair.start_side_part_bob": {
+   "start/seed": "00b2f1d711df279474f1d33ca8ab790e98b3c91367963b7acf3e5c0e4702becc",
+   "start/cage": "2c519a1694a184ae4ed93d6633f1b7c85cef16d6f255f203267668feefdff37b",
+   "start/teeth_upper": "8a754be9764e24ff502b4b0a7d7b131d79b4422b265b0cb2222ec5732b8a046d",
+   "start/teeth_lower": "16ffac0ed7731f04a11188b2329282cfe6b748c70e4d3048b53dcd09c7fbf13d",
+   "start/tongue": "2e29cb2da58fa7aa18a38b4d94af76cd6bfd2ba07cf900d6e02d3737bc76b7f9",
+   "start/seat/teeth_upper": "80490ff25214543cc542d5b76de3e15f937ca74a35c9e77560249d1d9d6dd057",
+   "start/seat/teeth_lower": "56af489da5597695e0af7e7b6157cb77105006b81877529a75f5c739fcf71a06",
+   "start/seat/tongue": "0132917d3e9e5f004c33ffb228670ad08ffcb76beebf33252ef51eeed6023049",
+   "head/skin": "56667316e7d5a1a51c1c13e5a3523f3c65febf3a18460570dcdad5082a13ed12",
+   "rails/main": "9291783ec68c0191384c61bf506f49e233cbb4296d7d66a36feae9f0f71b3eea",
+   "hair/main": "46ae4b44d2301abeea0712916fb603fe6cd653aeb4916e35c49218eea63586cc",
+   "rails/added": "6a86c06df04fda05b131d7eb81420a6ac6b876c7a7c36d74d3e4c4182366b1ce",
+   "hair/added": "28d97222ac469350921cdab20331e7aa9c0bdd66169d7fb71cfe39527597fef5"
+  },
+  "hair.start_wolf_cut": {
+   "start/seed": "00b2f1d711df279474f1d33ca8ab790e98b3c91367963b7acf3e5c0e4702becc",
+   "start/cage": "2c519a1694a184ae4ed93d6633f1b7c85cef16d6f255f203267668feefdff37b",
+   "start/teeth_upper": "8a754be9764e24ff502b4b0a7d7b131d79b4422b265b0cb2222ec5732b8a046d",
+   "start/teeth_lower": "16ffac0ed7731f04a11188b2329282cfe6b748c70e4d3048b53dcd09c7fbf13d",
+   "start/tongue": "2e29cb2da58fa7aa18a38b4d94af76cd6bfd2ba07cf900d6e02d3737bc76b7f9",
+   "start/seat/teeth_upper": "80490ff25214543cc542d5b76de3e15f937ca74a35c9e77560249d1d9d6dd057",
+   "start/seat/teeth_lower": "56af489da5597695e0af7e7b6157cb77105006b81877529a75f5c739fcf71a06",
+   "start/seat/tongue": "0132917d3e9e5f004c33ffb228670ad08ffcb76beebf33252ef51eeed6023049",
+   "head/skin": "130ff750fd960723cf7afa20cc4f355f569b1e96048bf7c36ec626cc9ac92567",
+   "rails/main": "2ba9ab64961a5de9da41da1cb8e7e38af414b1b5ed2c20e20d5537908244cfcd",
+   "hair/main": "c69561e4c765d9bf76361988875e4c8b34068ccac6cbd4fd19fca35bd9ea3d5d",
+   "rails/back": "03c86b5ccc4ad8506080a6f2df7b4eae5b762229788fd16b26a8545693250ab5",
+   "hair/back": "5803ae8ee0b046fe167109c717d4955ca076127a5eff825bd9c0eff37c3bdbf4",
+   "rails/fringe": "c740ffbcb89943b62e28921c6888865c6f8cc3c5586a64410a8bdb899776511f",
+   "hair/fringe": "abddda01ebe6ee5ef628553e7dbf2289c862e96d80b366784dff5c6371358d81",
+   "rails/parting": "08606e7572169ab36b0a7bdf1573146aa25d4e49846cd8610af119362eb07add",
+   "hair/parting": "b07d1f10da5f7a252702194743d68a89ff901548a6a9bc85db5e41646f821b9f",
+   "rails/tail_right": "14beeb47f75a55fde39ce0daedeec70149c4777411e0608dbd10d82da3ecb9dd",
+   "hair/tail_right": "4a86369710afe8e6eef4f9ead429541a234656000809c6cf104b9ad3987c3f1e",
+   "rails/tail_left": "25337957a1458ce8cb6aee54e4125714909170d5f36ddce8e20d19d2a849bca5",
+   "hair/tail_left": "a69422d472cbd41ba70124b74eb5697a6c6ac4f6ddbcfe4671051e2df53219d0"
   },
   "hand.start": {
    "start/cage": "51a913500401169c3c3b68400e17af84a39515ca3073f0a970b478d6148713e9",
@@ -1174,13 +1239,22 @@
    "asset_file_sha256": "054a86f54f92ed3609cb51aa644b9892131fb4624759aa604eb8e1af300a6ea5"
   },
   {
+   "id": "hair.on_head",
+   "version": 1,
+   "kind": "algorithm",
+   "license": "MIT",
+   "sha256": "71e419be02470de919c6b43d323446f004165585ebff4f6ba5689dc5a21f21f7",
+   "content_file_sha256": "f96247d269d514af7737f80563e46ca611f01c25c4ab342e59e97ad2abfccb8e",
+   "asset_file_sha256": "63576b1eb07b7d065732b009eeedd7d530ec27d18405d34043d1c65021291b58"
+  },
+  {
    "id": "hair.start_changli",
-   "version": 5,
+   "version": 6,
    "kind": "recipe",
    "license": "CC-BY-4.0",
-   "sha256": "ceb2a5ab1f95f25a361ca4737ebd8e1a34814ddf08be15a59d2e2cd24747244e",
-   "content_file_sha256": "de515c96630ebc830ff9ff081e3eb3144d1b7f02848976a54fd57cbfe61b27bf",
-   "asset_file_sha256": "048fa0dcc51f5ef6dab0e728bd45d064d1d6a719fdcb6a1b65c0d0971b080f87"
+   "sha256": "e009f8530e9756f112085179929a64b2e5e09e6b569a6a53a756acedf97d5a4c",
+   "content_file_sha256": "bc710cbc347bd5cdefa4638d3f986f857044b93cccd2555dcf17b547e189ee75",
+   "asset_file_sha256": "ce735336d96d758d200d41117a3a5c645fb8ba12efa71769df734311dca2b686"
   },
   {
    "id": "hair.start_changli/arrays",
@@ -1190,6 +1264,60 @@
    "sha256": "b915f4de9ba2ab205028e45da5920e7cc958353d2f192e65c661368fb24315b4",
    "content_file_sha256": "5a9fa1f45833e151df6aca30a14cee70e0760a192f38f75350b043decb60353d",
    "asset_file_sha256": "b0e2f97de69629b750e440e73dee88b47e62bfaade07b0cbc3c4bae91b8a3cad"
+  },
+  {
+   "id": "hair.start_short_layered",
+   "version": 1,
+   "kind": "recipe",
+   "license": "CC-BY-4.0",
+   "sha256": "a4333fab431a813c0e94cbd76808e9a21f2c0a47243ad6ea48ed6897ffe6cd9a",
+   "content_file_sha256": "ac7618114d2d677a8e1f0e33663d80787c0d631f8bf36ed0b1468f2aef91d6d8",
+   "asset_file_sha256": "14bdb3b4385532a6784605ef37e30c38591642cc58fe6c54ad145dce8b262b70"
+  },
+  {
+   "id": "hair.start_short_layered/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC-BY-4.0",
+   "sha256": "67f739f201ae4c6c4374a8ef0e7e60ca1d920f8c2df9e1bb498194daa0be3c2e",
+   "content_file_sha256": "6170e6b09a503593fce439495e91f2872899d2f23d2592a14a51da2f6ce1fb73",
+   "asset_file_sha256": "4acc80e521567175f8bb34bde3269e109b48de2ebf49754d9fdd38f995092024"
+  },
+  {
+   "id": "hair.start_side_part_bob",
+   "version": 1,
+   "kind": "recipe",
+   "license": "CC-BY-4.0",
+   "sha256": "aeaa9f0d28edbb6a106990a28002f816d2777c2d54a3588163e6c3eff8076b9f",
+   "content_file_sha256": "db7f66b6067f78a3825a538803b33190043de247352fa01e3c551ecc3008325d",
+   "asset_file_sha256": "1d239201bc53119a07e5f042cbd8c0fe46199b242820f3604bebd110bcb51612"
+  },
+  {
+   "id": "hair.start_side_part_bob/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC-BY-4.0",
+   "sha256": "7df6b0a8fe4c19c0347fcc203601ac0e952e8e100a8612f2e644bdc04fee7237",
+   "content_file_sha256": "0c0312cb6ef51a54f87dadbf363fb31dd615846d4b4f1ede48a0a294b85ee758",
+   "asset_file_sha256": "c2df5458d2c0ae86e037117b553e3f258059ed5e893243b5a74d78232be4005b"
+  },
+  {
+   "id": "hair.start_wolf_cut",
+   "version": 1,
+   "kind": "recipe",
+   "license": "CC-BY-4.0",
+   "sha256": "b7a296ef48aa3f1f52b0e2e240573ec35a9f86229c6570a5f76604bea060094d",
+   "content_file_sha256": "be5d2ff33c56a185871083d69eed63be50b0c0096070aeb7e5223a66bcc269d7",
+   "asset_file_sha256": "32f2290430a519e249b35c554c99918b8deb825db6e787d3b76a47de4ec46ade"
+  },
+  {
+   "id": "hair.start_wolf_cut/arrays",
+   "version": 1,
+   "kind": "data",
+   "license": "CC-BY-4.0",
+   "sha256": "7f7510d759fa536d5593e16aecd6e62cdb86ca59eb3405dc1d8b393201927d67",
+   "content_file_sha256": "5fe9cd268d2d2fc596092e8cde2fe4c910808f748a4ffaed4d400ac9fc25beba",
+   "asset_file_sha256": "6ce50d18e653af992d27012ebf2b109f8b42b00d8a03c798a121f2ba5ff92c2e"
   },
   {
    "id": "hand.neutral",

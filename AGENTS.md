@@ -14,7 +14,7 @@ English only: code, docs, commits and pull requests. No AI attribution.
 
 ## Add or change a preset
 
-1. Make it with `Character.share` or `Library.add`, from a script outside this repository. Share a part only if several recipes use it.
+1. Make it with `Character.share` or `Library.add`, from a script outside this repository. Share a part only if several recipes use it. A hairstyle says what it looks like in `extra`, `look`, in the words of `docs/hair.md`, measured on the finished locks.
 2. Delete the version that it replaces.
 3. Write it into the manifest: `python scripts/verify.py --record --jobs 4`. This builds every recipe and refuses if a published version gives another result. Never edit a digest by hand.
 4. Look at it, beside the old version and from several sides.

@@ -1,0 +1,14 @@
+{
+ "id": "hair.start_side_part_bob/arrays",
+ "version": 1,
+ "kind": "data",
+ "form": "value",
+ "sha256": "7df6b0a8fe4c19c0347fcc203601ac0e952e8e100a8612f2e644bdc04fee7237",
+ "source": "Side-part bob after Qin (Arknights: Endfield). Kata fitted three lines per lock to the surface of the finished hair, without points of its mesh. We corrected 33 of these 69 locks by hand and drew 14 others. Layering and taper after YILING0013, three-line-hair (MIT).",
+ "author": "The Kata authors, on the start head based on MarFab (Coniser)",
+ "license": "CC-BY-4.0",
+ "public": true,
+ "uses": [],
+ "extra": {},
+ "archive_sha256": "0c0312cb6ef51a54f87dadbf363fb31dd615846d4b4f1ede48a0a294b85ee758"
+}
