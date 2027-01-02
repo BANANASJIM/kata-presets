@@ -17,7 +17,7 @@ You need [Git LFS](https://git-lfs.com) and everything that [Kata needs](https:/
 ```sh
 git clone --recursive https://github.com/BANANASJIM/kata.git
 cd kata
-git checkout e34c8b744ef19cb46c3f91bd3dc7bbfe19de5e95   # the Kata these presets were built with
+git checkout 522b5570ef9a49ea72e12e57bf94f96be96c1ee8   # the Kata these presets were built with
 git submodule update --init --recursive
 pixi run develop   # builds Kata, which takes a while the first time
 cd ..
@@ -197,7 +197,7 @@ Smooth mannequins with hands and feet, open at the neck. Look at the first three
 - **Some of it is a guess.** Where clothes or hair hid the reference, we filled in the shape. On several bodies that is most of the trunk.
 - **Left hands and feet only.** The right ones are mirrored.
 - **Clothes fit no body exactly.** Check them against yours.
-- **Use the right Kata.** Everything was built with Kata commit `e34c8b7`, the one you check out above. `manifest.json` names it too. An older Kata cannot open the heads and the hair, because the name of a UV setting changed. A later one may fail for the same kind of reason, so stay on this one if it does.
+- **Use the right Kata.** Everything was built with Kata commit `522b557`, the one you check out above. `manifest.json` names it too. An older Kata cannot open the heads and the hair, because the name of a UV setting changed. A later one may fail for the same kind of reason, so stay on this one if it does.
 
 ## Check your copy
 
