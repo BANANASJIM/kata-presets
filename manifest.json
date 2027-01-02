@@ -1249,12 +1249,12 @@
   },
   {
    "id": "hair.start_changli",
-   "version": 6,
+   "version": 7,
    "kind": "recipe",
    "license": "CC-BY-4.0",
    "sha256": "e009f8530e9756f112085179929a64b2e5e09e6b569a6a53a756acedf97d5a4c",
    "content_file_sha256": "bc710cbc347bd5cdefa4638d3f986f857044b93cccd2555dcf17b547e189ee75",
-   "asset_file_sha256": "ce735336d96d758d200d41117a3a5c645fb8ba12efa71769df734311dca2b686"
+   "asset_file_sha256": "b526fa35a7e83d551abc72bdd1ce33611ebe1cabe307010631054f69fbf2f3b5"
   },
   {
    "id": "hair.start_changli/arrays",
