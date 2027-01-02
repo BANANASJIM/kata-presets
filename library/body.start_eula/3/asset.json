@@ -1,0 +1,35 @@
+{
+ "id": "body.start_eula",
+ "version": 3,
+ "kind": "recipe",
+ "form": "recipe",
+ "sha256": "9093e679accfea17671b1d9f41e4dd7faf4ca045d8abe24c34c27dcf8f5ba83a",
+ "source": "Kata sampled its own subdivision surfaces after studying Eula, Genshin Impact (game lower body and community upper-body study). Measured regions include upper body study and exposed thigh band on game model. Inferred regions include covered hips, leg transitions, feet in boots. The opposite hand and foot are mirrored.",
+ "author": "Kata, from the CC0 mesh by Dan Ulrich",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [
+  [
+   "body.neutral",
+   2
+  ],
+  [
+   "hand.neutral",
+   1
+  ],
+  [
+   "foot.neutral",
+   1
+  ],
+  [
+   "curve.network",
+   1
+  ],
+  [
+   "body.start_eula/arrays",
+   1
+  ]
+ ],
+ "extra": {},
+ "archive_sha256": null
+}

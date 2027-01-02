@@ -1,0 +1,35 @@
+{
+ "id": "body.start_ganyu",
+ "version": 3,
+ "kind": "recipe",
+ "form": "recipe",
+ "sha256": "93d530708905b4600d14472c931685b5b1f3e811135ee0804afd80c4d5c57635",
+ "source": "Kata sampled its own subdivision surfaces after studying Ganyu, Genshin Impact (dbn-models study). Measured regions include torso, limbs, left hand and feet. Inferred regions include hidden folds and nail edges. The opposite hand and foot are mirrored.",
+ "author": "Kata, from the CC0 mesh by Dan Ulrich",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [
+  [
+   "body.neutral",
+   2
+  ],
+  [
+   "hand.neutral",
+   1
+  ],
+  [
+   "foot.neutral",
+   1
+  ],
+  [
+   "curve.network",
+   1
+  ],
+  [
+   "body.start_ganyu/arrays",
+   1
+  ]
+ ],
+ "extra": {},
+ "archive_sha256": null
+}

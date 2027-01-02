@@ -1,0 +1,160 @@
+"""Open the back of the ears, and keep the inside of the mouth out of sight through an empty eye."""
+
+from __future__ import annotations
+
+from typing import Any
+
+import numpy as np
+from kata import Geometry
+
+
+def _require(table: Any, key: str, element: str) -> np.ndarray:
+    if key not in table:
+        message = f"head.static_clearance expects a head.start cage with {element}[{key!r}]"
+        raise ValueError(message)
+    return np.asarray(table[key], dtype=bool)
+
+
+def _walk_line(edges: np.ndarray, mask: np.ndarray, p: np.ndarray, label: str) -> list[int]:
+    adj: dict[int, list[int]] = {}
+    for a, b in edges[mask].tolist():
+        adj.setdefault(a, []).append(b)
+        adj.setdefault(b, []).append(a)
+    tips = [v for v, nbrs in adj.items() if len(nbrs) == 1]
+    if len(tips) != 2 or any(len(nbrs) > 2 for nbrs in adj.values()):
+        message = f"head.static_clearance expects {label} to be a single open line"
+        raise ValueError(message)
+    line = [max(tips, key=lambda v: float(p[v, 1]))]
+    while len(line) < len(adj):
+        nxt = [v for v in adj[line[-1]] if len(line) < 2 or v != line[-2]]
+        if not nxt:
+            message = f"head.static_clearance expects {label} to be a single open line"
+            raise ValueError(message)
+        line.append(nxt[0])
+    return line
+
+
+def _ear_grid(quads: np.ndarray, col0: list[int]) -> np.ndarray:
+    cols = [col0]
+    used = set(col0)
+    while True:
+        prev = cols[-1]
+        next_col: list[int | None] = [None] * len(prev)
+        found = False
+        for quad in quads.tolist():
+            for k in range(4):
+                u, v = quad[k], quad[(k + 1) % 4]
+                for r in range(len(prev) - 1):
+                    if (u, v) == (prev[r], prev[r + 1]):
+                        w, z = quad[(k + 2) % 4], quad[(k + 3) % 4]
+                        if z not in used or w not in used:
+                            next_col[r], next_col[r + 1] = z, w
+                            found = True
+                    elif (v, u) == (prev[r], prev[r + 1]):
+                        w, z = quad[(k + 2) % 4], quad[(k + 3) % 4]
+                        if w not in used or z not in used:
+                            next_col[r], next_col[r + 1] = w, z
+                            found = True
+        if not found:
+            break
+        if any(item is None for item in next_col):
+            message = "head.static_clearance expects ear_back quads to form a regular grid"
+            raise ValueError(message)
+        cols.append([int(item) for item in next_col if item is not None])
+        used.update(cols[-1])
+    return np.array(cols, dtype=int).T
+
+
+def _ears(cage: Geometry, p: np.ndarray, quads: np.ndarray, ends: np.ndarray, side: int, scale: float) -> None:
+    tag = "L" if side == 1 else "R"
+    col0 = _walk_line(ends, _require(cage.edge, f"region/ear_back.{tag}", "edge"), p, f"region/ear_back.{tag}")
+    back_quads = quads[_require(cage.face, f"region/ear_back.{tag}", "face")]
+    grid = _ear_grid(back_quads, col0)
+    mastoid_quads = quads[_require(cage.face, f"region/mastoid.{tag}", "face")]
+    behind = set(np.unique(ends[_require(cage.edge, f"region/skull_behind.{tag}", "edge")]).tolist())
+    m_adj: dict[int, set[int]] = {}
+    for quad in mastoid_quads.tolist():
+        for k in range(4):
+            a, b = quad[k], quad[(k + 1) % 4]
+            m_adj.setdefault(a, set()).add(b)
+            m_adj.setdefault(b, set()).add(a)
+    mastoid_rows = []
+    for v in col0:
+        matches = m_adj.get(v, set()) & behind
+        if len(matches) != 1:
+            message = f"head.static_clearance could not pair ear_back.{tag} with mastoid.{tag}/skull_behind.{tag}"
+            raise ValueError(message)
+        mastoid_rows.append(next(iter(matches)))
+    mastoid = np.array(mastoid_rows, dtype=int)
+
+    rows, cols = grid.shape
+    if rows < 3 or cols < 3:
+        message = "head.static_clearance expects ear_back quads to form a regular grid"
+        raise ValueError(message)
+    b = p[grid].copy()
+    # Keep clearance at both attachments. Make the crease run out at the ends.
+    u = np.linspace(-1, 1, rows)[:, None]
+    width = np.linalg.norm(b[:, -1] - b[:, 0], axis=1)[:, None]
+    retreat = np.clip(width, 0.010 * scale, 0.022 * scale) * (0.028 + 0.060 * u * u)
+    b[:, 0] += retreat * [-side, 0, -0.78]
+    p[mastoid] += retreat * [-0.68 * side, 0, 0]
+    # Resolve the unequal spacing across the wall. The outer rim is fixed and
+    # the top and bottom rows have a much higher attachment weight.
+    free = np.zeros((rows, cols), bool)
+    free[:, 1:-1] = True
+    n = rows * cols
+    eye = np.eye(n).reshape(rows, cols, n)
+    d = np.vstack(
+        [np.diff(eye, n=2, axis=1).reshape(-1, n), 0.55 * np.diff(eye, n=2, axis=0).reshape(-1, n)]
+    )
+    a = d[:, free.ravel()]
+    stay = np.full((rows, cols - 2), 0.13)
+    stay[[0, -1]] = 4.0
+    dp = np.linalg.solve(a.T @ a + np.diag(stay.ravel()), -a.T @ d @ b.reshape(-1, 3))
+    b[free] += dp
+    p[grid] = b
+
+
+def clearance(cage: Geometry) -> tuple[Geometry, dict[str, Any]]:
+    """Fair the back of the ears of a fitted head and draw the back of the mouth forward."""
+    if "size" not in cage.face or not np.all(cage.face["size"] == 4):
+        message = "head.static_clearance expects a quad cage"
+        raise ValueError(message)
+    if "point" not in cage.edge:
+        message = "head.static_clearance expects named edge lines from head.start"
+        raise ValueError(message)
+    p = cage.point["position"].astype(float).copy()
+    q = np.asarray(cage.corner["point"], int).reshape(-1, 4)
+    ends = np.asarray(cage.edge["point"], int)
+    inside_all = np.unique(q[_require(cage.face, "region/mouth_inside", "face")])
+    # Only the rear lining can move. The lips, first three turns inwards and
+    # mouth corners must remain fixed even on a subsequently scaled character.
+    fixed: set[int] = set()
+    for ring in ("mouth_upper", "mouth_lower", "mouth_in1", "mouth_in2", "mouth_in3"):
+        for tag in ("L", "R"):
+            fixed.update(np.unique(ends[_require(cage.edge, f"region/{ring}.{tag}", "edge")]).tolist())
+    inside = np.array(sorted(set(inside_all.tolist()) - fixed), dtype=int)
+    mu_l = set(np.unique(ends[_require(cage.edge, "region/mouth_upper.L", "edge")]).tolist())
+    mu_r = set(np.unique(ends[_require(cage.edge, "region/mouth_upper.R", "edge")]).tolist())
+    lip_mid_set = mu_l & mu_r
+    if len(lip_mid_set) != 1 or len(inside) == 0:
+        message = "head.static_clearance expects mouth_upper.L/R to meet at one midline lip point"
+        raise ValueError(message)
+    lip = p[next(iter(lip_mid_set))]
+    x = p[inside]
+    # Measure fade and shift relative to the lip midline and cavity depth so
+    # translating or scaling the head (for example onto a body neck) keeps clearance intact.
+    depth = max(float(lip[2] - x[:, 2].min()), 1e-6)
+    scale = depth / 0.043
+    roll = np.clip(((lip[2] - 0.39 * depth) - x[:, 2]) / (0.51 * depth), 0, 1)
+    roll = roll * roll * (3 - 2 * roll)
+    top = np.clip((x[:, 1] - lip[1]) / (0.37 * depth), 0, 1)
+    p[inside, 2] += roll * (0.0090 + 0.0030 * top) * scale
+    p[inside, 1] -= 0.0072 * roll * top * scale
+    for side in (1, -1):
+        _ears(cage, p, q, ends, side, scale)
+    travel = np.linalg.norm(p - cage.point["position"], axis=1)
+    return cage.replace(point={"position": p.astype("f")}), {
+        "mouth_max_m": float(travel[inside].max()),
+        "ear_max_m": float(np.delete(travel, inside).max()),
+    }

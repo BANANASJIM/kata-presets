@@ -1,0 +1,35 @@
+{
+ "id": "body.start_shorekeeper",
+ "version": 3,
+ "kind": "recipe",
+ "form": "recipe",
+ "sha256": "93488fb08457d4276ad7a5fc7af6914f4d21148db23eff382ffc0b06dc8f8650",
+ "source": "Kata sampled its own subdivision surfaces after studying Shorekeeper, Wuthering Waves. Measured regions include back, arms and exposed portions of legs. Inferred regions include front torso, raised trim, upper thighs and feet. The opposite hand and foot are mirrored.",
+ "author": "Kata, from the CC0 mesh by Dan Ulrich",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [
+  [
+   "body.neutral",
+   2
+  ],
+  [
+   "hand.neutral",
+   1
+  ],
+  [
+   "foot.neutral",
+   1
+  ],
+  [
+   "curve.network",
+   1
+  ],
+  [
+   "body.start_shorekeeper/arrays",
+   1
+  ]
+ ],
+ "extra": {},
+ "archive_sha256": null
+}

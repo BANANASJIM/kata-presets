@@ -20,6 +20,14 @@ English only: code, docs, commits and pull requests. No AI attribution.
 4. Look at it, beside the old version and from several sides.
 5. Update the tables in `README.md` and `CREDITS.md`, and run the examples you touched.
 
+## When Kata changes
+
+A tool of Kata that gets another name, or a setting of it that does, stops the presets that use it. So the two go out together: have the new presets ready and checked before that change to Kata is merged, and publish them right after it.
+
+Every recipe also names the digest of each tool it uses. When a tool changed, even only its description, the recipe needs a new version with the new digest, and so do the recipes that use that recipe. `verify.py --record` names the first one that is behind.
+
+Record with the Kata commit that is on its main branch, and write the same commit into `README.md`, in "Try it" and in "What to expect".
+
 ## Before a commit
 
 ```sh

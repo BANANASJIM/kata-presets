@@ -1,0 +1,19 @@
+{
+ "id": "body.start",
+ "version": 4,
+ "kind": "recipe",
+ "form": "recipe",
+ "sha256": "41dcdf239e17a4171a272d5274f68d0fa394395ac62daaeec7323ffb7889f925",
+ "source": "The body to begin with: body.start_daffodill under another name.",
+ "author": "Kata, from the CC0 mesh by Dan Ulrich",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [
+  [
+   "body.start_daffodill",
+   3
+  ]
+ ],
+ "extra": {},
+ "archive_sha256": null
+}

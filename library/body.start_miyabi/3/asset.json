@@ -1,0 +1,35 @@
+{
+ "id": "body.start_miyabi",
+ "version": 3,
+ "kind": "recipe",
+ "form": "recipe",
+ "sha256": "0555ec3adec9ab5941d6a70cb406e8a17fbd39ec9ed85469344232c306a2c408",
+ "source": "Kata sampled its own subdivision surfaces after studying Hoshimi Miyabi, Zenless Zone Zero (aequdsama study). Measured regions include torso, arms, legs and left hand. The feet, including toe gaps and nail edges, are inferred. The opposite hand and foot are mirrored.",
+ "author": "Kata, from the CC0 mesh by Dan Ulrich",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [
+  [
+   "body.neutral",
+   2
+  ],
+  [
+   "hand.neutral",
+   1
+  ],
+  [
+   "foot.neutral",
+   1
+  ],
+  [
+   "curve.network",
+   1
+  ],
+  [
+   "body.start_miyabi/arrays",
+   1
+  ]
+ ],
+ "extra": {},
+ "archive_sha256": null
+}

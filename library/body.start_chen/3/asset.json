@@ -1,0 +1,35 @@
+{
+ "id": "body.start_chen",
+ "version": 3,
+ "kind": "recipe",
+ "form": "recipe",
+ "sha256": "6b535e67c8103cd2b2bbaff93009ff46308fab2dc9aebd09ac530fc9fe629921",
+ "source": "Kata sampled its own subdivision surfaces after studying Chen Qianyu, Arknights: Endfield. Measured regions include thighs to below knees and a waist band. Inferred regions include shorts, upper body, gloves and boots. The opposite hand and foot are mirrored.",
+ "author": "Kata, from the CC0 mesh by Dan Ulrich",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [
+  [
+   "body.neutral",
+   2
+  ],
+  [
+   "hand.neutral",
+   1
+  ],
+  [
+   "foot.neutral",
+   1
+  ],
+  [
+   "curve.network",
+   1
+  ],
+  [
+   "body.start_chen/arrays",
+   1
+  ]
+ ],
+ "extra": {},
+ "archive_sha256": null
+}
