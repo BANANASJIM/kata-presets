@@ -16,6 +16,7 @@ Three things are the same for all presets:
 | `hand.start_*` | `drawing` | `start/cage` | add `surface.subd_evaluate` |
 | `foot.start*` | `drawing` | `foot/cage.L` | add `surface.subd_evaluate` |
 | `body.start*` | `body_lines`, `hand_lines`, `foot_lines` | `body/cage` | `body/skin` |
+| `hair.start_side_part_bob`, `hair.start_wolf_cut`, `hair.start_short_layered` | see [Hairstyles](hair.md#change-one-lock) | | `hair/<layer>`, on `head/skin` |
 | `hair.start_changli` | `inner_draw`, `middle_draw`, `outer_draw`, `fine_draw` | | `hair/inner`, `hair/middle`, `hair/outer`, `hair/fine`, on `head/skin` |
 | `garment.start_*` | `cut` | `garment/cage` | `garment/shell` |
 
@@ -135,6 +136,8 @@ The openings are 30 points at the neck, 20 at a wrist and 18 at an ankle. `manif
 
 ## Hair
 
+For the three haircuts, [Hairstyles](hair.md) tells how to change a lock, take back a correction and change the head. This is for `hair.start_changli`.
+
 Every lock has three lines from root to tip: the edges `A` and `B`, and the crest `T`. Lift the crest of one lock and leave out the flyaways:
 
 ```python
@@ -198,4 +201,7 @@ Keep the order of the panels and of their lines. `sew` names which edge follows 
 | `head.start_terara` | A hidden fold in the lower lip. Mend it before you open the mouth |
 | `hand.start*`, `foot.start*` | Nails are part of the skin. Webs between fingers are rounder than in life |
 | `body.start_*` | Some turn sharply at a wrist or an ankle. Kata names the place in a warning |
+| `hair.start_side_part_bob` | From near, edges along the parting and the left temple are a millimetre or two uneven, and a thin dark slit shows between two locks on the right |
+| `hair.start_wolf_cut` | From the front, slits of 1 to 2 mm below some locks at the top. The fringe begins in one point |
+| `hair.start_short_layered` | From near, one or two small dark slits beside the cowlicks. The hair above the ears ends in a rather straight line |
 | `hair.start_changli` | Joins between layers show above the ears. Locks cross in the tail |

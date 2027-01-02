@@ -1,0 +1,14 @@
+{
+ "id": "hair.start_short_layered/arrays",
+ "version": 1,
+ "kind": "data",
+ "form": "value",
+ "sha256": "67f739f201ae4c6c4374a8ef0e7e60ca1d920f8c2df9e1bb498194daa0be3c2e",
+ "source": "Short layered cut after Camille (Arknights: Endfield). Kata fitted three lines per lock to the surface of the finished hair, without points of its mesh. We corrected 29 of these 165 locks by hand and drew 66 others. Layering and taper after YILING0013, three-line-hair (MIT).",
+ "author": "The Kata authors, on the start head based on MarFab (Coniser)",
+ "license": "CC-BY-4.0",
+ "public": true,
+ "uses": [],
+ "extra": {},
+ "archive_sha256": "6170e6b09a503593fce439495e91f2872899d2f23d2592a14a51da2f6ce1fb73"
+}

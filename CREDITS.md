@@ -14,7 +14,7 @@ Keep these credits and the [license](LICENSE) when you share a preset. Each fold
 
 ## Characters we studied
 
-We looked at these characters while drawing, and measured game models or fan models of them. The presets hold only curves that were read from our own surfaces, never a mesh, points, UVs, weights or textures of the models.
+We looked at these characters while drawing, and measured game models or fan models of them. The presets hold only curves that were read from our own surfaces, never a mesh, points, UVs, weights or textures of the models. The three haircuts are the exception: there Kata fitted three lines to each lock of the finished hair, and we corrected them and drew others. No line has a point of the model's mesh.
 
 | Preset | Character | From |
 | --- | --- | --- |
@@ -25,6 +25,9 @@ We looked at these characters while drawing, and measured game models or fan mod
 | `head.start_pelica` | Perlica, the top of her skull after Haniel | Arknights: Endfield |
 | `head.start_terara` | Terara, her ears after Lily, her skull after Lacrimosa | Azur Promilia |
 | `head.start_changli`, `hair.start_changli` | Changli, her skull after Lacrimosa | Wuthering Waves |
+| `hair.start_side_part_bob` | Qin | Arknights: Endfield |
+| `hair.start_wolf_cut` | Avywenna | Arknights: Endfield |
+| `hair.start_short_layered` | Camille | Arknights: Endfield |
 | `hand.start_zankou`, `hand.start` | Zankou | Neverness to Everness |
 | `hand.start_qin` | Qin | Arknights: Endfield |
 | `hand.start_clukay`, `foot.start_clukay` | Klukai | Girls' Frontline 2: Exilium |

@@ -1,0 +1,19 @@
+{
+ "id": "hair.on_head",
+ "version": 1,
+ "kind": "algorithm",
+ "form": "code",
+ "sha256": "71e419be02470de919c6b43d323446f004165585ebff4f6ba5689dc5a21f21f7",
+ "source": "Our own. Glue over deform.rbf_warp",
+ "author": "The Kata authors",
+ "license": "MIT",
+ "public": true,
+ "uses": [],
+ "extra": {
+  "entry": "on_head",
+  "live": [
+   "head"
+  ]
+ },
+ "archive_sha256": null
+}
