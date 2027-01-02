@@ -1,0 +1,35 @@
+{
+ "id": "body.start_qu",
+ "version": 3,
+ "kind": "recipe",
+ "form": "recipe",
+ "sha256": "a64c9352260c87635867913f1f59eecbcadd673160ff368168975a5528f548c8",
+ "source": "Kata sampled its own subdivision surfaces after studying Qu, Punishing: Gray Raven. Measured regions include exposed legs and outer arm sections. Inferred regions include torso, sleeves, guards and feet in shoes. The opposite hand and foot are mirrored.",
+ "author": "Kata, from the CC0 mesh by Dan Ulrich",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [
+  [
+   "body.neutral",
+   2
+  ],
+  [
+   "hand.neutral",
+   1
+  ],
+  [
+   "foot.neutral",
+   1
+  ],
+  [
+   "curve.network",
+   1
+  ],
+  [
+   "body.start_qu/arrays",
+   1
+  ]
+ ],
+ "extra": {},
+ "archive_sha256": null
+}

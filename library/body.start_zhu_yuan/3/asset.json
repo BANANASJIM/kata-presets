@@ -1,0 +1,35 @@
+{
+ "id": "body.start_zhu_yuan",
+ "version": 3,
+ "kind": "recipe",
+ "form": "recipe",
+ "sha256": "bcea5b274288f79e5ab9eabf4db5e1f5a0917a1a5f9dbd47502216911a9a40a8",
+ "source": "Kata sampled its own subdivision surfaces after studying Zhu Yuan, Zenless Zone Zero (community outfit study). Measured regions include torso, limbs, left hand and feet. Inferred regions include hidden folds. The opposite hand and foot are mirrored.",
+ "author": "Kata, from the CC0 mesh by Dan Ulrich",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [
+  [
+   "body.neutral",
+   2
+  ],
+  [
+   "hand.neutral",
+   1
+  ],
+  [
+   "foot.neutral",
+   1
+  ],
+  [
+   "curve.network",
+   1
+  ],
+  [
+   "body.start_zhu_yuan/arrays",
+   1
+  ]
+ ],
+ "extra": {},
+ "archive_sha256": null
+}

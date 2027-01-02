@@ -1,0 +1,23 @@
+{
+ "id": "head.start_terara",
+ "version": 6,
+ "kind": "recipe",
+ "form": "recipe",
+ "sha256": "5218820ebd7f0788c6c48b0ff26e871020df8c98e8771f95d979bc61e0fd01bc",
+ "source": "head.start, laid on the whole smoothed surface of a game head, Terara (Azur Promilia), her ears after Lily (Azur Promilia), her hidden skull after Lacrimosa (Neverness to Everness), and pulled by the curves that were read from the surface it then had. No mesh, points, UVs or textures of the game are kept. After fitting, the spacing behind the ears is evened and the lining of the mouth drawn back. Version 3 has the shape of version 2.",
+ "author": "Kata; after \"Anime Head Base Mesh\" by MarFab (Coniser)",
+ "license": "CC-BY-4.0",
+ "public": true,
+ "uses": [
+  [
+   "head.start",
+   6
+  ],
+  [
+   "head.static_clearance",
+   3
+  ]
+ ],
+ "extra": {},
+ "archive_sha256": null
+}

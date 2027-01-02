@@ -1,0 +1,17 @@
+{
+ "id": "head.uv",
+ "version": 3,
+ "kind": "algorithm",
+ "form": "code",
+ "sha256": "966a9f67344747315edd878bfd8293a2c067dcc5770d0c7448e94d827ef0e522",
+ "source": "symmetric atlas with constrained frontal projection",
+ "author": "Kata start head",
+ "license": "MIT",
+ "public": true,
+ "uses": [],
+ "extra": {
+  "entry": "head_uv",
+  "live": []
+ },
+ "archive_sha256": null
+}

@@ -1,0 +1,27 @@
+{
+ "id": "head.start_ashley",
+ "version": 6,
+ "kind": "recipe",
+ "form": "recipe",
+ "sha256": "d0cb716a137bac14ee2466a1237f0644ae917d7f0bd893b8a314e76e8fb06f41",
+ "source": "head.start, laid on the whole smoothed surface of a game head, Ashley (Silver Palace), her hidden skull after Lacrimosa (Neverness to Everness), and pulled by the curves that were read from the surface it then had. No mesh, points, UVs or textures of the game are kept. After fitting, the spacing behind the ears is evened and the lining of the mouth drawn back. Version 3 has the shape of version 2.",
+ "author": "Kata; after \"Anime Head Base Mesh\" by MarFab (Coniser)",
+ "license": "CC-BY-4.0",
+ "public": true,
+ "uses": [
+  [
+   "head.start",
+   6
+  ],
+  [
+   "head.ear_plain",
+   3
+  ],
+  [
+   "head.static_clearance",
+   3
+  ]
+ ],
+ "extra": {},
+ "archive_sha256": null
+}

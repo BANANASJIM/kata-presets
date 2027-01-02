@@ -1,0 +1,35 @@
+{
+ "id": "body.start_augulia",
+ "version": 3,
+ "kind": "recipe",
+ "form": "recipe",
+ "sha256": "78271a086a01cb72d642570314511464698dd2c60555879fa4db01c6e5918c10",
+ "source": "Kata sampled its own subdivision surfaces after studying Auguria, Silver Palace. Measured regions include shoulder, upper arm and lower leg sections. Inferred regions include most of torso, hips, hands and toe tips. The opposite hand and foot are mirrored.",
+ "author": "Kata, from the CC0 mesh by Dan Ulrich",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [
+  [
+   "body.neutral",
+   2
+  ],
+  [
+   "hand.neutral",
+   1
+  ],
+  [
+   "foot.neutral",
+   1
+  ],
+  [
+   "curve.network",
+   1
+  ],
+  [
+   "body.start_augulia/arrays",
+   1
+  ]
+ ],
+ "extra": {},
+ "archive_sha256": null
+}

@@ -17,6 +17,8 @@ You need [Git LFS](https://git-lfs.com) and everything that [Kata needs](https:/
 ```sh
 git clone --recursive https://github.com/BANANASJIM/kata.git
 cd kata
+git checkout e34c8b744ef19cb46c3f91bd3dc7bbfe19de5e95   # the Kata these presets were built with
+git submodule update --init --recursive
 pixi run develop   # builds Kata, which takes a while the first time
 cd ..
 
@@ -76,8 +78,8 @@ Every preset is a folder in `library`, named after what you ask for:
 
 | You write | You get |
 | --- | --- |
-| `library.get("head.start_nelly")` | `library/head.start_nelly/3/content.json`, the recipe |
-| | `library/head.start_nelly/3/asset.json`, who made it, from what and under which license |
+| `library.get("head.start_nelly")` | `library/head.start_nelly/6/content.json`, the recipe |
+| | `library/head.start_nelly/6/asset.json`, who made it, from what and under which license |
 
 The number is the version. There is one of each. Names begin with the kind, `head`, `hand`, `foot`, `body`, `hair` or `garment`, then `.start`, then the one you pick. A folder `arrays` inside holds the longer curves of that recipe. Folders without `start` in their name are parts that the recipes share.
 
@@ -195,7 +197,7 @@ Smooth mannequins with hands and feet, open at the neck. Look at the first three
 - **Some of it is a guess.** Where clothes or hair hid the reference, we filled in the shape. On several bodies that is most of the trunk.
 - **Left hands and feet only.** The right ones are mirrored.
 - **Clothes fit no body exactly.** Check them against yours.
-- **Use the right Kata.** `manifest.json` names the commit that everything was built with. Kata changes often, so stay on that one if a later one fails.
+- **Use the right Kata.** Everything was built with Kata commit `e34c8b7`, the one you check out above. `manifest.json` names it too. An older Kata cannot open the heads and the hair, because the name of a UV setting changed. A later one may fail for the same kind of reason, so stay on this one if it does.
 
 ## Check your copy
 

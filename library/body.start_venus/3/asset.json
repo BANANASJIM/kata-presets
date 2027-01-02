@@ -1,0 +1,35 @@
+{
+ "id": "body.start_venus",
+ "version": 3,
+ "kind": "recipe",
+ "form": "recipe",
+ "sha256": "d8716bf276962de55ff2416d1dce7cc3a471911af9ae6e892146dbd8af63aa15",
+ "source": "Kata sampled its own subdivision surfaces after studying Venus, WFFL (WFFL study). Measured regions include torso, limbs, left hand and feet. Inferred regions include rib transition and hidden folds. The opposite hand and foot are mirrored.",
+ "author": "Kata, from the CC0 mesh by Dan Ulrich",
+ "license": "CC0-1.0",
+ "public": true,
+ "uses": [
+  [
+   "body.neutral",
+   2
+  ],
+  [
+   "hand.neutral",
+   1
+  ],
+  [
+   "foot.neutral",
+   1
+  ],
+  [
+   "curve.network",
+   1
+  ],
+  [
+   "body.start_venus/arrays",
+   1
+  ]
+ ],
+ "extra": {},
+ "archive_sha256": null
+}
